@@ -1,19 +1,23 @@
 @import "tailwindcss";
 
-/* The app's "ink and dot" palette: ink carries text and actions, one cobalt
-   dot marks the brand and links. Same values as AppColors in the Flutter app. */
+/* SilenDot: Saturn Navy carries text and actions, Mercury Emerald marks the
+   brand and links (Mint on navy). Same values as AppColors in the app. */
 @theme {
-  --color-ink: #161a2e;
-  --color-ink-soft: #2a2f48;
-  --color-paper: #f4f5f7;
+  --color-ink: #0b2545;
+  --color-ink-soft: #1d3a5f;
+  --color-paper: #f1f5f9;
   --color-surface: #ffffff;
-  --color-line: #e5e7ee;
-  --color-muted: #6b7084;
-  --color-on-ink-muted: #a9aec4;
-  --color-brand-500: #2b59ff;
-  --color-brand-50: #e9eeff;
+  --color-line: #e2e8f0;
+  --color-muted: #5b6b80;
+  --color-on-ink-muted: #a8b6c8;
+  --color-brand-500: #059669;
+  --color-brand-50: #e3f4ec;
+  --color-mint: #34d399;
+  --color-tagline: #475569;
+  --color-tagline-on-ink: #cbd5e1;
 
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --radius-pass: 28px;
 }
@@ -27,6 +31,11 @@
   body {
     @apply bg-paper font-sans text-ink antialiased;
   }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand-500;
   }
@@ -35,5 +44,63 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* The hero mark's one-time story (see HeroMark.tsx): bars talk, settle, the
+   dot lands, the QR code fills in like a scan. */
+@layer components {
+  .say-bar,
+  .say-dot,
+  .say-cell {
+    transform-box: fill-box;
+  }
+  .say-bar {
+    transform-origin: center;
+    animation: say-talk 1.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .say-dot {
+    transform-origin: center;
+    animation: say-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.25s both;
+  }
+  .say-cell {
+    transform-origin: center;
+    animation: say-cell 0.35s ease-out both;
+  }
+}
+
+@keyframes say-talk {
+  0% { opacity: 0; transform: scaleY(0.08); }
+  14% { opacity: 1; transform: scaleY(0.55); }
+  30% { transform: scaleY(0.22); }
+  46% { transform: scaleY(0.85); }
+  62% { transform: scaleY(0.35); }
+  78% { transform: scaleY(0.7); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes say-pop {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes say-cell {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Live share demo: the sealed packet travelling between the two phones. */
+@keyframes packet-fly {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  15% { opacity: 1; transform: translate(0, 0) scale(1); }
+  85% { opacity: 1; transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .say-bar,
+  .say-dot,
+  .say-cell {
+    animation: none;
   }
 }

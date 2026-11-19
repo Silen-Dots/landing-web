@@ -4,7 +4,7 @@ import { SharePass } from "./SharePass";
 
 const SPOKEN = "98765 43210";
 
-/** What the demo QR holds: the app's own format, so Insta Dots can scan it. */
+/** What the demo QR holds: the app's own format, so SilenDot can scan it. */
 const PAYLOAD = JSON.stringify({ rfl: 1, fn: "Asha", ph: "9876543210" });
 
 const DIGITS = SPOKEN.replace(/\s/g, "").length;

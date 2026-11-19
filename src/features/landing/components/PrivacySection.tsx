@@ -4,8 +4,8 @@ const POINTS = [
     body: "Your details live in an encrypted store, locked with a key from your phone’s secure keystore.",
   },
   {
-    title: "No account needed",
-    body: "Everything works offline. Sign in only if you want a backup that follows you to a new phone.",
+    title: "No account, nothing uploaded",
+    body: "There’s no sign-up and no login. Your details stay on your phone, and QR codes and barcodes work offline.",
   },
   {
     title: "Labels, not values",
@@ -17,11 +17,11 @@ const POINTS = [
   },
   {
     title: "App lock",
-    body: "Ask for your fingerprint, face or phone PIN every time Insta Dots opens.",
+    body: "Ask for your fingerprint, face or phone PIN every time SilenDot opens.",
   },
   {
-    title: "No screenshots",
-    body: "On Android the app blocks screenshots and screen recording, so your details can’t be captured by another app.",
+    title: "New phone, same details",
+    body: "Move everything from your old phone to the new one, encrypted end to end, or keep a password-locked backup file.",
   },
 ];
 
@@ -29,7 +29,7 @@ export function PrivacySection() {
   return (
     <section id="privacy" className="bg-ink text-white">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
-        <h2 className="max-w-[20ch] text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <h2 className="max-w-[20ch] text-3xl font-bold tracking-tight sm:text-4xl">
           Built so your details stay yours.
         </h2>
 

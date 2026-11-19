@@ -54,11 +54,11 @@ export function ScannerSection() {
         </div>
 
         <div className="order-1 lg:order-2">
-          <h2 className="max-w-[18ch] text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h2 className="max-w-[18ch] text-3xl font-bold tracking-tight sm:text-4xl">
             Works with the scanner already on the counter.
           </h2>
           <p className="mt-5 max-w-[32rem] text-lg leading-relaxed text-muted">
-            Most billing scanners read barcodes, one field at a time. Insta Dots gives each detail its own barcode,
+            Most billing scanners read barcodes, one field at a time. SilenDot gives each detail its own barcode,
             so the cashier scans your name into the name field and your number into the number field. Nothing to
             install at the shop.
           </p>

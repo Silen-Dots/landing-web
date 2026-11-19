@@ -6,7 +6,7 @@ const STEPS = [
   },
   {
     title: "Pick what this counter needs",
-    body: "Tick the details to share, or tap a preset like Quick bill (name and phone) or Home delivery.",
+    body: "Tick the details to share, or pick Retailers (name and phone) or Individuals (your contact card).",
   },
   {
     title: "Show the code",
@@ -17,7 +17,7 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <section id="how" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
-      <h2 className="max-w-[18ch] text-3xl font-extrabold tracking-tight sm:text-4xl">
+      <h2 className="max-w-[18ch] text-3xl font-bold tracking-tight sm:text-4xl">
         Three taps between you and the bill.
       </h2>
 
@@ -32,7 +32,7 @@ export function HowItWorks() {
       </ol>
 
       <p className="mt-14 max-w-[40rem] text-muted">
-        Someone shows you their Insta Dots code? Scan it in the app to save them, or add them straight to your
+        Someone shows you their SilenDot code? Scan it in the app to save them, or add them straight to your
         contacts.
       </p>
     </section>

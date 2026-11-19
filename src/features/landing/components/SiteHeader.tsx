@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Wordmark } from "@/shared/components/DotMark";
+import { Wordmark } from "@/shared/components/BrandMark";
 
 const LINKS = [
   { href: "#how", label: "How it works" },
+  { href: "#live", label: "Live share" },
   { href: "#privacy", label: "Privacy" },
   { href: "#business", label: "For shops" },
 ];
@@ -25,8 +26,8 @@ export function SiteHeader() {
       }`}
     >
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-        <a href="#top" aria-label="Insta Dots home">
-          <Wordmark />
+        <a href="#top" aria-label="SilenDot home">
+          <Wordmark height={32} />
         </a>
         <nav aria-label="Sections" className="hidden items-center gap-8 text-sm font-semibold text-muted md:flex">
           {LINKS.map((link) => (

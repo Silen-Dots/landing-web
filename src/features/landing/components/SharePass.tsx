@@ -16,7 +16,7 @@ export function SharePass({
   className?: string;
 }) {
   return (
-    <div className={`rounded-pass bg-ink p-2 shadow-[0_24px_60px_-28px_rgba(22,26,46,0.55)] ${className}`}>
+    <div className={`rounded-pass bg-ink p-2 shadow-[0_24px_60px_-28px_rgba(11,37,69,0.55)] ${className}`}>
       <div className="px-4 pt-3 pb-4">
         <p className="text-lg font-bold text-white">{title}</p>
         <p className="text-sm text-on-ink-muted">Sharing {sharing}</p>

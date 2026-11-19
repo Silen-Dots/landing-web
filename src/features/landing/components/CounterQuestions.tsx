@@ -11,7 +11,7 @@ export function CounterQuestions() {
     <section className="border-y border-line bg-surface">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-24">
         <div>
-          <h2 className="max-w-[16ch] text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h2 className="max-w-[16ch] text-3xl font-bold tracking-tight sm:text-4xl">
             Everyone in the queue hears the answer.
           </h2>
           <p className="mt-5 max-w-[32rem] text-lg leading-relaxed text-muted">

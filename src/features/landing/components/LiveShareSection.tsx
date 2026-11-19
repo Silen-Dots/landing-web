@@ -1,0 +1,206 @@
+import { useEffect, useRef, useState } from "react";
+import { DotQr } from "@/shared/components/DotQr";
+
+/** What a Live code holds: a room and a key, never the details themselves. */
+const LIVE_CODE = "silendot://l/Demo0Room0For0Website0#not-a-real-key-just-the-shape-of-one";
+const CODE = 47;
+const FLY_MS = 950;
+
+type Step = "idle" | "asking" | "sending" | "received" | "denied";
+
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * Live share, played by the reader: Ravi scans, Asha's phone asks first,
+ * and the details only move when she allows it. All motion here answers a
+ * click.
+ */
+export function LiveShareSection() {
+  const [step, setStep] = useState<Step>("idle");
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const allow = () => {
+    if (prefersReducedMotion()) return setStep("received");
+    setStep("sending");
+    timer.current = window.setTimeout(() => setStep("received"), FLY_MS);
+  };
+
+  return (
+    <section id="live" className="border-y border-line bg-surface">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+          <h2 className="max-w-[15ch] text-3xl font-bold tracking-tight sm:text-4xl">
+            Or let them ask, and you decide.
+          </h2>
+          <p className="max-w-[34rem] text-lg leading-relaxed text-muted">
+            A Live code holds nothing. When someone scans it with SilenDot, your phone asks first. Only what you
+            allow is sent, encrypted from your phone to theirs. Try it.
+          </p>
+        </div>
+
+        <div className="mt-14 grid items-center gap-6 lg:grid-cols-[1fr_7rem_1fr] lg:gap-4">
+          {/* Asha: the one sharing. */}
+          <Phone owner="Asha’s phone">
+            <div className="relative">
+              <div className="rounded-[22px] bg-ink p-2">
+                <p className="px-3 pt-2 pb-3 text-sm text-on-ink-muted">
+                  <span className="block text-base font-bold text-white">Asha</span>
+                  Live · First name, Phone number
+                </p>
+                <div className="rounded-[16px] bg-white p-4">
+                  {step === "received" || step === "sending" ? (
+                    <Status tone="ok" text="Shared, encrypted end to end." />
+                  ) : step === "denied" ? (
+                    <Status tone="muted" text="You didn’t share anything." />
+                  ) : (
+                    <DotQr value={LIVE_CODE} label="A Live code, holding no details" className="mx-auto w-full max-w-44" />
+                  )}
+                </div>
+              </div>
+
+              {step === "asking" && (
+                <div
+                  role="dialog"
+                  aria-label="Ravi wants your details"
+                  className="absolute inset-x-2 top-1/2 -translate-y-1/2 rounded-3xl bg-white p-5 shadow-[0_24px_60px_-20px_rgba(11,37,69,0.55)] ring-1 ring-line motion-safe:animate-[say-pop_.35s_cubic-bezier(.34,1.56,.64,1)]"
+                >
+                  <p className="font-display text-lg font-bold">Ravi wants your details</p>
+                  <p className="mt-1 text-sm text-muted">Check their screen shows</p>
+                  <p className="my-2 text-center font-display text-4xl font-bold tracking-[0.2em] text-brand-500">{CODE}</p>
+                  <p className="text-sm">They’ll get: First name, Phone number.</p>
+                  <div className="mt-4 flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setStep("denied")}
+                      className="flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold text-muted ring-1 ring-line hover:text-ink"
+                    >
+                      Don’t share
+                    </button>
+                    <button
+                      type="button"
+                      onClick={allow}
+                      className="flex-1 rounded-xl bg-ink px-3 py-2.5 text-sm font-bold text-white hover:bg-ink-soft"
+                    >
+                      Allow
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </Phone>
+
+          {/* The relay between them: it carries a sealed packet it can't open. */}
+          <div
+            className="relative mx-auto flex h-14 w-full max-w-xs items-center justify-center [--fx:0px] [--fy:1rem] lg:h-auto lg:w-28 lg:[--fx:7rem] lg:[--fy:0px]"
+            aria-hidden="true"
+          >
+            <div className="h-full w-px border-l-2 border-dashed border-line lg:h-px lg:w-full lg:border-t-2 lg:border-l-0" />
+            {step === "sending" && (
+              <span
+                className="absolute top-0 left-1/2 -ml-5 flex size-10 items-center justify-center rounded-full bg-mint text-ink shadow-lg lg:top-1/2 lg:left-0 lg:-mt-5 lg:ml-0"
+                style={{ animation: `packet-fly ${FLY_MS}ms cubic-bezier(.4,0,.2,1) both` }}
+              >
+                <LockIcon />
+              </span>
+            )}
+          </div>
+
+          {/* Ravi: the one asking. */}
+          <Phone owner="Ravi’s phone">
+            <div className="flex min-h-72 flex-col justify-center rounded-[22px] bg-paper p-5 text-center">
+              {step === "idle" && (
+                <>
+                  <div className="mx-auto size-28 rounded-2xl border-4 border-dashed border-ink/25" />
+                  <p className="mt-4 text-sm text-muted">Point the camera at Asha’s code</p>
+                  <button
+                    type="button"
+                    onClick={() => setStep("asking")}
+                    className="mx-auto mt-4 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-ink"
+                  >
+                    Scan Asha’s code
+                  </button>
+                </>
+              )}
+              {step === "asking" && (
+                <>
+                  <p className="text-sm text-muted">Asking Asha. Show her this number:</p>
+                  <p className="my-3 font-display text-5xl font-bold tracking-[0.2em] text-brand-500">{CODE}</p>
+                  <p className="text-sm text-muted">Nothing arrives until she allows it.</p>
+                </>
+              )}
+              {step === "sending" && <p className="text-sm text-muted">Receiving…</p>}
+              {step === "received" && (
+                <dl className="text-left">
+                  <p className="mb-4 text-center text-sm font-semibold text-brand-500">Asha shared 2 details</p>
+                  <Detail label="First name" value="Asha" />
+                  <Detail label="Phone number" value="98765 43210" />
+                </dl>
+              )}
+              {step === "denied" && <p className="text-sm text-muted">Asha didn’t share anything.</p>}
+            </div>
+          </Phone>
+        </div>
+
+        <div className="mt-8 flex flex-col items-center gap-3 text-center">
+          {(step === "received" || step === "denied") && (
+            <button
+              type="button"
+              onClick={() => setStep("idle")}
+              className="rounded-full px-4 py-2 text-sm font-semibold text-muted ring-1 ring-line hover:text-ink"
+            >
+              Try again
+            </button>
+          )}
+          <p className="max-w-[40rem] text-sm text-muted">
+            The two-digit number proves it’s the phone in front of you, not someone who photographed your code. If
+            the phones can’t reach each other directly, SilenDot’s relay passes the sealed message along. It can’t
+            read it, and it keeps nothing.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Phone({ owner, children }: { owner: string; children: React.ReactNode }) {
+  return (
+    <figure className="mx-auto w-full max-w-xs">
+      <div className="rounded-[36px] bg-white p-3 shadow-[0_30px_70px_-35px_rgba(11,37,69,0.45)] ring-1 ring-line">
+        {children}
+      </div>
+      <figcaption className="mt-3 text-center text-sm font-semibold text-muted">{owner}</figcaption>
+    </figure>
+  );
+}
+
+function Status({ tone, text }: { tone: "ok" | "muted"; text: string }) {
+  return (
+    <div className="flex min-h-44 flex-col items-center justify-center gap-3 text-center">
+      <span
+        className={`flex size-14 items-center justify-center rounded-full ${tone === "ok" ? "bg-brand-500 text-white" : "bg-paper text-muted"}`}
+      >
+        {tone === "ok" ? "✓" : "–"}
+      </span>
+      <p className="text-sm text-muted">{text}</p>
+    </div>
+  );
+}
+
+function Detail({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="border-t border-line py-3">
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd className="font-semibold">{value}</dd>
+    </div>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}

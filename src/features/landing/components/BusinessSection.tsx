@@ -14,7 +14,7 @@ export function BusinessSection() {
   return (
     <section id="business" className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-28">
       <div>
-        <h2 className="max-w-[18ch] text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <h2 className="max-w-[18ch] text-3xl font-bold tracking-tight sm:text-4xl">
           Run a shop? Your GST details fit in a code too.
         </h2>
         <p className="mt-5 max-w-[32rem] text-lg leading-relaxed text-muted">
