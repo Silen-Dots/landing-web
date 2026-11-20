@@ -7,5 +7,7 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? "/",
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
-  server: { port: 5174 },
+  // host: true listens on every interface, so phones on the same Wi-Fi
+  // can open the dev server at http://<this-mac-ip>:5174.
+  server: { port: 5174, host: true },
 });
