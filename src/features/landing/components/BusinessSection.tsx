@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { DotQr } from "@/shared/components/DotQr";
 import { SharePass } from "./SharePass";
 
@@ -29,6 +30,19 @@ export function BusinessSection() {
             </li>
           ))}
         </ul>
+        <div className="mt-10 rounded-2xl border border-line bg-surface p-6">
+          <p className="text-lg font-bold">Take details at your billing counter?</p>
+          <p className="mt-1 text-muted">
+            Make a free QR code that asks for the details you need. Customers scan it in the queue and arrive with
+            barcodes ready.
+          </p>
+          <Link
+            to="/counter-qr"
+            className="mt-4 inline-block rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white hover:bg-ink-soft"
+          >
+            Make a counter QR code
+          </Link>
+        </div>
       </div>
 
       <div className="mx-auto w-full max-w-sm">

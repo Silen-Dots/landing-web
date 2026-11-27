@@ -104,3 +104,21 @@
     animation: none;
   }
 }
+
+/* Printing the counter QR page prints only its card, centred on the page,
+   with the navy kept: browsers drop background colours unless told not to. */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  body {
+    background: #fff;
+  }
+  #counter-poster {
+    width: 120mm;
+    margin: 0 auto;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

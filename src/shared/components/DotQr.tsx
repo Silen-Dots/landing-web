@@ -7,11 +7,29 @@ const FINDER = 7;
 const inFinder = (x: number, y: number, size: number) =>
   (x < FINDER && y < FINDER) || (x >= size - FINDER && y < FINDER) || (x < FINDER && y >= size - FINDER);
 
+/** A rounded rectangle as path commands, for drawing finder rings. */
+const roundedBox = (x: number, y: number, w: number, h: number, r: number) =>
+  `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 -${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1 -${r} -${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r} -${r}z`;
+
 /**
  * A real, scannable QR code with round modules — the brand's dots. Finder
  * patterns stay solid rounded squares, which is what scanners lock on to.
+ *
+ * `sturdy` squares the finder corners off. Heavily rounded finders look
+ * softer but weaker decoders miss them, especially small, blurred or far
+ * away; a printed code at a busy counter should use it.
  */
-export function DotQr({ value, label, className = "" }: { value: string; label: string; className?: string }) {
+export function DotQr({
+  value,
+  label,
+  className = "",
+  sturdy = false,
+}: {
+  value: string;
+  label: string;
+  className?: string;
+  sturdy?: boolean;
+}) {
   const { size, dark } = useMemo(() => {
     const { modules } = QRCode.create(value, { errorCorrectionLevel: "M" });
     const cells: [number, number][] = [];
@@ -34,7 +52,13 @@ export function DotQr({ value, label, className = "" }: { value: string; label: 
   return (
     <svg viewBox={`${-quiet} ${-quiet} ${box} ${box}`} role="img" aria-label={label} className={className}>
       <rect x={-quiet} y={-quiet} width={box} height={box} fill="#fff" />
-      {finders.map(([fx, fy]) => (
+      {finders.map(([fx, fy]) =>
+        sturdy ? (
+          <g key={`${fx}-${fy}`} fill="#000">
+            <path fillRule="evenodd" d={`${roundedBox(fx, fy, 7, 7, 0.35)}${roundedBox(fx + 1, fy + 1, 5, 5, 0.2)}`} />
+            <rect x={fx + 2} y={fy + 2} width={3} height={3} rx={0.25} />
+          </g>
+        ) : (
         <g key={`${fx}-${fy}`} fill="#000">
           <path
             fillRule="evenodd"
@@ -43,7 +67,8 @@ export function DotQr({ value, label, className = "" }: { value: string; label: 
           />
           <rect x={fx + 2} y={fy + 2} width={3} height={3} rx={0.9} />
         </g>
-      ))}
+        ),
+      )}
       {dark.map(([x, y]) => (
         <circle key={`${x}-${y}`} cx={x + 0.5} cy={y + 0.5} r={0.46} fill="#000" />
       ))}
