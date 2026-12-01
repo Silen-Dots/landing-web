@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { Wordmark } from "@/shared/components/BrandMark";
+import { SimpleHeader } from "@/shared/components/SimpleHeader";
 import { CounterPoster } from "../components/CounterPoster";
 import { downloadPoster } from "../download";
 import {
@@ -64,14 +63,7 @@ export default function CounterQrPage() {
   return (
     <>
       <div className="print:hidden">
-        <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-          <Link to="/" aria-label="SilenDot home">
-            <Wordmark height={32} />
-          </Link>
-          <a href="/#get" className="rounded-full bg-ink px-4 py-2.5 text-sm font-bold text-white hover:bg-ink-soft">
-            Get the app
-          </a>
-        </header>
+        <SimpleHeader />
       </div>
 
       <main className="mx-auto grid max-w-6xl gap-12 px-5 pt-8 pb-20 sm:px-8 lg:grid-cols-[1fr_24rem] lg:gap-y-14 lg:pt-14">

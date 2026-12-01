@@ -1,22 +1,53 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/shared/components/BrandMark";
 
 const LINKS = [
   { href: "#how", label: "How it works" },
   { href: "#live", label: "Live share" },
+  { href: "#contacts", label: "Contacts" },
   { href: "#privacy", label: "Privacy" },
   { href: "#business", label: "For shops" },
+  { href: "#faq", label: "FAQ" },
 ];
 
-/** Stays on top while scrolling; the border only appears once content passes under it. */
+const TRACKED = [...LINKS.map((link) => link.href.slice(1)), "get"];
+
+const sectionAt = (line: number) => {
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  if (atBottom) return TRACKED[TRACKED.length - 1] ?? null;
+  let current: string | null = null;
+  for (const id of TRACKED) {
+    const top = document.getElementById(id)?.getBoundingClientRect().top;
+    if (top !== undefined && top <= line) current = id;
+  }
+  return current;
+};
+
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+  const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 8);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 8);
+      setActive(sectionAt(window.innerHeight * 0.35));
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.current?.style.setProperty("scale", `${max > 0 ? Math.min(1, window.scrollY / max) : 0} 1`);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
     update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -29,17 +60,33 @@ export function SiteHeader() {
         <a href="#top" aria-label="SilenDot home">
           <Wordmark height={32} />
         </a>
-        <nav aria-label="Sections" className="hidden items-center gap-8 text-sm font-semibold text-muted md:flex">
-          {LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="hover:text-ink">
-              {link.label}
-            </a>
-          ))}
+        <nav aria-label="Sections" className="hidden items-center gap-7 text-sm font-semibold text-muted lg:flex">
+          {LINKS.map((link) => {
+            const isActive = active === link.href.slice(1);
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "location" : undefined}
+                className={`relative py-1 transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-brand-500 after:transition-transform after:duration-300 hover:text-ink ${
+                  isActive ? "text-ink after:scale-x-100" : "after:scale-x-0"
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
-        <a href="#get" className="rounded-full bg-ink px-4 py-2.5 text-sm font-bold text-white hover:bg-ink-soft">
+        <a href="#get" className="lift rounded-full bg-ink px-4 py-2.5 text-sm font-bold text-white hover:bg-ink-soft">
           Get the app
         </a>
       </header>
+      <div
+        ref={progress}
+        aria-hidden="true"
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-linear-to-r from-brand-500 to-mint"
+        style={{ scale: "0 1" }}
+      />
     </div>
   );
 }

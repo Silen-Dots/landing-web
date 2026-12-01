@@ -1,9 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { DotQr } from "@/shared/components/DotQr";
+import { reveal } from "@/shared/motion";
 
 /** What a Live code holds: a room and a key, never the details themselves. */
 const LIVE_CODE = "silendot://l/Demo0Room0For0Website0#not-a-real-key-just-the-shape-of-one";
 const CODE = 47;
+
+const PRESETS = [
+  { name: "Personal", body: "Name, phones, email" },
+  { name: "Social", body: "Name, Instagram, X, Facebook and more" },
+  { name: "Work", body: "Name, title, company, work email, LinkedIn, GitHub" },
+];
 const FLY_MS = 950;
 
 type Step = "idle" | "asking" | "sending" | "received" | "denied";
@@ -30,23 +37,35 @@ export function LiveShareSection() {
     <section id="live" className="border-y border-line bg-surface">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <h2 className="max-w-[15ch] text-3xl font-bold tracking-tight sm:text-4xl">
-            Or let them ask, and you decide.
+          <h2 {...reveal(0, "title")} className="max-w-[15ch] text-3xl font-bold tracking-tight sm:text-4xl">
+            Meeting someone? Let them ask, and you decide.
           </h2>
-          <p className="max-w-[34rem] text-lg leading-relaxed text-muted">
-            A Live code holds nothing. When someone scans it with SilenDot, your phone asks first. Only what you
-            allow is sent, encrypted from your phone to theirs. Try it.
+          <p {...reveal(1)} className="max-w-[34rem] text-lg leading-relaxed text-muted">
+            Identity Hub shows a live QR code that holds nothing. When someone scans it with SilenDot, your phone
+            asks first. Only what you allow is sent, encrypted from your phone to theirs. Try it.
           </p>
         </div>
 
-        <div className="mt-14 grid items-center gap-6 lg:grid-cols-[1fr_7rem_1fr] lg:gap-4">
+        <ul className="mt-10 grid gap-3 sm:grid-cols-3" aria-label="What a live code can share">
+          {PRESETS.map((preset, i) => (
+            <li key={preset.name} {...reveal(i + 1, "zoom")}>
+              <div className="card-hover h-full rounded-2xl bg-paper px-5 py-4 ring-1 ring-line">
+              <p className="font-bold">{preset.name}</p>
+              <p className="mt-1 text-sm text-muted">{preset.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm text-muted">Tap more than one to share them together, or pick Custom to choose each detail.</p>
+
+        <div {...reveal(0, "zoom")} className="mt-14 grid items-center gap-6 lg:grid-cols-[1fr_7rem_1fr] lg:gap-4">
           {/* Asha: the one sharing. */}
           <Phone owner="Asha’s phone">
             <div className="relative">
               <div className="rounded-[22px] bg-ink p-2">
                 <p className="px-3 pt-2 pb-3 text-sm text-on-ink-muted">
                   <span className="block text-base font-bold text-white">Asha</span>
-                  Live · First name, Phone number
+                  Personal · Full name, Primary phone
                 </p>
                 <div className="rounded-[16px] bg-white p-4">
                   {step === "received" || step === "sending" ? (
@@ -68,7 +87,7 @@ export function LiveShareSection() {
                   <p className="font-display text-lg font-bold">Ravi wants your details</p>
                   <p className="mt-1 text-sm text-muted">Check their screen shows</p>
                   <p className="my-2 text-center font-display text-4xl font-bold tracking-[0.2em] text-brand-500">{CODE}</p>
-                  <p className="text-sm">They’ll get: First name, Phone number.</p>
+                  <p className="text-sm">They’ll get: Full name, Primary phone.</p>
                   <div className="mt-4 flex gap-2">
                     <button
                       type="button"
@@ -116,7 +135,7 @@ export function LiveShareSection() {
                   <button
                     type="button"
                     onClick={() => setStep("asking")}
-                    className="mx-auto mt-4 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-ink"
+                    className="lift mx-auto mt-4 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-ink"
                   >
                     Scan Asha’s code
                   </button>
@@ -133,8 +152,8 @@ export function LiveShareSection() {
               {step === "received" && (
                 <dl className="text-left">
                   <p className="mb-4 text-center text-sm font-semibold text-brand-500">Asha shared 2 details</p>
-                  <Detail label="First name" value="Asha" />
-                  <Detail label="Phone number" value="98765 43210" />
+                  <Detail label="Full name" value="Asha Rao" />
+                  <Detail label="Primary phone" value="98765 43210" />
                 </dl>
               )}
               {step === "denied" && <p className="text-sm text-muted">Asha didn’t share anything.</p>}
@@ -153,9 +172,9 @@ export function LiveShareSection() {
             </button>
           )}
           <p className="max-w-[40rem] text-sm text-muted">
-            The two-digit number proves it’s the phone in front of you, not someone who photographed your code. If
-            the phones can’t reach each other directly, SilenDot’s relay passes the sealed message along. It can’t
-            read it, and it keeps nothing.
+            The two-digit number proves it’s the phone in front of you, and each code expires after 45 seconds, so a
+            photo of it is useless. Both phones need the internet. If they can’t reach each other directly,
+            SilenDot’s relay passes the sealed message along. It can’t read it, and it keeps nothing.
           </p>
         </div>
       </div>

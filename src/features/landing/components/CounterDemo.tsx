@@ -1,11 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DotQr } from "@/shared/components/DotQr";
+import { Barcode } from "./Barcode";
 import { SharePass } from "./SharePass";
 
 const SPOKEN = "98765 43210";
-
-/** What the demo QR holds: the app's own format, so SilenDot can scan it. */
-const PAYLOAD = JSON.stringify({ rfl: 1, fn: "Asha", ph: "9876543210" });
 
 const DIGITS = SPOKEN.replace(/\s/g, "").length;
 
@@ -23,7 +20,7 @@ type Phase = "speaking" | "dotting" | "pass";
 
 /**
  * The page's one moment of motion: a number said out loud turns into dots,
- * then into a code only the cashier's scanner reads.
+ * then into a barcode only the cashier's scanner reads.
  */
 export function CounterDemo() {
   // Reduced motion starts (and stays) on the finished state.
@@ -112,9 +109,10 @@ export function CounterDemo() {
           }`}
           aria-hidden={!showPass}
         >
-          <SharePass title="Asha" sharing="First name, Phone number">
-            <DotQr value={PAYLOAD} label="QR code holding Asha's first name and phone number" className="mx-auto w-full max-w-60" />
-            <p className="mt-3 text-center text-sm text-muted">Ask the cashier to scan this code</p>
+          <SharePass title="Asha" sharing="Primary phone">
+            <p className="mb-2 text-sm font-semibold text-muted">Primary phone</p>
+            <Barcode text={SPOKEN.replace(/\s/g, "")} className="h-24" />
+            <p className="mt-4 text-center text-sm text-muted">Ask the cashier to scan this barcode</p>
           </SharePass>
         </div>
       </figure>
