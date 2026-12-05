@@ -35,7 +35,9 @@ jobs:
           BASE_PATH: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
 
       - name: Serve every route from the app
-        run: cp dist/index.html dist/404.html
+        run: |
+          cp dist/index.html dist/404.html
+          for route in privacy terms try counter-qr; do cp dist/index.html "dist/$route.html"; done
 
       - uses: actions/upload-pages-artifact@v3
         with:
