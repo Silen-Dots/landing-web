@@ -1,16 +1,21 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.silendot.app",
       "sha256_cert_fingerprints": [
+        "D3:BB:31:D5:35:3B:8F:73:E3:E6:2C:2A:7A:10:42:E4:AB:1E:64:98:2F:28:18:AA:3B:1C:09:E9:70:6A:29:2D",
         "B2:53:F3:0C:10:31:3D:88:78:69:6F:A7:7D:CD:4B:F3:F5:47:3B:EE:75:F6:5D:DE:D4:DD:DC:34:49:F1:17:24"
       ]
     }
   },
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.silendot.app.debug",
