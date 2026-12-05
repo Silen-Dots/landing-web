@@ -1,14 +1,26 @@
 import { forwardRef } from "react";
 import { DotQr } from "@/shared/components/DotQr";
 
+export interface AskedSection {
+  key: string;
+  title: string;
+  required: string[];
+  optional: string[];
+}
+
 /**
  * The card a shop prints and stands at the counter: its name, the code, and
  * which details the code asks for, so customers know before they scan.
  */
 export const CounterPoster = forwardRef<
   HTMLDivElement,
-  { business: string; labels: string[]; payload: string | null }
->(function CounterPoster({ business, labels, payload }, ref) {
+  { business: string; asked: AskedSection[]; payload: string | null }
+>(function CounterPoster({ business, asked, payload }, ref) {
+  const withTitles = asked.some((s) => s.key === "business");
+  const spoken = asked.flatMap((s) => [
+    ...s.required.map((label) => (withTitles ? `${s.title}: ${label}` : label)),
+    ...s.optional.map((label) => `${withTitles ? `${s.title}: ` : ""}${label} (optional)`),
+  ]);
   return (
     <div
       ref={ref}
@@ -26,7 +38,7 @@ export const CounterPoster = forwardRef<
           <DotQr
             sturdy
             value={payload}
-            label={`SilenDot code for ${business.trim()}, asking for ${labels.join(", ")}`}
+            label={`SilenDot code for ${business.trim()}, asking for ${spoken.join(", ")}`}
             className="mx-auto w-full max-w-64"
           />
         ) : (
@@ -35,7 +47,18 @@ export const CounterPoster = forwardRef<
           </div>
         )}
         <p className="mt-4 text-center text-sm font-semibold">You’ll be asked for</p>
-        <p className="mt-1 text-center text-sm text-muted">{labels.length ? labels.join(", ") : "Nothing yet"}</p>
+        {asked.length === 0 && <p className="mt-1 text-center text-sm text-muted">Nothing yet</p>}
+        {asked.map((section) => (
+          <div key={section.key} className="mt-1 text-center text-sm text-muted">
+            {withTitles && <p className="mt-2 text-xs font-bold tracking-wide text-ink uppercase">{section.title}</p>}
+            {section.required.length > 0 && <p>{section.required.join(", ")}</p>}
+            {section.optional.length > 0 && (
+              <p>
+                <span className="font-semibold text-ink">Optional:</span> {section.optional.join(", ")}
+              </p>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );

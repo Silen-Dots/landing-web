@@ -3,7 +3,6 @@
 interface ImportMetaEnv {
   readonly VITE_PLAY_STORE_URL?: string;
   readonly VITE_APP_STORE_URL?: string;
-  readonly VITE_BUSINESS_PORTAL_URL?: string;
 }
 
 interface ImportMeta {

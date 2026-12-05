@@ -11,7 +11,7 @@ export function GetTheApp() {
           <h2 {...reveal(0, "title")} className="max-w-[20ch] text-3xl font-bold tracking-tight sm:text-4xl">
             {IS_RELEASED ? "Get SilenDot on your phone." : "Coming soon to Android and iPhone."}
           </h2>
-          <p {...reveal(1)} className="mt-4 max-w-[34rem] text-lg leading-relaxed text-muted">
+          <p {...reveal(1)} className="mt-4 max-w-136 text-lg leading-relaxed text-muted">
             SilenDot works without an account and needs no internet at the counter.
           </p>
           {IS_RELEASED && <StoreLinks className="mt-8" />}

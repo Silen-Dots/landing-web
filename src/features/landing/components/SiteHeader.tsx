@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { Wordmark } from "@/shared/components/BrandMark";
 
 const LINKS = [
@@ -77,9 +78,17 @@ export function SiteHeader() {
             );
           })}
         </nav>
-        <a href="#get" className="lift rounded-full bg-ink px-4 py-2.5 text-sm font-bold text-white hover:bg-ink-soft">
-          Get the app
-        </a>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/try"
+            className="rounded-full px-4 py-2.5 text-sm font-bold text-brand-500 transition-colors hover:bg-brand-50"
+          >
+            Try the app
+          </Link>
+          <a href="#get" className="lift rounded-full bg-ink px-4 py-2.5 text-sm font-bold text-white hover:bg-ink-soft">
+            Get the app
+          </a>
+        </div>
       </header>
       <div
         ref={progress}

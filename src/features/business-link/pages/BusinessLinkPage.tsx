@@ -32,7 +32,7 @@ export default function BusinessLinkPage() {
             <h1 className="mt-5 max-w-[20ch] text-3xl font-bold tracking-tight sm:text-4xl">
               This shop takes your details with SilenDot.
             </h1>
-            <p className="mt-4 max-w-[36rem] text-lg leading-relaxed text-muted">
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
               Your phone’s camera opened this page. Scan the code inside the SilenDot app instead, and your details
               go to the counter as barcodes, without saying your number out loud.
             </p>

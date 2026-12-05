@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { usePlayWhenVisible } from "@/shared/motion";
 import { DotQr } from "@/shared/components/DotQr";
 import { reveal } from "@/shared/motion";
 
 /** What a Live code holds: a room and a key, never the details themselves. */
 const LIVE_CODE = "silendot://l/Demo0Room0For0Website0#not-a-real-key-just-the-shape-of-one";
 const CODE = 47;
+const CHOICES = [83, CODE, 29];
 
 const PRESETS = [
   { name: "Personal", body: "Name, phones, email" },
@@ -13,13 +15,13 @@ const PRESETS = [
 ];
 const FLY_MS = 950;
 
-type Step = "idle" | "asking" | "sending" | "received" | "denied";
+type Step = "idle" | "asking" | "sending" | "received" | "denied" | "wrong";
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * Live share, played by the reader: Ravi scans, Asha's phone asks first,
- * and the details only move when she allows it. All motion here answers a
+ * and the details only move when she taps the number on his screen. All motion here answers a
  * click.
  */
 export function LiveShareSection() {
@@ -27,7 +29,8 @@ export function LiveShareSection() {
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const allow = () => {
+  const pick = (number: number) => {
+    if (number !== CODE) return setStep("wrong");
     if (prefersReducedMotion()) return setStep("received");
     setStep("sending");
     timer.current = window.setTimeout(() => setStep("received"), FLY_MS);
@@ -40,9 +43,9 @@ export function LiveShareSection() {
           <h2 {...reveal(0, "title")} className="max-w-[15ch] text-3xl font-bold tracking-tight sm:text-4xl">
             Meeting someone? Let them ask, and you decide.
           </h2>
-          <p {...reveal(1)} className="max-w-[34rem] text-lg leading-relaxed text-muted">
+          <p {...reveal(1)} className="max-w-136 text-lg leading-relaxed text-muted">
             Identity Hub shows a live QR code that holds nothing. When someone scans it with SilenDot, your phone
-            asks first. Only what you allow is sent, encrypted from your phone to theirs. Try it.
+            asks first. To share, you tap the number on their screen. Only what you picked is sent, encrypted from your phone to theirs. Try it.
           </p>
         </div>
 
@@ -67,13 +70,18 @@ export function LiveShareSection() {
                   <span className="block text-base font-bold text-white">Asha</span>
                   Personal · Full name, Primary phone
                 </p>
-                <div className="rounded-[16px] bg-white p-4">
+                <div className="rounded-2xl bg-white p-4">
                   {step === "received" || step === "sending" ? (
                     <Status tone="ok" text="Shared, encrypted end to end." />
                   ) : step === "denied" ? (
                     <Status tone="muted" text="You didn’t share anything." />
+                  ) : step === "wrong" ? (
+                    <Status tone="muted" text="That wasn’t the number on their screen, so nothing was shared." />
                   ) : (
-                    <DotQr value={LIVE_CODE} label="A Live code, holding no details" className="mx-auto w-full max-w-44" />
+                    <>
+                      <DotQr value={LIVE_CODE} label="A Live code, holding no details" className="mx-auto w-full max-w-44" />
+                      <Countdown />
+                    </>
                   )}
                 </div>
               </div>
@@ -85,25 +93,28 @@ export function LiveShareSection() {
                   className="absolute inset-x-2 top-1/2 -translate-y-1/2 rounded-3xl bg-white p-5 shadow-[0_24px_60px_-20px_rgba(11,37,69,0.55)] ring-1 ring-line motion-safe:animate-[say-pop_.35s_cubic-bezier(.34,1.56,.64,1)]"
                 >
                   <p className="font-display text-lg font-bold">Ravi wants your details</p>
-                  <p className="mt-1 text-sm text-muted">Check their screen shows</p>
-                  <p className="my-2 text-center font-display text-4xl font-bold tracking-[0.2em] text-brand-500">{CODE}</p>
-                  <p className="text-sm">They’ll get: Full name, Primary phone.</p>
-                  <div className="mt-4 flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setStep("denied")}
-                      className="flex-1 rounded-xl px-3 py-2.5 text-sm font-semibold text-muted ring-1 ring-line hover:text-ink"
-                    >
-                      Don’t share
-                    </button>
-                    <button
-                      type="button"
-                      onClick={allow}
-                      className="flex-1 rounded-xl bg-ink px-3 py-2.5 text-sm font-bold text-white hover:bg-ink-soft"
-                    >
-                      Allow
-                    </button>
+                  <p className="mt-1 text-sm text-muted">To share, tap the number on their screen.</p>
+                  <div className="my-3 grid grid-cols-3 gap-2">
+                    {CHOICES.map((number) => (
+                      <button
+                        key={number}
+                        type="button"
+                        onClick={() => pick(number)}
+                        aria-label={`Code ${number}`}
+                        className="rounded-xl py-2.5 font-display text-2xl font-bold tracking-[0.15em] text-brand-500 ring-[1.5px] ring-line hover:bg-brand-50 hover:ring-brand-500"
+                      >
+                        {number}
+                      </button>
+                    ))}
                   </div>
+                  <p className="text-sm">They’ll get: Full name, Primary phone.</p>
+                  <button
+                    type="button"
+                    onClick={() => setStep("denied")}
+                    className="mt-4 w-full rounded-xl px-3 py-2.5 text-sm font-semibold text-muted ring-1 ring-line hover:text-ink"
+                  >
+                    Don’t share
+                  </button>
                 </div>
               )}
             </div>
@@ -143,9 +154,9 @@ export function LiveShareSection() {
               )}
               {step === "asking" && (
                 <>
-                  <p className="text-sm text-muted">Asking Asha. Show her this number:</p>
+                  <p className="text-sm text-muted">Asking Asha. She taps this number on her phone:</p>
                   <p className="my-3 font-display text-5xl font-bold tracking-[0.2em] text-brand-500">{CODE}</p>
-                  <p className="text-sm text-muted">Nothing arrives until she allows it.</p>
+                  <p className="text-sm text-muted">Nothing arrives until she taps it.</p>
                 </>
               )}
               {step === "sending" && <p className="text-sm text-muted">Receiving…</p>}
@@ -156,13 +167,13 @@ export function LiveShareSection() {
                   <Detail label="Primary phone" value="98765 43210" />
                 </dl>
               )}
-              {step === "denied" && <p className="text-sm text-muted">Asha didn’t share anything.</p>}
+              {(step === "denied" || step === "wrong") && <p className="text-sm text-muted">Asha didn’t share anything.</p>}
             </div>
           </Phone>
         </div>
 
         <div className="mt-8 flex flex-col items-center gap-3 text-center">
-          {(step === "received" || step === "denied") && (
+          {(step === "received" || step === "denied" || step === "wrong") && (
             <button
               type="button"
               onClick={() => setStep("idle")}
@@ -171,14 +182,42 @@ export function LiveShareSection() {
               Try again
             </button>
           )}
-          <p className="max-w-[40rem] text-sm text-muted">
+          <p className="max-w-160 text-sm text-muted">
             The two-digit number proves it’s the phone in front of you, and each code expires after 45 seconds, so a
-            photo of it is useless. Both phones need the internet. If they can’t reach each other directly,
-            SilenDot’s relay passes the sealed message along. It can’t read it, and it keeps nothing.
+            photo of it is useless. Both phones need the internet. SilenDot’s relay passes the sealed message
+            along. It can’t read it, and it keeps nothing.
           </p>
         </div>
       </div>
     </section>
+  );
+}
+
+const LIFETIME = 45;
+
+function Countdown() {
+  const ref = usePlayWhenVisible<HTMLParagraphElement>();
+  const [left, setLeft] = useState(LIFETIME);
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (!ref.current?.hasAttribute("data-playing")) return;
+      setLeft((s) => (s <= 1 ? LIFETIME : s - 1));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [ref]);
+  return (
+    <p ref={ref} className="mt-3 text-center text-xs font-semibold text-muted">
+      <span className="sr-only">Live codes expire after 45 seconds. </span>
+      <span aria-hidden="true">
+        Expires in 0:{String(left).padStart(2, "0")}
+      </span>
+      <span aria-hidden="true" className="mx-auto mt-1.5 block h-1 w-28 overflow-hidden rounded-full bg-line">
+        <span
+          className="block h-full rounded-full bg-brand-500 transition-[width] duration-1000 ease-linear"
+          style={{ width: `${(left / LIFETIME) * 100}%` }}
+        />
+      </span>
+    </p>
   );
 }
 

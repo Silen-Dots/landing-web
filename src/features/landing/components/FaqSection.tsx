@@ -11,11 +11,11 @@ const QUESTIONS = [
   },
   {
     q: "Does the shop need to install anything?",
-    a: "No. Any billing scanner that reads barcodes works. Each detail is its own barcode, so it lands in the right box.",
+    a: "No. Any billing scanner that reads barcodes works. Each detail is its own barcode, so it lands in the right box. Shops can also make a free counter QR code on this site that tells customers which details to have ready. It needs no account and works offline.",
   },
   {
     q: "Can someone grab my code from behind me?",
-    a: "Codes open blurred until you tap Show QR code, and a live code lasts 45 seconds. Even when scanned, a live code sends nothing until you tap Allow. On Android, your details, codes and backups can’t be screenshotted or screen recorded.",
+    a: "Codes open blurred until you tap Show QR code, and a live code lasts 45 seconds. Even when scanned, a live code sends nothing until you tap the number on their screen. On Android, your details, codes and backups can’t be screenshotted or screen recorded.",
   },
   {
     q: "I lost my phone. Can I get my details back?",
@@ -51,7 +51,7 @@ export function FaqSection() {
                 +
               </span>
             </summary>
-            <p className="mt-3 max-w-[44rem] leading-relaxed text-muted transition-[opacity,translate] duration-500 ease-out-expo -translate-y-2 opacity-0 group-open:translate-y-0 group-open:opacity-100">{a}</p>
+            <p className="mt-3 max-w-176 leading-relaxed text-muted transition-[opacity,translate] duration-500 ease-out-expo -translate-y-2 opacity-0 group-open:translate-y-0 group-open:opacity-100">{a}</p>
           </details>
         ))}
       </div>

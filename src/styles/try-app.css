@@ -1,0 +1,67 @@
+.try-scroll {
+  scrollbar-width: none;
+}
+.try-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .try-push {
+    animation: try-push 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .try-fade {
+    animation: try-fade 0.22s ease-out both;
+  }
+  .try-pop {
+    animation: try-pop 0.3s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  }
+  .try-toast {
+    animation: try-toast 0.25s ease-out both;
+  }
+  .try-scanline {
+    animation: try-scan 2.2s ease-in-out infinite alternate;
+  }
+  .try-fab {
+    animation: try-breathe 2.6s ease-in-out infinite;
+  }
+}
+
+.try-scanline {
+  top: 12%;
+}
+
+@keyframes try-push {
+  from { transform: translateX(28%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes try-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes try-pop {
+  from { transform: scale(0.94); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes try-toast {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes try-scan {
+  from { top: 10%; }
+  to { top: 88%; }
+}
+@keyframes try-breathe {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(52, 211, 153, 0)); }
+  50% { filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.6)); }
+}
+
+.try-zoom {
+  --try-scale: 0.84;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% / var(--try-scale));
+  height: calc(100% / var(--try-scale));
+  transform: scale(var(--try-scale));
+  transform-origin: top left;
+}

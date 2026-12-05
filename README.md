@@ -19,13 +19,21 @@ The live QR code on the page uses the app's live-code shape, and `/counter-qr`
 makes real counter codes that the SilenDot scanner reads. The barcodes are
 illustrations.
 
-Pages: `/`, `/counter-qr`, `/privacy`, `/terms`, and `/b/<code>`, where a
-registered shop's QR code lands when scanned with a phone camera instead of the
-app. The host must serve `index.html` for all of them.
+Pages: `/`, `/counter-qr`, `/privacy`, `/terms`, `/l/<room>` and `/b/<code>`.
+`/b/<code>` is for registered shops in the online version, which is not launched:
+shops use the offline counter QR code for now. The host must serve `index.html`
+for all of them.
 
-`VITE_PLAY_STORE_URL` and `VITE_APP_STORE_URL` turn the "Coming soon" text into
-store buttons. `VITE_BUSINESS_PORTAL_URL` is the SilenDot for Business sign-up
-link; without it the production build offers an email link instead.
+`/l/<room>#<key>` is the app's live QR code. With SilenDot installed, Android
+opens the app straight from the camera or Google Lens. That only works while
+`/.well-known/assetlinks.json` is served from `https://silendot.com` with the
+app's signing fingerprint. Otherwise the page sends Android to Google Play. The
+key stays after the `#`, so it never reaches the server.
+
+The store buttons link to Google Play by the app ID (`com.silendot.app`) and to a
+placeholder App Store page. Set `VITE_PLAY_STORE_URL` and `VITE_APP_STORE_URL` to
+the real listing links once they exist, or change the defaults in
+`src/shared/config/stores.ts`.
 
 App screenshots live in `public/screens/` (WebP, 540px wide). Use only shots
 with sample details. The privacy and terms text is copied from

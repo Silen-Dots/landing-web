@@ -1,4 +1,5 @@
 import { reveal } from "@/shared/motion";
+import { QueueScene } from "./QueueScene";
 /** What gets asked across a crowded counter, every day. */
 const QUESTIONS = [
   "Phone number for the bill?",
@@ -15,7 +16,7 @@ export function CounterQuestions() {
           <h2 {...reveal(0, "title")} className="max-w-[16ch] text-3xl font-bold tracking-tight sm:text-4xl">
             Everyone in the queue hears the answer.
           </h2>
-          <p {...reveal(1)} className="mt-5 max-w-[32rem] text-lg leading-relaxed text-muted">
+          <p {...reveal(1)} className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
             Supermarkets, pharmacies and restaurants ask for your details out loud, with a queue behind you. Once
             you’ve said your number, you can’t take it back.
           </p>
@@ -32,6 +33,10 @@ export function CounterQuestions() {
             </li>
           ))}
         </ul>
+
+        <div {...reveal(0, "zoom")} className="lg:col-span-2">
+          <QueueScene />
+        </div>
       </div>
     </section>
   );

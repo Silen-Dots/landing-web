@@ -42,7 +42,11 @@ const slug = (s: string) =>
  * Canvas rather than a screenshot library: the card is simple, and this
  * keeps the page free of an extra dependency.
  */
-export async function downloadPoster(svg: SVGSVGElement, business: string, labels: string[]) {
+export async function downloadPoster(
+  svg: SVGSVGElement,
+  business: string,
+  asked: { key: string; title: string; required: string[]; optional: string[] }[],
+) {
   await document.fonts.ready;
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
@@ -54,7 +58,12 @@ export async function downloadPoster(svg: SVGSVGElement, business: string, label
   ctx.font = nameFont;
   const nameLines = wrap(ctx, business.trim(), W - PAD * 2).slice(0, 2);
   ctx.font = listFont;
-  const listLines = wrap(ctx, labels.join(", "), W - PAD * 3);
+  const withTitles = asked.some((s) => s.key === "business");
+  const listLines = asked.flatMap((s) => [
+    ...(withTitles ? [s.title.toUpperCase()] : []),
+    ...(s.required.length ? wrap(ctx, s.required.join(", "), W - PAD * 3) : []),
+    ...(s.optional.length ? wrap(ctx, `Optional: ${s.optional.join(", ")}`, W - PAD * 3) : []),
+  ]);
   const cardTop = PAD + 64 + nameLines.length * 88 + 50;
   const H = cardTop + 60 + QR + 80 + listLines.length * 52 + 90;
   canvas.width = W;
@@ -91,8 +100,12 @@ export async function downloadPoster(svg: SVGSVGElement, business: string, label
   ctx.fillText("You’ll be asked for", W / 2, ty);
   ctx.fillStyle = MUTED;
   ctx.font = listFont;
+  const titles = new Set(withTitles ? asked.map((s) => s.title.toUpperCase()) : []);
   for (const line of listLines) {
     ty += 52;
+    const isTitle = titles.has(line);
+    ctx.fillStyle = isTitle ? INK : MUTED;
+    ctx.font = isTitle ? `700 30px Inter, sans-serif` : listFont;
     ctx.fillText(line, W / 2, ty);
   }
 

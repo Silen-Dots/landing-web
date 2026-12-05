@@ -30,7 +30,6 @@ export const PRIVACY: LegalDocument = {
     "paragraphs": [
       "Barcodes: they show the details you picked, so whoever scans them can read those details.",
       "Live share and phone-to-phone transfer: data passes through our relay server, encrypted end to end. The server only passes it along; it cannot read it and does not store it. A live share closes within minutes.",
-      "To find a direct connection between phones, the app contacts public STUN servers run by Google and Cloudflare. Like any internet service, they see your phone’s IP address, but none of your details.",
       "Backup files: locked with a password you choose, and saved wherever you put them. Nobody, including us, can open a backup without that password.",
       "Google Drive backups, only if you connect Google Drive: you sign in with Google, and SilenDot saves backups, locked with your backup password, in a hidden app folder in your own Google Drive. Only SilenDot can see that folder, it keeps your latest 3 backups, and they never reach our server. Google’s privacy policy covers your Google account.",
       "Shop counter codes: when you scan a registered shop’s SilenDot code, the app asks our server for that shop’s name and the details it asks for. The shop sees only how many times a day its code was opened and used, never who scanned it or what you shared."
