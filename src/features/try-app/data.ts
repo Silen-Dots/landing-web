@@ -168,9 +168,9 @@ export function businessFields(d: Details): ShareField[] {
 export type PresetId = "personal" | "social" | "work";
 
 export const HUB_PRESETS: { id: PresetId; title: string; subtitle: string }[] = [
-  { id: "personal", title: "Personal", subtitle: "Name, phones, email" },
+  { id: "personal", title: "Basic", subtitle: "Name, contact number, email" },
   { id: "social", title: "Social", subtitle: "Name, Instagram, X and more" },
-  { id: "work", title: "Work", subtitle: "Name, title, company, email" },
+  { id: "work", title: "Work", subtitle: "Name, designation, company, email" },
 ];
 
 const PRESET_KEYS: Record<PresetId | "individual", string[]> = {

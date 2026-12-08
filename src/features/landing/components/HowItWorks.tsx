@@ -7,7 +7,7 @@ const STEPS = [
   },
   {
     title: "Pick a card",
-    body: "Billing Counter for shops: Individual, Business or Custom. Identity Hub for people you meet: Personal, Social, Work or Custom.",
+    body: "Billing Counter for shops: Individual, Business or Custom. Identity Hub for people you meet: Basic, Social, Work or Custom.",
   },
   {
     title: "Show the code",

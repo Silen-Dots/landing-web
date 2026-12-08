@@ -14,7 +14,6 @@ import {
   Pencil,
   Radio,
   ScanLine,
-  Send,
   ShieldCheck,
   Store,
   UserPlus,
@@ -23,14 +22,13 @@ import {
 import { useState, type ReactNode } from "react";
 import { SUPPORT_EMAIL } from "@/shared/config/links";
 import { useDemo, type ActivityEntry, type MenuPage } from "../demoContext";
-import { AppBar, AppButton, Chip, Group, Scroll, SectionTitle, Switch } from "../components/ui";
+import { AppBar, Group, Scroll, SectionTitle, Switch } from "../components/ui";
 
 const TITLES: Record<MenuPage, string> = {
   history: "Activity log",
   legal: "Legal and policies",
   learn: "Learn to use",
   support: "Customer support",
-  feedback: "Feedback",
   settings: "Settings",
 };
 
@@ -42,7 +40,6 @@ export function MenuScreen({ page }: { page: MenuPage }) {
       {page === "legal" && <LegalPage />}
       {page === "learn" && <LearnPage />}
       {page === "support" && <SupportPage />}
-      {page === "feedback" && <FeedbackPage />}
       {page === "settings" && <SettingsPage />}
     </div>
   );
@@ -202,7 +199,7 @@ function LearnPage() {
         <HelpRow
           icon={<Radio />}
           title="Identity Hub"
-          body="Personal, Social, Work or Custom, for people you meet. The live QR code holds nothing: when someone scans it, tap the two-digit number their screen shows. A code lasts 45 seconds."
+          body="Basic, Social, Work or Custom, for people you meet. The live QR code holds nothing: when someone scans it, tap the two-digit number their screen shows. A code lasts 45 seconds."
         />
         <HelpRow icon={<ListChecks />} title="Custom" body="Tick exactly what goes into the code. Aadhaar, passport and driving licence numbers never do." />
       </Group>
@@ -240,21 +237,11 @@ const FAQ = [
 ];
 
 function SupportPage() {
-  const { openPage, pop } = useDemo();
   const [open, setOpen] = useState<number | null>(null);
   return (
     <Scroll className="px-5 pt-6 pb-6">
       <Group>
         <LinkTile icon={<Mail />} title="Email support" subtitle={SUPPORT_EMAIL} href={`mailto:${SUPPORT_EMAIL}?subject=SilenDot%20support`} />
-        <LinkTile
-          icon={<MessageSquareText />}
-          title="Send feedback"
-          subtitle="Ideas, problems, anything"
-          onClick={() => {
-            pop();
-            openPage("feedback");
-          }}
-        />
       </Group>
       <SectionTitle>Common questions</SectionTitle>
       <Group>
@@ -274,55 +261,6 @@ function SupportPage() {
         ))}
       </Group>
     </Scroll>
-  );
-}
-
-const KINDS = ["Idea", "Problem", "Praise"] as const;
-
-function FeedbackPage() {
-  const { say, pop } = useDemo();
-  const [kind, setKind] = useState<(typeof KINDS)[number]>("Idea");
-  const [message, setMessage] = useState("");
-  return (
-    <>
-      <Scroll className="px-5 pt-6 pb-4">
-        <p className="text-[15.5px] font-bold text-ink">What’s it about?</p>
-        <div className="mt-2 flex gap-2">
-          {KINDS.map((k) => (
-            <Chip key={k} selected={kind === k} onClick={() => setKind(k)}>
-              {k}
-            </Chip>
-          ))}
-        </div>
-        <label className="mt-6 block">
-          <span className="sr-only">Your feedback</span>
-          <textarea
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            rows={6}
-            maxLength={1000}
-            placeholder="Tell us what you think, or what went wrong"
-            className="w-full resize-none rounded-[14px] border border-line bg-surface px-4 py-4.5 text-base font-medium text-ink outline-none placeholder:text-muted focus:border-ink focus:ring-1 focus:ring-ink"
-          />
-        </label>
-        <p className="mt-4 text-[12.5px] font-medium text-muted">
-          This opens your email app with your message filled in. Nothing is sent until you send it there.
-        </p>
-      </Scroll>
-      <div className="px-4 pt-2 pb-4">
-        <AppButton
-          icon={<Send className="size-4.5" />}
-          disabled={message.trim().length === 0}
-          onClick={() => {
-            window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(`SilenDot feedback: ${kind}`)}&body=${encodeURIComponent(message)}`;
-            say("Opening your email app.");
-            pop();
-          }}
-        >
-          Send feedback
-        </AppButton>
-      </div>
-    </>
   );
 }
 

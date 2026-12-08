@@ -1,5 +1,5 @@
 import QRCode from "qrcode";
-import { useMemo } from "react";
+import { useMemo, type CSSProperties } from "react";
 
 const FINDER = 7;
 
@@ -24,11 +24,13 @@ export function DotQr({
   label,
   className = "",
   sturdy = false,
+  animated = false,
 }: {
   value: string;
   label: string;
   className?: string;
   sturdy?: boolean;
+  animated?: boolean;
 }) {
   const { size, dark } = useMemo(() => {
     const { modules } = QRCode.create(value, { errorCorrectionLevel: "M" });
@@ -54,12 +56,12 @@ export function DotQr({
       <rect x={-quiet} y={-quiet} width={box} height={box} fill="#fff" />
       {finders.map(([fx, fy]) =>
         sturdy ? (
-          <g key={`${fx}-${fy}`} fill="#000">
+          <g key={`${fx}-${fy}`} fill="#000" className={animated ? "qr-finder" : undefined}>
             <path fillRule="evenodd" d={`${roundedBox(fx, fy, 7, 7, 0.35)}${roundedBox(fx + 1, fy + 1, 5, 5, 0.2)}`} />
             <rect x={fx + 2} y={fy + 2} width={3} height={3} rx={0.25} />
           </g>
         ) : (
-        <g key={`${fx}-${fy}`} fill="#000">
+        <g key={`${fx}-${fy}`} fill="#000" className={animated ? "qr-finder" : undefined}>
           <path
             fillRule="evenodd"
             d={`M${fx + 1.6} ${fy}h3.8a1.6 1.6 0 0 1 1.6 1.6v3.8a1.6 1.6 0 0 1-1.6 1.6h-3.8a1.6 1.6 0 0 1-1.6-1.6v-3.8a1.6 1.6 0 0 1 1.6-1.6z
@@ -70,7 +72,15 @@ export function DotQr({
         ),
       )}
       {dark.map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x + 0.5} cy={y + 0.5} r={0.46} fill="#000" />
+        <circle
+          key={`${x}-${y}`}
+          cx={x + 0.5}
+          cy={y + 0.5}
+          r={0.46}
+          fill="#000"
+          className={animated ? "qr-dot" : undefined}
+          style={animated ? ({ "--d": `${Math.round(Math.hypot(x - size / 2, y - size / 2) * 22)}ms` } as CSSProperties) : undefined}
+        />
       ))}
     </svg>
   );

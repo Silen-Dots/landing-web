@@ -25,7 +25,7 @@ const TASKS: Task[] = [
   {
     event: "shared",
     title: "Share your number with a friend",
-    steps: "Identity Hub → Personal → Show QR code. When Ravi scans it, tap the number his screen shows.",
+    steps: "Identity Hub → Basic → Show QR code. When Ravi scans it, tap the number his screen shows.",
     start: { tab: "home" },
   },
   {

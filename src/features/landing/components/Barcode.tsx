@@ -15,12 +15,29 @@ const layout = (widths: number[]) => {
   return { total, bars: widths.map((w, i) => ({ x: starts[i]!, w })).filter((_, i) => i % 2 === 0) };
 };
 
-export function Barcode({ text, className = "h-14" }: { text: string; className?: string }) {
+export function Barcode({
+  text,
+  className = "h-14",
+  animated = false,
+}: {
+  text: string;
+  className?: string;
+  animated?: boolean;
+}) {
   const { total, bars } = layout(barsFor(text));
   return (
     <svg viewBox={`0 0 ${total} 40`} preserveAspectRatio="none" className={`w-full ${className}`} aria-hidden="true">
-      {bars.map((bar) => (
-        <rect key={bar.x} x={bar.x} y={0} width={bar.w} height={40} fill="#000" />
+      {bars.map((bar, i) => (
+        <rect
+          key={bar.x}
+          x={bar.x}
+          y={0}
+          width={bar.w}
+          height={40}
+          fill="#000"
+          className={animated ? "bar-grow" : undefined}
+          style={animated ? ({ "--b": i } as CSSProperties) : undefined}
+        />
       ))}
     </svg>
   );

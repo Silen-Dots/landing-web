@@ -1,45 +1,40 @@
 import { StoreLinks } from "@/shared/components/StoreLinks";
-import { reveal, usePointerGlow, useTilt } from "@/shared/motion";
-import { CounterDemo } from "./CounterDemo";
+import { reveal } from "@/shared/motion";
+import { HeroBarcodeCard } from "./HeroBarcodeCard";
+import { HeroQrCard } from "./HeroQrCard";
 
-const HEADLINE = "Your number is nobody else’s business.";
+const TAGLINE = "Scan smart, move fast";
 
 export function Hero() {
-  const glow = usePointerGlow<HTMLElement>();
-  const tilt = useTilt<HTMLDivElement>(5);
   return (
-    <section id="top" ref={glow} className="pointer-glow relative isolate overflow-hidden bg-ink text-white">
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="aurora aurora-a -top-40 -left-32 size-136 bg-brand-500/30" />
-        <div className="aurora aurora-b -right-40 -bottom-48 size-152 bg-mint/20" />
-      </div>
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pt-14 pb-20 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:pt-20 lg:pb-28">
-        <div>
-          <h1 className="max-w-[12ch] text-[clamp(2.75rem,6.6vw,5.5rem)] leading-[0.98] font-bold tracking-[-0.04em]">
-            {HEADLINE.split(" ").map((word, i) => (
+    <section id="top" className="border-b border-line bg-paper">
+      <div className="mx-auto max-w-6xl px-5 pt-14 pb-16 sm:px-8 lg:pt-16 lg:pb-20">
+        <div className="grid gap-5 lg:grid-cols-2 lg:items-end">
+          <h1 className="text-[clamp(2.5rem,5.6vw,4.25rem)] leading-[1.02] font-bold tracking-[-0.04em]">
+            {TAGLINE.split(" ").map((word, i) => (
               <span key={i}>
-                <span {...reveal(i, "word")}>{word}</span>{" "}
+                <span {...reveal(i, "word")} className={i >= 2 ? "text-brand-500" : undefined}>
+                  {word}
+                </span>{" "}
               </span>
             ))}
           </h1>
-          <p {...reveal(7)} className="mt-7 max-w-136 text-lg leading-relaxed text-on-ink-muted sm:text-xl">
-            At the billing counter, show a code instead of saying your phone number, name or address out loud.
-            SilenDot keeps your details on your phone and shares only what you pick.
+          <p {...reveal(3)} className="max-w-lg text-lg leading-relaxed text-muted lg:justify-self-end lg:pb-2">
+            Two simple ways to share your details without saying them out loud.
           </p>
-          <div {...reveal(9)} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <StoreLinks onDark />
+        </div>
+
+        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2">
+          <div {...reveal(4, "up")} className="h-full min-w-0">
+            <HeroBarcodeCard />
+          </div>
+          <div {...reveal(5, "up")} className="h-full min-w-0">
+            <HeroQrCard />
           </div>
         </div>
 
-        <div {...reveal(5, "zoom")} className="mx-auto w-full max-w-sm">
-          <div className="float">
-            <div
-              ref={tilt}
-              className="tilt rounded-[44px] bg-paper p-4 text-ink shadow-[0_40px_90px_-30px_rgba(0,0,0,0.6)] ring-8 ring-white/10 sm:p-5"
-            >
-              <CounterDemo />
-            </div>
-          </div>
+        <div {...reveal(6, "up")} className="mt-10 flex justify-center">
+          <StoreLinks large className="justify-center" />
         </div>
       </div>
     </section>

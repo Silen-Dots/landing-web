@@ -140,11 +140,11 @@ export const PRIVACY: LegalDocument = {
         },
         {
           "kind": "subheading",
-          "text": "Feedback and support"
+          "text": "Support"
         },
         {
           "kind": "text",
-          "text": "Feedback and support requests open your email app with a message addressed to us. Nothing is sent until you send it. We use what you send, including your email address, only to reply and to improve SilenDot."
+          "text": "Support requests open your email app with a message addressed to us. Nothing is sent until you send it. We use what you send, including your email address, only to reply and to improve SilenDot."
         }
       ]
     },
@@ -170,7 +170,7 @@ export const PRIVACY: LegalDocument = {
       "blocks": [
         {
           "kind": "text",
-          "text": "Like any internet service, our server receives your IP address and basic connection details (such as the time and the app version) when the app uses the relay, sends scan counts or looks up a shop code. We use this only to deliver the connection, keep the service secure and prevent abuse. Server logs are size-limited and overwritten automatically as new entries arrive, and are not used to identify you or build a profile."
+          "text": "Like any internet service, our server receives your IP address and basic connection details (such as the time and the app version) when the app uses the relay or sends scan counts. We use this only to deliver the connection, keep the service secure and prevent abuse. Server logs are size-limited and overwritten automatically as new entries arrive, and are not used to identify you or build a profile."
         }
       ]
     },
@@ -199,7 +199,7 @@ export const PRIVACY: LegalDocument = {
             "<b>Photos:</b> only when you pick a profile or business photo. The photo is cropped and stored in the app.",
             "<b>Contacts:</b> only when you tap Save to phone contacts, to add that contact.",
             "<b>Fingerprint or face (biometrics):</b> only for app lock, checked by your phone.",
-            "<b>Internet:</b> for live sharing, phone-to-phone transfer, cloud backups, shop code look-ups and anonymous scan counts. Barcodes, offline codes and file backups work without it."
+            "<b>Internet:</b> for live sharing, phone-to-phone transfer, cloud backups and anonymous scan counts. Barcodes, offline codes and file backups work without it."
           ]
         },
         {
@@ -268,7 +268,7 @@ export const PRIVACY: LegalDocument = {
           "items": [
             "Google (Google Drive and Google sign-in), Apple (iCloud) and Microsoft (OneDrive) for cloud backups you choose to connect.",
             "DB-IP for approximate location estimates from IP addresses.",
-            "Bharti Airtel, the internet provider for our own relay and statistics server, which we run in Bengaluru, India."
+            "Amazon Web Services (AWS), which hosts our relay and statistics server in Mumbai, India."
           ]
         },
         {
