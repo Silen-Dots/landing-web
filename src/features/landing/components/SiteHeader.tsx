@@ -57,9 +57,9 @@ export function SiteHeader() {
         scrolled ? "border-line" : "border-transparent"
       }`}
     >
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
         <a href="#top" aria-label="SilenDot home">
-          <Wordmark height={32} />
+          <Wordmark height={40} tagline taglineClassName="hidden sm:block" />
         </a>
         <nav aria-label="Sections" className="hidden items-center gap-7 text-sm font-semibold text-muted lg:flex">
           {LINKS.map((link) => {

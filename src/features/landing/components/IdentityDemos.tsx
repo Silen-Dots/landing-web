@@ -39,7 +39,7 @@ export function BarcodePhone() {
 export function HomePhone() {
   return (
     <DemoPhone
-      label="SilenDot home: Identity Hub with Personal, Social, Work and Custom, and Billing Counter with Individual, Business and Custom"
+      label="SilenDot home: Identity Hub with Basic, Social, Work and Custom, and Billing Counter with Individual, Business and Custom"
       screens={[{ src: "app-home", className: "" }]}
     />
   );

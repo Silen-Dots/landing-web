@@ -3,9 +3,9 @@ import { Wordmark } from "./BrandMark";
 
 export function SimpleHeader() {
   return (
-    <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+    <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
       <Link to="/" aria-label="SilenDot home">
-        <Wordmark height={32} />
+        <Wordmark height={40} tagline taglineClassName="hidden sm:block" />
       </Link>
       <a
         href={`${import.meta.env.BASE_URL}#get`}

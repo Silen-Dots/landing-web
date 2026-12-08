@@ -1,4 +1,4 @@
-import { ChevronRight, GraduationCap, Headset, History, LogOut, Mail, MessageSquarePlus, Phone, Settings, ShieldCheck } from "lucide-react";
+import { ChevronRight, GraduationCap, Headset, History, LogOut, Mail, Phone, Settings, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/shared/components/BrandMark";
 import { useDemo, type MenuPage } from "../demoContext";
@@ -9,7 +9,6 @@ const ITEMS: { page: MenuPage; label: string; Icon: typeof History }[] = [
   { page: "legal", label: "Legal and policies", Icon: ShieldCheck },
   { page: "learn", label: "Learn to use", Icon: GraduationCap },
   { page: "support", label: "Customer support", Icon: Headset },
-  { page: "feedback", label: "Feedback", Icon: MessageSquarePlus },
   { page: "settings", label: "Settings", Icon: Settings },
 ];
 

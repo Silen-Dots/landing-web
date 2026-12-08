@@ -127,13 +127,13 @@ export function HomeScreen() {
             {
               key: "individual",
               title: "Individual",
-              subtitle: "Name, phones, email & more",
+              subtitle: "Name, contact number, email & more",
               Icon: User,
               go: {
                 name: "barcode",
                 keys: presetFields("individual", barcodeFields(details)).map((f) => f.key),
                 source: "personal",
-                heading: "Personal",
+                heading: "Individual",
                 from: "counter",
               },
             },

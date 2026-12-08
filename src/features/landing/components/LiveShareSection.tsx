@@ -9,9 +9,9 @@ const CODE = 47;
 const CHOICES = [83, CODE, 29];
 
 const PRESETS = [
-  { name: "Personal", body: "Name, phones, email" },
+  { name: "Basic", body: "Name, contact number, email" },
   { name: "Social", body: "Name, Instagram, X, Facebook and more" },
-  { name: "Work", body: "Name, title, company, work email, LinkedIn, GitHub" },
+  { name: "Work", body: "Name, designation, company, work email, LinkedIn, GitHub" },
 ];
 const FLY_MS = 950;
 
@@ -68,7 +68,7 @@ export function LiveShareSection() {
               <div className="rounded-[22px] bg-ink p-2">
                 <p className="px-3 pt-2 pb-3 text-sm text-on-ink-muted">
                   <span className="block text-base font-bold text-white">Asha</span>
-                  Personal · Full name, Primary phone
+                  Basic · Full name, Primary phone
                 </p>
                 <div className="rounded-2xl bg-white p-4">
                   {step === "received" || step === "sending" ? (

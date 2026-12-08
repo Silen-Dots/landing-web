@@ -17,7 +17,7 @@ export type Screen =
 
 export type BarcodeFrom = "counter" | "shop" | "custom";
 
-export type MenuPage = "history" | "legal" | "learn" | "support" | "feedback" | "settings";
+export type MenuPage = "history" | "legal" | "learn" | "support" | "settings";
 
 export interface ActivityEntry {
   id: number;

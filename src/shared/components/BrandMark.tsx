@@ -49,7 +49,7 @@ export function BrandIcon({ size = 56, className = "" }: { size?: number; classN
       style={{ width: size, height: size, borderRadius: size * 0.225 }}
       aria-hidden="true"
     >
-      <BrandMark size={(size * HEIGHT) / 1024} onDark />
+      <BrandMark size={size * 0.6} onDark />
     </span>
   );
 }
@@ -77,16 +77,18 @@ export function WordmarkText({
 
 /**
  * Mark + name, in the brand lockup's proportions: the name is 0.545 of the
- * mark's height, set 0.217 of it away. [tagline] adds "Scan, not say."
+ * mark's height, set 0.217 of it away. [tagline] adds "Scan smart, move fast"
  */
 export function Wordmark({
   height = 28,
   tagline = false,
+  taglineClassName = "",
   onDark = false,
   className = "",
 }: {
   height?: number;
   tagline?: boolean;
+  taglineClassName?: string;
   onDark?: boolean;
   className?: string;
 }) {
@@ -97,10 +99,10 @@ export function Wordmark({
         <WordmarkText size={height * 0.545} onDark={onDark} className="leading-none" />
         {tagline && (
           <span
-            className={`font-normal ${onDark ? "text-tagline-on-ink" : "text-tagline"}`}
+            className={`font-normal ${onDark ? "text-tagline-on-ink" : "text-tagline"} ${taglineClassName}`}
             style={{ fontSize: Math.max(12, height * 0.144), marginTop: height * 0.09, marginLeft: height * 0.03 }}
           >
-            Scan, not say.
+            Scan smart, move fast
           </span>
         )}
       </span>
