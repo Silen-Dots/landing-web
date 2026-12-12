@@ -29,12 +29,6 @@ const TASKS: Task[] = [
     start: { tab: "home" },
   },
   {
-    event: "shop-barcode",
-    title: "Answer a shop’s counter QR",
-    steps: "Tap the green scan button → Shop counter QR → Show barcode.",
-    start: { tab: "home", screen: { name: "scan" } },
-  },
-  {
     event: "contact-saved",
     title: "Save someone you just met",
     steps: "Scan → A friend’s QR → Save to SilenDot App. Then find Ravi in Contacts.",

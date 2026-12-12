@@ -1,4 +1,4 @@
-import { CameraOff, CloudUpload, EyeOff, Fingerprint, IdCard, ListChecks, LockKeyhole, Tag, UserX } from "lucide-react";
+import { CameraOff, CloudUpload, EyeOff, Fingerprint, ListChecks, LockKeyhole, Tag, UserX } from "lucide-react";
 import { reveal, usePointerGlow } from "@/shared/motion";
 
 const POINTS = [
@@ -23,11 +23,6 @@ const POINTS = [
     body: "On Android, your details, codes and backups can’t be screenshotted or screen recorded.",
   },
   {
-    Icon: IdCard,
-    title: "ID numbers masked",
-    body: "Aadhaar shows as XXXX XXXX 1234. Seeing the full number takes your fingerprint, face or phone PIN.",
-  },
-  {
     Icon: Tag,
     title: "Labels, not values",
     body: "The share screen names what’s in the code, like “Primary phone”. The person behind you never sees the number.",
@@ -35,7 +30,7 @@ const POINTS = [
   {
     Icon: ListChecks,
     title: "You pick every time",
-    body: "Nothing goes into a code unless you pick it. Aadhaar, passport and driving licence numbers never do.",
+    body: "Nothing goes into a code unless you pick it.",
   },
   {
     Icon: Fingerprint,

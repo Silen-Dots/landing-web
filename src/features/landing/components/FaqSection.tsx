@@ -11,7 +11,7 @@ const QUESTIONS = [
   },
   {
     q: "Does the shop need to install anything?",
-    a: "No. Any billing scanner that reads barcodes works. Each detail is its own barcode, so it lands in the right box. Shops can also make a free counter QR code on this site that tells customers which details to have ready. It needs no account and works offline.",
+    a: "No. Any billing scanner that reads barcodes works. Each detail is its own barcode, so it lands in the right box.",
   },
   {
     q: "Can someone grab my code from behind me?",
@@ -19,7 +19,7 @@ const QUESTIONS = [
   },
   {
     q: "I lost my phone. Can I get my details back?",
-    a: "Only from a backup or a phone-to-phone transfer you made earlier. Turn on Google Drive backups in Settings and SilenDot backs up daily, weekly or monthly, keeping your latest 3.",
+    a: "Only from a backup or a phone-to-phone transfer you made earlier. Turn on Google Drive backups from Menu › Backup and SilenDot backs up daily, weekly or monthly, keeping your latest 3.",
   },
   {
     q: "I forgot my backup password.",

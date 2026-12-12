@@ -228,7 +228,7 @@ export function QrShareScreen({ preset, keys }: { preset?: PresetId; keys?: stri
       </div>
 
       <ShareButton onClick={revealed ? () => goHome() : () => setRevealed(true)}>
-        {revealed ? "Close & return home" : "Show QR code"}
+        {revealed ? "Close" : "Show QR code"}
       </ShareButton>
     </div>
   );

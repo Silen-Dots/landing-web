@@ -15,14 +15,12 @@ ink `#0B2545`, emerald `#059669`, mint `#34D399`, paper `#F1F5F9`, Inter for
 text and Space Grotesk for headings. They're defined once as Tailwind theme
 tokens in `src/index.css`.
 
-The live QR code on the page uses the app's live-code shape, and `/counter-qr`
-makes real counter codes that the SilenDot scanner reads. The barcodes are
+The live QR code on the page uses the app's live-code shape. The barcodes are
 illustrations.
 
-Pages: `/`, `/counter-qr`, `/privacy`, `/terms`, `/l/<room>` and `/b/<code>`.
-`/b/<code>` is for registered shops in the online version, which is not launched:
-shops use the offline counter QR code for now. The host must serve `index.html`
-for all of them.
+Pages: `/`, `/try`, `/privacy`, `/terms`, `/l/<room>` and `/b/<code>`.
+`/b/<code>` is for registered shops in the online version, which is not launched.
+The host must serve `index.html` for all of them.
 
 `/l/<room>#<key>` is the app's live QR code. With SilenDot installed, Android
 opens the app straight from the camera or Google Lens. That only works while

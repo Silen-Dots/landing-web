@@ -10,14 +10,13 @@ export type Screen =
   | { name: "pick"; format: "live" | "barcode" }
   | { name: "scan" }
   | { name: "scanned" }
-  | { name: "shop" }
   | { name: "contact"; id: string }
   | { name: "edit" }
   | { name: "menu"; page: MenuPage };
 
-export type BarcodeFrom = "counter" | "shop" | "custom";
+export type BarcodeFrom = "counter" | "custom";
 
-export type MenuPage = "history" | "legal" | "learn" | "support" | "settings";
+export type MenuPage = "history" | "learn" | "backup" | "transfer" | "legal" | "support";
 
 export interface ActivityEntry {
   id: number;
@@ -28,7 +27,7 @@ export interface ActivityEntry {
   changes?: string[];
 }
 
-export type DemoEvent = "shared" | "counter-done" | "shop-barcode" | "contact-saved" | "custom-shared";
+export type DemoEvent = "shared" | "counter-done" | "contact-saved" | "custom-shared";
 
 export interface DemoState {
   tab: Tab;
@@ -38,7 +37,6 @@ export interface DemoState {
   toast: { id: number; text: string } | null;
   menuOpen: boolean;
   activity: ActivityEntry[];
-  appLock: boolean;
 }
 
 export interface DemoApi extends DemoState {
@@ -54,7 +52,6 @@ export interface DemoApi extends DemoState {
   emit: (event: DemoEvent) => void;
   setMenu: (open: boolean) => void;
   openPage: (page: MenuPage) => void;
-  setAppLock: (on: boolean) => void;
   signOut: () => void;
 }
 

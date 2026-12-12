@@ -15,8 +15,8 @@ export interface LegalDocument {
 }
 
 export const COMPANY = "Vyomnexara Consulting LLP";
-export const EFFECTIVE = "5 December 2026";
-export const UPDATED = "5 December 2026";
+export const EFFECTIVE = "11 December 2026";
+export const UPDATED = "12 December 2026";
 
 export const PRIVACY: LegalDocument = {
   "title": "Privacy Policy",
@@ -57,17 +57,20 @@ export const PRIVACY: LegalDocument = {
         {
           "kind": "list",
           "items": [
-            "<b>Your profile:</b> name, phone numbers, email addresses, postal addresses, date of birth, gender, social and website links, and a profile photo if you add one.",
-            "<b>Identity numbers</b> you choose to save, such as PAN, Aadhaar, passport or driving licence numbers. These are shown masked and are never put into any barcode or QR code.",
-            "<b>Businesses:</b> business name, GSTIN, PAN, phone numbers, email and billing address.",
-            "<b>Contacts:</b> details of people you scan and choose to save.",
+            "<b>Your profile:</b> name, phone numbers and which of them are on WhatsApp, email addresses, postal addresses, date of birth, gender, job title, company, work email, social and website links, custom fields you add, and a profile photo if you add one.",
+            "<b>Businesses:</b> business name, owner name, GSTIN, PAN, TAN, phone numbers, email, website, billing address, social links and a photo or logo if you add one.",
+            "<b>Contacts:</b> details of people you scan and choose to save. Contacts you delete stay in the app’s trash for 30 days.",
             "<b>Activity history</b> of what you added, changed, shared and backed up, kept for up to 90 days.",
-            "<b>Unsaved form drafts and app settings.</b>"
+            "<b>Unsaved form drafts</b>, kept for 14 days, and <b>app settings</b>."
           ]
         },
         {
           "kind": "text",
-          "text": "This data is encrypted on the phone. The encryption key is held in your phone’s secure keystore (Android Keystore or Apple Keychain). You can also turn on app lock, which uses your phone’s fingerprint, face or screen-lock check. SilenDot never receives your fingerprint or face data; your phone only tells the app whether the check passed."
+          "text": "Your details are encrypted on the phone. The encryption key is held in your phone’s secure keystore (Android Keystore or Apple Keychain). App settings, the email of a connected cloud account and scan counts waiting to be sent are kept in the app’s private storage."
+        },
+        {
+          "kind": "text",
+          "text": "App lock is always on. SilenDot asks for your phone’s fingerprint, face or screen-lock check when you open it and again after 15 minutes away. SilenDot never receives your fingerprint or face data; your phone only tells the app whether the check passed."
         },
         {
           "kind": "text",
@@ -84,11 +87,11 @@ export const PRIVACY: LegalDocument = {
         },
         {
           "kind": "subheading",
-          "text": "Billing Counter barcodes and offline QR codes"
+          "text": "Billing Counter barcodes"
         },
         {
           "kind": "text",
-          "text": "These codes contain the details you picked, readable by anyone who scans them. They are created on your phone and work without the internet. We are not involved and receive nothing. Show them only to the person you intend to share with."
+          "text": "These barcodes contain the details you picked, readable by anyone who scans them. They are created on your phone and work without the internet. We are not involved and receive nothing. Show them only to the person you intend to share with."
         },
         {
           "kind": "subheading",
@@ -96,7 +99,7 @@ export const PRIVACY: LegalDocument = {
         },
         {
           "kind": "text",
-          "text": "The live QR code contains only a one-time room code and a secret key, not your details. When someone scans it, their screen shows a number and you confirm by tapping the same number on your phone. Only then are your chosen details sent. They are encrypted on your phone (ChaCha20-Poly1305) and pass through our relay server, which forwards them without being able to read them and does not store them. A live code expires after 45 seconds."
+          "text": "The live QR code contains only a one-time room code and a secret key, not your details. When someone scans it with SilenDot, their first name and a two-digit number are sent to your phone, encrypted, and you confirm by tapping the number their screen shows. Only then are your chosen details sent. They are encrypted on your phone (ChaCha20-Poly1305) and pass through our relay server, which forwards them without being able to read them and does not store them. A live code expires after 45 seconds."
         },
         {
           "kind": "subheading",
@@ -104,7 +107,7 @@ export const PRIVACY: LegalDocument = {
         },
         {
           "kind": "text",
-          "text": "Phone-to-phone transfer works the same way: your data is encrypted end to end and passes through our relay server, which cannot read it and does not store it."
+          "text": "Phone-to-phone transfer uses a four-digit code that lasts five minutes. Your data is encrypted end to end and passes through our relay server, which cannot read it and does not store it."
         },
         {
           "kind": "subheading",
@@ -120,7 +123,7 @@ export const PRIVACY: LegalDocument = {
         },
         {
           "kind": "text",
-          "text": "If you connect a cloud service, SilenDot saves password-locked backups to a private app folder in your own account: Google Drive on Android, iCloud on iPhone, or Microsoft OneDrive where it is offered. You sign in with that service directly. SilenDot asks only for access to its own app folder (on Google Drive, the hidden app-data folder), not your other files. The account email is shown in the app so you know which account is connected. SilenDot keeps your newest three backups there. Backups go straight from your phone to your account and never pass through our servers. The provider cannot open them without your backup password. The provider’s own privacy policy covers your account with them."
+          "text": "If you connect a cloud service, SilenDot saves password-locked backups to a private app folder in your own account: Google Drive on Android or iPhone, or iCloud on iPhone. You sign in with that service directly. SilenDot asks only for access to its own app folder (on Google Drive, the hidden app-data folder), not your other files. The account email is shown in the app so you know which account is connected. So that cloud backups, including automatic daily, weekly or monthly backups, can run without asking each time, the app keeps your backup password in your phone’s secure keystore. SilenDot keeps your newest three backups there. Backups go straight from your phone to your account and never pass through our servers. The provider cannot open them without your backup password. The provider’s own privacy policy covers your account with them."
         },
         {
           "kind": "subheading",
@@ -128,15 +131,7 @@ export const PRIVACY: LegalDocument = {
         },
         {
           "kind": "text",
-          "text": "When you tap Save to phone contacts, the app adds that one contact to your phone’s address book. When you share a code, file or link through your phone’s share sheet, the app you choose handles it under its own terms."
-        },
-        {
-          "kind": "subheading",
-          "text": "Shop counter codes"
-        },
-        {
-          "kind": "text",
-          "text": "When you scan a shop’s counter QR code, the app reads which details the shop asks for and shows you matching barcodes. Offline counter codes are read entirely on your phone. If a shop’s code links to our server, the app fetches that shop’s name and the details it asks for, and records an anonymous count that the code was opened and used. The shop never learns who scanned or what you shared."
+          "text": "When you call, message or email a contact, your phone’s own app opens. When you share a code, file or link through your phone’s share sheet, the app you choose handles it under its own terms."
         },
         {
           "kind": "subheading",
@@ -153,7 +148,7 @@ export const PRIVACY: LegalDocument = {
       "blocks": [
         {
           "kind": "text",
-          "text": "When you scan a QR code with SilenDot, the app adds one to a count on your phone and sends the counts to our server about once an hour. Each count contains only the date, the type of code (SilenDot, contact card, UPI or other), the number of scans and whether the phone is Android or iPhone."
+          "text": "When you scan a QR code with SilenDot, the app adds one to a count on your phone and sends the counts to our server about once an hour. Each count contains only the date, the type of code (SilenDot, contact card or other), the number of scans and whether the phone is Android or iPhone. Counts that have not been sent yet are kept on your phone for up to 7 days."
         },
         {
           "kind": "text",
@@ -161,7 +156,7 @@ export const PRIVACY: LegalDocument = {
         },
         {
           "kind": "text",
-          "text": "Our server estimates the approximate country, state and city from the internet (IP) address of the request, adds the count to that place’s daily total and does not store the IP address with it. Totals are only used in aggregate, and cities with fewer than five scans in a day are not shown. Location estimates use IP Geolocation by DB-IP."
+          "text": "Our server estimates the approximate country, state and city from the internet (IP) address of the request, adds the count to that place’s daily total and does not store the IP address with it. Totals are only used in aggregate, and in city-level statistics, cities with fewer than five scans in a day are not shown. Location estimates use IP Geolocation by DB-IP."
         }
       ]
     },
@@ -196,10 +191,10 @@ export const PRIVACY: LegalDocument = {
           "kind": "list",
           "items": [
             "<b>Camera:</b> only to scan codes while the scanner is open. Camera images are not saved or sent.",
-            "<b>Photos:</b> only when you pick a profile or business photo. The photo is cropped and stored in the app.",
-            "<b>Contacts:</b> only when you tap Save to phone contacts, to add that contact.",
-            "<b>Fingerprint or face (biometrics):</b> only for app lock, checked by your phone.",
-            "<b>Internet:</b> for live sharing, phone-to-phone transfer, cloud backups and anonymous scan counts. Barcodes, offline codes and file backups work without it."
+            "<b>Photos:</b> only when you pick a profile or business photo, or a picture of a code to scan. A profile or business photo is cropped and stored in the app; a picture you scan is read on the phone and not kept.",
+            "<b>Notifications:</b> for birthday reminders of contacts you saved. Reminders are scheduled on your phone.",
+            "<b>Fingerprint or face (biometrics):</b> for app lock, checked by your phone.",
+            "<b>Internet:</b> for live sharing, phone-to-phone transfer, cloud backups and anonymous scan counts. Billing Counter barcodes and file backups work without it."
           ]
         },
         {
@@ -227,10 +222,9 @@ export const PRIVACY: LegalDocument = {
         {
           "kind": "list",
           "items": [
-            "<b>On your phone:</b> delete anything inside the app, or uninstall SilenDot to remove all of it. We hold no copy, so there is nothing for us to delete.",
+            "<b>On your phone:</b> delete anything inside the app, use Sign out in the app menu to erase everything SilenDot keeps on the phone, or uninstall SilenDot. Sign out does not delete your cloud backups. We hold no copy, so there is nothing for us to delete.",
             "<b>Google Drive backups:</b> stay in your Drive until you delete them. In Google Drive open Settings, then Manage apps, then SilenDot, and choose Delete hidden app data.",
             "<b>iCloud backups:</b> on your iPhone open Settings, then your name, then iCloud, then Manage Account Storage, then SilenDot, and choose Delete Data.",
-            "<b>OneDrive backups:</b> delete the SilenDot folder inside Apps in your OneDrive.",
             "<b>Backup files</b> you saved elsewhere stay there until you delete them.",
             "<b>Anonymous scan counts</b> are aggregate totals that cannot be linked to you, so they are kept for statistics.",
             "<b>Emails</b> you send us are kept only as long as needed to help you and then deleted."
@@ -266,7 +260,8 @@ export const PRIVACY: LegalDocument = {
         {
           "kind": "list",
           "items": [
-            "Google (Google Drive and Google sign-in), Apple (iCloud) and Microsoft (OneDrive) for cloud backups you choose to connect.",
+            "Google (Google Drive and Google sign-in) and Apple (iCloud) for cloud backups you choose to connect.",
+            "Google ML Kit, which reads codes from the camera on Android. Codes are read on the phone.",
             "DB-IP for approximate location estimates from IP addresses.",
             "Amazon Web Services (AWS), which hosts our relay and statistics server in Mumbai, India."
           ]
@@ -411,7 +406,7 @@ export const TERMS: LegalDocument = {
       "blocks": [
         {
           "kind": "text",
-          "text": "Live QR sharing and phone-to-phone transfer need an internet connection and our relay server. Cloud backups depend on Google, Apple or Microsoft. These may sometimes be slow or unavailable, and we do not guarantee they will always work. Barcodes, offline codes and file backups work without the internet. Your use of third-party services is governed by their own terms."
+          "text": "Live QR sharing and phone-to-phone transfer need an internet connection and our relay server. Cloud backups depend on Google or Apple. These may sometimes be slow or unavailable, and we do not guarantee they will always work. Billing Counter barcodes and file backups work without the internet. Your use of third-party services is governed by their own terms."
         },
         {
           "kind": "text",

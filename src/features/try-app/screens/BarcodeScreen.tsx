@@ -50,7 +50,7 @@ export function BarcodeScreen({
   };
 
   const finish = () => {
-    emit(from === "shop" ? "shop-barcode" : from === "custom" ? "custom-shared" : "counter-done");
+    emit(from === "custom" ? "custom-shared" : "counter-done");
     goHome();
     say("Done. The cashier has what they need, and nobody heard a thing.");
   };

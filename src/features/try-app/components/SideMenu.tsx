@@ -1,15 +1,16 @@
-import { ChevronRight, GraduationCap, Headset, History, LogOut, Mail, Phone, Settings, ShieldCheck } from "lucide-react";
+import { ArrowLeftRight, ChevronRight, DatabaseBackup, GraduationCap, Headset, History, LogOut, Mail, Phone, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/shared/components/BrandMark";
 import { useDemo, type MenuPage } from "../demoContext";
 import { AppButton, Dialog, FilledPill, TextButton } from "./ui";
 
 const ITEMS: { page: MenuPage; label: string; Icon: typeof History }[] = [
-  { page: "history", label: "History", Icon: History },
-  { page: "legal", label: "Legal and policies", Icon: ShieldCheck },
+  { page: "history", label: "Activity log", Icon: History },
   { page: "learn", label: "Learn to use", Icon: GraduationCap },
+  { page: "backup", label: "Backup", Icon: DatabaseBackup },
+  { page: "transfer", label: "Transfer", Icon: ArrowLeftRight },
+  { page: "legal", label: "Legal and policies", Icon: ShieldCheck },
   { page: "support", label: "Customer support", Icon: Headset },
-  { page: "settings", label: "Settings", Icon: Settings },
 ];
 
 const initials = (name: string) =>

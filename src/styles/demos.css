@@ -245,18 +245,6 @@
   transform-origin: 50% 50%;
 }
 
-.biz-scanline {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 50%;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--color-mint);
-  box-shadow: 0 0 16px 4px rgb(52 211 153 / 0.6);
-  opacity: 0;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .queue-scene .q-ask {
     animation: q-ask 9s var(--ease-out-expo) infinite;
@@ -355,10 +343,6 @@
   }
   .bc-demo .bc-prev {
     animation: bc-prev 6s ease-out infinite;
-  }
-
-  .biz-scanline {
-    animation: biz-scan 3.2s ease-in-out infinite;
   }
 
   .icon-pop {
@@ -567,10 +551,3 @@
   95%, 100% { opacity: 0; scale: 1.6; }
 }
 
-@keyframes biz-scan {
-  0% { opacity: 0; top: 8%; }
-  10% { opacity: 1; }
-  50% { top: 92%; }
-  90% { opacity: 1; }
-  100% { opacity: 0; top: 8%; }
-}

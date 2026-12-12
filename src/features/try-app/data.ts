@@ -14,9 +14,6 @@ export type DetailKey =
   | "workEmail"
   | "linkedin"
   | "github"
-  | "pan"
-  | "aadhaar"
-  | "passport"
   | "instagram"
   | "x"
   | "bizName"
@@ -28,8 +25,7 @@ export type DetailKey =
   | "bizAddr1"
   | "bizCity"
   | "bizState"
-  | "bizPin"
-  | "upi";
+  | "bizPin";
 
 export type Details = Record<DetailKey, string>;
 
@@ -49,9 +45,6 @@ export const SAMPLE_DETAILS: Details = {
   workEmail: "asha@northwind.example",
   linkedin: "linkedin.com/in/asharao",
   github: "github.com/asharao",
-  pan: "ABCDE1234F",
-  aadhaar: "5000 6000 4321",
-  passport: "Z1234567",
   instagram: "instagram.com/asha.rao",
   x: "x.com/asharao",
   bizName: "Asha Stores",
@@ -64,7 +57,6 @@ export const SAMPLE_DETAILS: Details = {
   bizCity: "Bengaluru",
   bizState: "Karnataka",
   bizPin: "560001",
-  upi: "ashastores@upi",
 };
 
 export const EDITABLE: { key: DetailKey; label: string }[] = [
@@ -139,7 +131,6 @@ export function personalFields(d: Details): ShareField[] {
     { key: "workEmail", label: "Work email", value: d.workEmail, icon: "workEmail", noBarcode: true },
     { key: "linkedin", label: "LinkedIn", value: d.linkedin, icon: "linkedin", noBarcode: true },
     { key: "github", label: "GitHub", value: d.github, icon: "github", noBarcode: true },
-    { key: "pan", label: "PAN", value: d.pan, icon: "pan", sensitive: true },
     { key: "social:instagram", label: "Instagram", value: d.instagram, icon: "instagram", noBarcode: true, personalSocial: true },
     { key: "social:x", label: "X", value: d.x, icon: "x", noBarcode: true, personalSocial: true },
   ];
@@ -177,7 +168,7 @@ const PRESET_KEYS: Record<PresetId | "individual", string[]> = {
   personal: ["fullName", "phone", "secondaryPhone", "email"],
   social: ["fullName"],
   work: ["fullName", "designation", "companyName", "workEmail", "github", "linkedin"],
-  individual: ["fullName", "phone", "secondaryPhone", "email", "address:home", "pan"],
+  individual: ["fullName", "phone", "secondaryPhone", "email", "address:home"],
 };
 
 export function presetFields(id: PresetId | "individual", fields: ShareField[]): ShareField[] {
@@ -220,12 +211,6 @@ export function barcodeSteps(fields: ShareField[]): { steps: BarcodeStep[]; grou
   return { steps, groups };
 }
 
-export const maskId = (value: string) => {
-  const v = value.replace(/\s+/g, "");
-  if (v.length <= 4) return v;
-  return `${"X".repeat(v.length - 4)}${v.slice(-4)}`.replace(/(.{4})/g, "$1 ").trim();
-};
-
 export type ContactKind = "individual" | "business";
 export type Channel = "whatsapp" | "linkedin" | "instagram" | "email";
 
@@ -262,9 +247,4 @@ export const SCANNED_FRIEND: Contact = {
   email: "ravi.kumar@example.com",
   channels: ["whatsapp", "email"],
   scannedOn: "1 Dec 2026",
-};
-
-export const SAMPLE_SHOP = {
-  name: "Annapoorna Sweets",
-  asks: ["fullName", "phone"],
 };
