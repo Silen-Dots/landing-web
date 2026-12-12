@@ -6,7 +6,7 @@ import { HomeScreen } from "../screens/HomeScreen";
 import { PickScreen } from "../screens/PickScreen";
 import { QrShareScreen } from "../screens/QrShareScreen";
 import { MenuScreen } from "../screens/MenuScreens";
-import { ScannedScreen, ScanScreen, ShopRequestScreen } from "../screens/ScanScreens";
+import { ScannedScreen, ScanScreen } from "../screens/ScanScreens";
 import { BottomNav } from "./BottomNav";
 import { SideMenu } from "./SideMenu";
 import { PhoneFrame, StatusBar, Toast } from "./ui";
@@ -23,8 +23,6 @@ function Pushed({ screen }: { screen: Screen }) {
       return <ScanScreen />;
     case "scanned":
       return <ScannedScreen />;
-    case "shop":
-      return <ShopRequestScreen />;
     case "contact":
       return <ContactDetailScreen id={screen.id} />;
     case "edit":

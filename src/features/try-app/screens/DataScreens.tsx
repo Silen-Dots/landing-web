@@ -1,20 +1,15 @@
 import {
   AtSign,
   Building2,
-  Car,
   Check,
   CreditCard,
   Eye,
   EyeOff,
-  FingerprintPattern,
-  Globe,
-  Landmark,
   Mail,
   MapPin,
   Pencil,
   Phone,
   Plus,
-  QrCode,
   Receipt,
   Smartphone,
   Store,
@@ -25,7 +20,7 @@ import {
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { siGithub, siInstagram, siX } from "simple-icons";
-import { businessAddress, EDITABLE, homeAddress, maskId, type Details, type DetailKey } from "../data";
+import { businessAddress, EDITABLE, homeAddress, type Details, type DetailKey } from "../data";
 import { useDemo } from "../demoContext";
 import { AppBar, AppButton, Brand, Group, IconButton, LinkedInMark, Scroll, WhatsAppMark } from "../components/ui";
 
@@ -139,13 +134,6 @@ const initialsOf = (name: string) =>
 const nonEmpty = (items: Item[]) => items.filter((i) => i.value.trim());
 
 function personalGroups(d: Details): DataGroupSpec[] {
-  const ids = (masked: boolean): Item[] =>
-    nonEmpty([
-      { label: "Aadhaar", value: masked ? maskId(d.aadhaar) : d.aadhaar, icon: ic(FingerprintPattern), copyable: false },
-      { label: "PAN", value: masked ? maskId(d.pan) : d.pan, icon: ic(CreditCard), copyable: false },
-      { label: "Passport", value: masked ? maskId(d.passport) : d.passport, icon: ic(Globe), copyable: false },
-      { label: "Driving licence", value: "", icon: ic(Car), copyable: false },
-    ]);
   return [
     {
       title: "Contact",
@@ -167,7 +155,6 @@ function personalGroups(d: Details): DataGroupSpec[] {
         { label: "GitHub", value: d.github, icon: <Brand icon={siGithub} />, wide: true, link: true },
       ]),
     },
-    { title: "Sensitive Info", items: ids(true), revealed: ids(false) },
     {
       title: "Social links",
       labels: false,
@@ -197,13 +184,6 @@ function businessGroups(d: Details): DataGroupSpec[] {
       ]),
     },
     { title: "Address", items: nonEmpty([{ label: "Address", value: businessAddress(d), icon: ic(MapPin), wide: true }]) },
-    {
-      title: "Bank & UPI",
-      items: nonEmpty([
-        { label: "Current account", value: "XXXX XXXX 4321 · HDFC0001234", icon: ic(Landmark), wide: true, copyable: false },
-        { label: "UPI ID", value: d.upi, icon: ic(QrCode), wide: true },
-      ]),
-    },
   ].filter((g) => g.items.length);
 }
 

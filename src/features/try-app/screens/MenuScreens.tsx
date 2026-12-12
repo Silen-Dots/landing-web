@@ -6,7 +6,6 @@ import {
   Code,
   DatabaseBackup,
   Gavel,
-  History,
   ListChecks,
   Lock,
   Mail,
@@ -22,14 +21,15 @@ import {
 import { useState, type ReactNode } from "react";
 import { SUPPORT_EMAIL } from "@/shared/config/links";
 import { useDemo, type ActivityEntry, type MenuPage } from "../demoContext";
-import { AppBar, Group, Scroll, SectionTitle, Switch } from "../components/ui";
+import { AppBar, Group, Scroll, SectionTitle } from "../components/ui";
 
 const TITLES: Record<MenuPage, string> = {
   history: "Activity log",
-  legal: "Legal and policies",
   learn: "Learn to use",
+  backup: "Backup",
+  transfer: "Transfer",
+  legal: "Legal and policies",
   support: "Customer support",
-  settings: "Settings",
 };
 
 export function MenuScreen({ page }: { page: MenuPage }) {
@@ -40,7 +40,8 @@ export function MenuScreen({ page }: { page: MenuPage }) {
       {page === "legal" && <LegalPage />}
       {page === "learn" && <LearnPage />}
       {page === "support" && <SupportPage />}
-      {page === "settings" && <SettingsPage />}
+      {page === "backup" && <BackupPage />}
+      {page === "transfer" && <TransferPage />}
     </div>
   );
 }
@@ -201,14 +202,14 @@ function LearnPage() {
           title="Identity Hub"
           body="Basic, Social, Work or Custom, for people you meet. The live QR code holds nothing: when someone scans it, tap the two-digit number their screen shows. A code lasts 45 seconds."
         />
-        <HelpRow icon={<ListChecks />} title="Custom" body="Tick exactly what goes into the code. Aadhaar, passport and driving licence numbers never do." />
+        <HelpRow icon={<ListChecks />} title="Custom" body="Tick exactly what goes into the code." />
       </Group>
       <SectionTitle>Receive and keep</SectionTitle>
       <Group>
         <HelpRow
           icon={<ScanLine />}
           title="Scan a code"
-          body="Tap the green button in the middle. Save what you scanned to Contacts or to your phone. A shop’s counter code lists the details it asks for; tap Show barcode."
+          body="Tap the green button in the middle. Save what you scanned to Contacts or to your phone."
         />
         <HelpRow
           icon={<MessageSquareText />}
@@ -218,11 +219,11 @@ function LearnPage() {
       </Group>
       <SectionTitle>Keep it safe</SectionTitle>
       <Group>
-        <HelpRow icon={<Lock />} title="App lock" body="Turn it on in Settings to ask for your fingerprint, face or phone PIN." />
+        <HelpRow icon={<Lock />} title="App lock" body="SilenDot asks for your fingerprint, face or phone PIN when you open it, and again after 15 minutes away." />
         <HelpRow
           icon={<ArrowLeftRight />}
           title="Back up or move phones"
-          body="Your details are only on this phone. In Settings, Transfer moves them to a new phone, and Backup saves them to Google Drive, iCloud or a password-locked file."
+          body="Your details are only on this phone. In the menu, Transfer moves them to a new phone, and Backup saves them to Google Drive, iCloud or a password-locked file."
         />
       </Group>
     </Scroll>
@@ -264,60 +265,63 @@ function SupportPage() {
   );
 }
 
-function SettingsPage() {
-  const { appLock, setAppLock, say, openPage } = useDemo();
+function BackupPage() {
+  const { say } = useDemo();
   return (
     <Scroll className="px-5 pb-6">
-      <SectionTitle>Security</SectionTitle>
+      <SectionTitle>Cloud</SectionTitle>
       <Group>
         <LinkTile
-          icon={<Lock />}
-          title="App lock"
-          subtitle="Ask for fingerprint, face or phone PIN to open SilenDot"
-          onClick={() => {
-            setAppLock(!appLock);
-            say(appLock ? "App lock is off." : "App lock is on. SilenDot will ask for your fingerprint, face or PIN.");
-          }}
-          trailing={<Switch on={appLock} />}
-        />
-      </Group>
-      <SectionTitle>Your data</SectionTitle>
-      <Group>
-        <LinkTile
-          icon={<ArrowLeftRight />}
-          title="Transfer"
-          subtitle="Move everything to a new phone"
-          onClick={() => say("In the app, Transfer moves everything to a new phone, encrypted end to end.")}
+          icon={<DatabaseBackup />}
+          title="Back up to Google Drive or iCloud"
+          subtitle="Back up now or automatically, daily, weekly or monthly"
+          onClick={() => say("In the app, this backs up to your own Google Drive or iCloud, locked with your password.")}
         />
         <LinkTile
           icon={<DatabaseBackup />}
-          title="Backup"
-          subtitle="Cloud or a password-locked file, or restore one"
-          onClick={() => say("In the app, Backup saves to Google Drive, iCloud or a password-locked file.")}
+          title="Restore from Google Drive or iCloud"
+          subtitle="Replace what’s here with a backup from the cloud"
+          onClick={() => say("In the app, this brings back a backup from your Google Drive or iCloud.")}
+        />
+      </Group>
+      <SectionTitle>Backup file</SectionTitle>
+      <Group>
+        <LinkTile
+          icon={<DatabaseBackup />}
+          title="Back up to a file"
+          subtitle="A password-locked file to keep in Files, Drive or email"
+          onClick={() => say("In the app, this saves a password-locked backup file.")}
         />
         <LinkTile
-          icon={<History />}
-          title="Activity log"
-          subtitle="Every change to your details, with what changed and when"
-          onClick={() => openPage("history")}
+          icon={<DatabaseBackup />}
+          title="Restore from a backup file"
+          subtitle="Replace what’s here with a backup"
+          onClick={() => say("In the app, this opens a backup file and asks for its password.")}
         />
       </Group>
-      <SectionTitle>How sharing works</SectionTitle>
+    </Scroll>
+  );
+}
+
+function TransferPage() {
+  const { say } = useDemo();
+  return (
+    <Scroll className="px-5 pb-6">
+      <SectionTitle>Phone to phone</SectionTitle>
       <Group>
-        <HelpRow icon={<ShieldCheck />} title="Yours, encrypted" body="Details are stored encrypted on this phone only. There is no account and none of your details are uploaded." />
-        <HelpRow icon={<ListChecks />} title="You pick each time" body="Only the details you tick go into the code." />
-        <HelpRow
-          icon={<Columns3 />}
-          title="QR Code or barcodes"
-          body="A QR Code holds nothing until you tap the number on their screen. Barcodes hold one detail each, scanned one by one."
+        <LinkTile
+          icon={<ArrowLeftRight />}
+          title="Move to a new phone"
+          subtitle="Send everything to your new phone, encrypted end to end"
+          onClick={() => say("In the app, this shows a code for your new phone to scan.")}
         />
-        <HelpRow
-          icon={<Radio />}
-          title="Live, with your say-so"
-          body="A Live code holds nothing. When someone scans it you are asked first, and only what you picked is sent, encrypted end to end, once you tap the number on their screen."
+        <LinkTile
+          icon={<ArrowLeftRight />}
+          title="Move from old phone"
+          subtitle="Bring everything over from the phone you used before"
+          onClick={() => say("In the app, this scans the code your old phone shows.")}
         />
       </Group>
-      <MakerCredit />
     </Scroll>
   );
 }

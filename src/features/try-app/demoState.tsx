@@ -10,7 +10,6 @@ const initial = (): DemoState => ({
   toast: null,
   menuOpen: false,
   activity: SEED_ACTIVITY,
-  appLock: false,
 });
 
 const SEED_ACTIVITY: ActivityEntry[] = [
@@ -82,7 +81,6 @@ export function DemoProvider({
       emit: onEvent,
       setMenu: (open) => setState((s) => ({ ...s, menuOpen: open })),
       openPage: (page) => setState((s) => ({ ...s, menuOpen: false, stack: [...s.stack, { name: "menu", page }] })),
-      setAppLock: (on) => setState((s) => ({ ...s, appLock: on })),
       signOut: () => {
         setState(initial());
         say("Signed out. On a real phone this erases SilenDot’s data. Here, the sample details are back.");

@@ -268,14 +268,6 @@ export function Checkbox({ checked, tone = "primary" }: { checked: boolean; tone
   );
 }
 
-export function Switch({ on }: { on: boolean }) {
-  return (
-    <span aria-hidden="true" className={`relative h-8 w-13 shrink-0 rounded-full transition ${on ? "bg-brand-500" : "bg-line"}`}>
-      <span className={`absolute top-1 size-6 rounded-full bg-white shadow transition-all ${on ? "left-6" : "left-1"}`} />
-    </span>
-  );
-}
-
 export function Chip({ children, selected, onClick }: { children: ReactNode; selected: boolean; onClick: () => void }) {
   return (
     <button

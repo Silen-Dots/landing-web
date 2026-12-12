@@ -1,6 +1,6 @@
-import { BadgeCheck, BookmarkPlus, CircleCheck, Columns3, ImageIcon, Lock, Mail, MessageSquareText, Phone, ScanLine, Store, UserPlus, UserRound } from "lucide-react";
+import { BadgeCheck, BookmarkPlus, CircleCheck, ImageIcon, Mail, MessageSquareText, Phone, ScanLine, UserPlus, UserRound } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { personalFields, SAMPLE_SHOP, SCANNED_FRIEND } from "../data";
+import { SCANNED_FRIEND } from "../data";
 import { useDemo } from "../demoContext";
 import { AppBar, AppButton, Group, IconBadge, IconButton, Scroll, Spinner } from "../components/ui";
 
@@ -43,9 +43,8 @@ export function ScanScreen() {
           </div>
           <div className="px-4 pb-4">
             <p className="mb-2 text-center text-[11.5px] font-semibold text-white/70">No camera in the demo. Tap a sample code:</p>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid gap-2">
               <SampleCode icon={<UserRound className="size-5" />} title="A friend’s QR" note="Ravi’s live code" onClick={() => setStage("asking")} />
-              <SampleCode icon={<Store className="size-5" />} title="Shop counter QR" note={SAMPLE_SHOP.name} onClick={() => replace({ name: "shop" })} />
             </div>
           </div>
         </div>
@@ -159,53 +158,6 @@ export function ScannedScreen() {
         </AppButton>
         <AppButton variant="secondary" icon={<UserPlus className="size-4.5" />} onClick={opens("your phone’s contacts")}>
           Save to Phone Contacts
-        </AppButton>
-        <AppButton variant="text" icon={<ScanLine className="size-4.5" />} onClick={() => replace({ name: "scan" })}>
-          Scan another QR code
-        </AppButton>
-      </div>
-    </div>
-  );
-}
-
-export function ShopRequestScreen() {
-  const { details, replace } = useDemo();
-  const fields = personalFields(details).filter((f) => SAMPLE_SHOP.asks.includes(f.key));
-  return (
-    <div className="flex h-full flex-col bg-paper">
-      <AppBar title="Details request" />
-      <div className="flex items-start gap-3 px-5 py-4">
-        <IconBadge>
-          <Store className="size-5" />
-        </IconBadge>
-        <p className="pt-2 text-base font-bold text-ink">{SAMPLE_SHOP.name}</p>
-      </div>
-      <Scroll className="px-5">
-        <p className="pb-2 text-[15px] font-bold text-muted">Asks for</p>
-        <Group>
-          {fields.map((f) => (
-            <div key={f.key} className="flex items-center py-3 pr-2 pl-4">
-              <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-semibold text-muted">
-                  {f.label}
-                  {"  ·  "}Required
-                </p>
-                <p className="mt-1 text-base font-medium text-ink">{f.value}</p>
-              </div>
-              <span className="px-2" title="Always shared">
-                <Lock className="size-4.5 text-muted" aria-label="Always shared" />
-              </span>
-            </div>
-          ))}
-        </Group>
-        <p className="pt-4 text-[12.5px] font-medium text-muted">Your details go only into the barcode the counter scans. SilenDot never sees them.</p>
-      </Scroll>
-      <div className="flex flex-col gap-1 px-5 pt-4 pb-3">
-        <AppButton
-          icon={<Columns3 className="size-4.5" />}
-          onClick={() => replace({ name: "barcode", keys: SAMPLE_SHOP.asks, source: "personal", from: "shop" })}
-        >
-          Show barcode
         </AppButton>
         <AppButton variant="text" icon={<ScanLine className="size-4.5" />} onClick={() => replace({ name: "scan" })}>
           Scan another QR code
