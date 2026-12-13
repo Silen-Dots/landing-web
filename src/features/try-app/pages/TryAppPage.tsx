@@ -31,7 +31,7 @@ const TASKS: Task[] = [
   {
     event: "contact-saved",
     title: "Save someone you just met",
-    steps: "Scan → A friend’s QR → Save to SilenDot. Then find Ravi in Contacts.",
+    steps: "Scan → tap the code in the frame → Save to SilenDot. Then find Ravi in Contacts.",
     start: { tab: "home", screen: { name: "scan" } },
   },
   {
@@ -113,7 +113,7 @@ export default function TryAppPage() {
             </h1>
             <p className="mt-5 max-w-136 text-lg leading-relaxed text-muted">
               These are the app’s screens, rebuilt to run in your browser with sample details for Asha. Tap around, or
-              work through the five things people do with it most.
+              work through the four things people do with it most.
             </p>
             <p className="mt-4 flex max-w-136 items-start gap-2 text-sm text-muted">
               <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand-500" />

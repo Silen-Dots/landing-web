@@ -14,6 +14,7 @@ import { PhoneFrame, StatusBar, Toast } from "./ui";
 function Pushed({ screen }: { screen: Screen }) {
   switch (screen.name) {
     case "qr":
+      if ("business" in screen) return <QrShareScreen business />;
       return "keys" in screen ? <QrShareScreen keys={screen.keys} /> : <QrShareScreen preset={screen.preset} />;
     case "barcode":
       return <BarcodeScreen keys={screen.keys} source={screen.source} heading={screen.heading} subject={screen.subject} from={screen.from} />;
@@ -34,12 +35,12 @@ function Pushed({ screen }: { screen: Screen }) {
 
 export function DemoApp() {
   const { tab, top, stack } = useDemo();
-
+  const light = top?.name === "qr" || top?.name === "barcode";
 
   return (
     <PhoneFrame>
-      <div className="absolute inset-x-0 top-0 z-30 bg-[#122542]">
-        <StatusBar />
+      <div className={`absolute inset-x-0 top-0 z-30 ${light ? "bg-surface" : "bg-[#122542]"}`}>
+        <StatusBar light={light} />
       </div>
       <div className="absolute inset-0 flex flex-col pt-7" inert={top !== null}>
         <div key={tab} className="try-fade flex min-h-0 flex-1 flex-col">

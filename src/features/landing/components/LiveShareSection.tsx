@@ -24,7 +24,7 @@ const PRESETS: { name: string; body: string; details: [string, string][] }[] = [
     body: "Name, contact, email",
     details: [
       ["Full name", "Asha Rao"],
-      ["Primary contact", "98765 43210"],
+      ["Primary contact", "90000 10101"],
       ["Email", "asha@example.com"],
     ],
   },
@@ -101,74 +101,60 @@ export function LiveShareSection() {
   };
 
   return (
-    <section id="live" className="border-y border-line bg-surface">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <h2
-            {...reveal(0, "title")}
-            className="max-w-[15ch] text-3xl font-bold tracking-tight sm:text-4xl"
-          >
+    <div>
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:py-14">
+        <div>
+          <h2 {...reveal(0, "title")} className="max-w-[16ch] text-3xl font-bold tracking-tight sm:text-4xl">
             Meeting someone? Let them ask, and you decide.
           </h2>
-          <p
-            {...reveal(1)}
-            className="max-w-136 text-lg leading-relaxed text-muted"
-          >
+          <p {...reveal(1)} className="mt-4 max-w-lg text-lg leading-relaxed text-muted">
             Identity Hub shows a live QR code that holds nothing. When someone
             scans it with SilenDot, your phone asks first. To share, you tap the
             number on their screen. Only what you picked is sent, encrypted from
             your phone to theirs. Try it.
           </p>
-        </div>
 
-        <ul
-          className="mt-10 grid gap-3 sm:grid-cols-3"
-          aria-label="What Asha shares"
-        >
-          {PRESETS.map((preset, i) => {
-            const on = picked.includes(preset.name);
-            return (
-              <li key={preset.name} {...reveal(i + 1, "zoom")}>
-                <button
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => toggle(preset.name)}
-                  className={`flex h-full w-full items-start justify-between gap-3 rounded-2xl px-5 py-4 text-left transition-[background-color,box-shadow] duration-200 ${
-                    on
-                      ? "bg-brand-50 ring-2 ring-brand-500"
-                      : "bg-paper ring-1 ring-line hover:ring-ink/30"
-                  }`}
-                >
-                  <span>
-                    <span className="block font-bold">{preset.name}</span>
-                    <span className="mt-1 block text-sm text-muted">
-                      {preset.body}
-                    </span>
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className={`grid size-6 shrink-0 place-items-center rounded-full text-xs font-bold transition-colors ${
-                      on
-                        ? "bg-brand-500 text-white"
-                        : "bg-white text-transparent ring-1 ring-line"
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="What Asha shares">
+            {PRESETS.map((preset, i) => {
+              const on = picked.includes(preset.name);
+              return (
+                <li key={preset.name} {...reveal(i + 2, "zoom")}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    title={preset.body}
+                    onClick={() => toggle(preset.name)}
+                    className={`flex items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-sm font-semibold transition-colors duration-200 ${
+                      on ? "bg-brand-50 text-ink ring-2 ring-brand-500" : "bg-paper ring-1 ring-line hover:ring-ink/30"
                     }`}
                   >
-                    ✓
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="mt-4 text-sm text-muted">
-          Pick one or more, like in the app, then scan Asha’s code below. Custom
-          lets you choose each detail.
-        </p>
+                    <span
+                      aria-hidden="true"
+                      className={`grid size-5 place-items-center rounded-full text-[0.65rem] font-bold transition-colors ${
+                        on ? "bg-brand-500 text-white" : "bg-white text-transparent ring-1 ring-line"
+                      }`}
+                    >
+                      ✓
+                    </span>
+                    {preset.name}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-3 text-sm text-muted">
+            <span className="font-semibold text-ink">Ravi gets:</span> {labels}.
+          </p>
+          <p className="mt-4 max-w-lg text-xs leading-relaxed text-muted">
+            The two-digit number proves it’s the phone in front of you, and each
+            code expires after 45 seconds, so a photo of it is useless. Both
+            phones need the internet. SilenDot’s relay passes the sealed message
+            along. It can’t read it, and it keeps nothing.
+          </p>
+        </div>
 
-        <div
-          {...reveal(0, "zoom")}
-          className="mt-14 grid items-center gap-6 lg:grid-cols-[1fr_7rem_1fr] lg:gap-4"
-        >
+        <div {...reveal(0, "zoom")} className="rounded-3xl bg-paper p-4 ring-1 ring-line sm:p-6">
+        <div className="grid items-start gap-4 sm:grid-cols-[1fr_3rem_1fr] sm:gap-2">
           {/* Asha: the one sharing. */}
           <Phone owner="Asha’s phone">
             <div className="relative">
@@ -243,13 +229,13 @@ export function LiveShareSection() {
 
           {/* The relay between them: it carries a sealed packet it can't open. */}
           <div
-            className="relative mx-auto flex h-14 w-full max-w-xs items-center justify-center [--fx:0px] [--fy:1rem] lg:h-auto lg:w-28 lg:[--fx:7rem] lg:[--fy:0px]"
+            className="relative mx-auto flex h-10 w-full max-w-xs items-center justify-center self-center [--fx:0px] [--fy:0.75rem] sm:h-auto sm:w-12 sm:[--fx:3rem] sm:[--fy:0px]"
             aria-hidden="true"
           >
-            <div className="h-full w-px border-l-2 border-dashed border-line lg:h-px lg:w-full lg:border-t-2 lg:border-l-0" />
+            <div className="h-full w-px border-l-2 border-dashed border-line sm:h-px sm:w-full sm:border-t-2 sm:border-l-0" />
             {step === "sending" && (
               <span
-                className="absolute top-0 left-1/2 -ml-5 flex size-10 items-center justify-center rounded-full bg-mint text-ink shadow-lg lg:top-1/2 lg:left-0 lg:-mt-5 lg:ml-0"
+                className="absolute top-0 left-1/2 -ml-4 flex size-8 items-center justify-center rounded-full bg-mint text-ink shadow-lg sm:top-1/2 sm:left-0 sm:-mt-4 sm:ml-0"
                 style={{
                   animation: `packet-fly ${FLY_MS}ms cubic-bezier(.4,0,.2,1) both`,
                 }}
@@ -308,26 +294,20 @@ export function LiveShareSection() {
             )}
           </Phone>
         </div>
-
-        <div className="mt-8 flex flex-col items-center gap-3 text-center">
-          {(step === "received" || step === "denied" || step === "wrong") && (
+        {(step === "received" || step === "denied" || step === "wrong") && (
+          <div className="mt-4 flex justify-center">
             <button
               type="button"
               onClick={() => setStep("idle")}
-              className="rounded-full px-4 py-2 text-sm font-semibold text-muted ring-1 ring-line hover:text-ink"
+              className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-muted ring-1 ring-line hover:text-ink"
             >
               Try again
             </button>
-          )}
-          <p className="max-w-160 text-sm text-muted">
-            The two-digit number proves it’s the phone in front of you, and each
-            code expires after 45 seconds, so a photo of it is useless. Both
-            phones need the internet. SilenDot’s relay passes the sealed message
-            along. It can’t read it, and it keeps nothing.
-          </p>
+          </div>
+        )}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -371,10 +351,10 @@ function Phone({
 }) {
   return (
     <figure className="mx-auto w-full max-w-xs">
-      <div className="rounded-[36px] bg-white p-3 shadow-[0_30px_70px_-35px_rgba(11,37,69,0.45)] ring-1 ring-line">
+      <div className="rounded-[30px] bg-white p-2 shadow-[0_30px_70px_-35px_rgba(11,37,69,0.45)] ring-1 ring-line">
         {children}
       </div>
-      <figcaption className="mt-3 text-center text-sm font-semibold text-muted">
+      <figcaption className="mt-2 text-center text-xs font-semibold text-muted">
         {owner}
       </figcaption>
     </figure>

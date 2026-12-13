@@ -1,4 +1,4 @@
-import { ArrowLeftRight, ChevronRight, DatabaseBackup, GraduationCap, Headset, History, LogOut, Mail, Phone } from "lucide-react";
+import { ArrowLeftRight, ArrowUpRight, ChevronRight, DatabaseBackup, GraduationCap, Headset, History, Mail, Pencil, Phone, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Wordmark } from "@/shared/components/BrandMark";
@@ -65,15 +65,16 @@ export function SideMenu() {
               setMenu(false);
               setTab("personal");
             }}
-            className="w-full rounded-[20px] bg-[#122542] p-5 text-left text-white transition hover:bg-ink-soft active:scale-[0.99]"
+            className="relative w-full rounded-[20px] bg-[#122542] p-5 text-left text-white transition hover:bg-ink-soft active:scale-[0.99]"
           >
+            <Pencil aria-hidden="true" className="absolute top-4 right-4 size-4.5 text-mint" />
             <span className="flex items-center gap-3">
               <span className="rounded-full border-[2.5px] border-mint p-0.75">
-                <span className="grid size-15 place-items-center rounded-full bg-brand-50 text-xl font-bold text-brand-500">
+                <span className="grid size-15 place-items-center rounded-full bg-brand-50 text-xl font-bold text-[#047857]">
                   {initials(details.name)}
                 </span>
               </span>
-              <span className="line-clamp-2 min-w-0 flex-1 text-xl font-bold tracking-[-0.3px]">{details.name}</span>
+              <span className="line-clamp-2 min-w-0 flex-1 pr-4 text-xl font-bold tracking-[-0.3px]">{details.name}</span>
             </span>
             <span className="mt-4 flex flex-col gap-2 text-sm font-medium text-on-ink-muted">
               <span className="flex items-center gap-2 truncate">
@@ -108,19 +109,24 @@ export function SideMenu() {
         </div>
 
         <div className="px-3 pt-3 pb-4">
-          <AppButton variant="secondary" destructive icon={<LogOut className="size-4.5" />} onClick={() => setConfirm(true)}>
+          <AppButton variant="secondary" destructive icon={<Trash2 className="size-4.5" />} onClick={() => setConfirm(true)}>
             Erase my data
           </AppButton>
           <p className="mt-4 flex justify-center gap-2 text-[13px] font-semibold text-muted">
-            <Link to="/privacy" className="hover:text-ink">
+            <Link to="/privacy" className="flex items-center gap-1 hover:text-ink">
               Privacy Policy
+              <ArrowUpRight className="size-3.5" />
             </Link>
-            <span aria-hidden="true">·</span>
-            <Link to="/terms" className="hover:text-ink">
+            <span aria-hidden="true">•</span>
+            <Link to="/terms" className="flex items-center gap-1 hover:text-ink">
               Terms of Use
+              <ArrowUpRight className="size-3.5" />
             </Link>
           </p>
-          <p className="mt-2 text-center text-[13px] font-medium tracking-wide text-muted">Product by Vyomnexara Consulting LLP</p>
+          <p className="mt-3 text-center text-[12px] font-medium tracking-wide text-muted">
+            Product by <span className="font-semibold text-ink">Vyomnexara Consulting LLP</span>
+          </p>
+          <p className="mt-0.5 text-center text-[12px] font-medium text-muted">Version 1.0.0</p>
         </div>
       </div>
 

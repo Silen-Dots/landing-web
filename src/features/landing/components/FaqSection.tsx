@@ -228,7 +228,7 @@ export function FaqSection() {
               }}
               className="group py-5"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-bold transition-colors hover:text-brand-500 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium transition-colors sm:gap-6 sm:text-lg hover:text-brand-500 [&::-webkit-details-marker]:hidden">
                 {q}
                 <span
                   aria-hidden="true"

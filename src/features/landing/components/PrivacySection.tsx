@@ -40,7 +40,7 @@ const POINTS = [
   {
     Icon: CloudUpload,
     title: "New phone, same details",
-    body: "Move everything phone to phone, encrypted end to end. Or keep password-locked backups on Google Drive, iCloud on iPhone, or in a file that nobody, not even SilenDot, can open without your password.",
+    body: "Move everything to a new phone, encrypted end to end, or keep a password-locked backup only you can open.",
   },
 ];
 

@@ -1,13 +1,16 @@
-import { BadgeCheck, BookmarkPlus, CircleCheck, ImageIcon, Mail, MessageSquareText, Phone, ScanLine, UserRound } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { BookmarkPlus, CircleCheck, Images, QrCode, ScanLine, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { SCANNED_FRIEND } from "../data";
 import { useDemo } from "../demoContext";
-import { AppBar, AppButton, Group, IconBadge, IconButton, Scroll, Spinner } from "../components/ui";
+import { AppBar, AppButton, IconButton, Scroll, Spinner } from "../components/ui";
+import { IdCard, InfoGroup, Initials, SocialChips } from "../components/ContactView";
 
 type Stage = "camera" | "asking" | "receiving";
 
+const CORNER = "absolute size-7 border-mint";
+
 export function ScanScreen() {
-  const { replace, say } = useDemo();
+  const { replace, pop, say } = useDemo();
   const [stage, setStage] = useState<Stage>("camera");
 
   useEffect(() => {
@@ -24,44 +27,59 @@ export function ScanScreen() {
   return (
     <div className="flex h-full flex-col bg-paper">
       <AppBar
-        title={stage === "camera" ? "Scan QR code" : "Live share"}
+        back={stage !== "camera"}
+        title={stage === "camera" ? "Scan QR code" : "Live QR code"}
         actions={
           stage === "camera" ? (
-            <IconButton label="Scan from photo" onClick={() => say("In the app, this picks a QR code from your photos.")}>
-              <ImageIcon className="size-5.5" />
+            <IconButton label="Scan from photo" onClick={() => say("In the app, this picks a QR code from your photos.")} className="mr-1">
+              <Images className="size-5.5" />
             </IconButton>
           ) : undefined
         }
       />
       {stage === "camera" ? (
-        <div className="relative flex flex-1 flex-col overflow-hidden bg-[radial-gradient(circle_at_50%_38%,#3a434f,#0d0f12_72%)]">
+        <div className="relative flex flex-1 flex-col overflow-hidden bg-black">
           <div className="flex flex-1 flex-col items-center justify-center px-6">
-            <div className="relative aspect-square w-[74%] rounded-[14px] border-[3px] border-white">
-              <span aria-hidden="true" className="try-scanline absolute inset-x-3 h-0.5 rounded-full bg-mint/80 shadow-[0_0_12px_2px_rgba(52,211,153,0.6)]" />
-            </div>
-            <p className="mt-6 rounded-[14px] bg-black/55 p-4 text-center text-sm text-white">Point your camera at someone’s SilenDot QR code.</p>
+            <button
+              type="button"
+              aria-label="Scan Ravi’s sample QR code"
+              onClick={() => setStage("asking")}
+              className="group relative aspect-square w-[62%] rounded-[18px] border border-white/45 transition active:scale-[0.98]"
+            >
+              <span className={`${CORNER} top-2 left-2 rounded-tl-[10px] border-t-[3.5px] border-l-[3.5px]`} />
+              <span className={`${CORNER} top-2 right-2 rounded-tr-[10px] border-t-[3.5px] border-r-[3.5px]`} />
+              <span className={`${CORNER} bottom-2 left-2 rounded-bl-[10px] border-b-[3.5px] border-l-[3.5px]`} />
+              <span className={`${CORNER} right-2 bottom-2 rounded-br-[10px] border-r-[3.5px] border-b-[3.5px]`} />
+              <span aria-hidden="true" className="try-scanline absolute inset-x-5 h-0.5 rounded-full bg-mint/80 shadow-[0_0_12px_2px_rgba(52,211,153,0.6)]" />
+              <span className="absolute inset-0 grid place-items-center">
+                <span className="flex flex-col items-center gap-2 rounded-2xl bg-white/8 px-4 py-3 text-white/85 transition group-hover:bg-white/14">
+                  <QrCode className="size-8" />
+                  <span className="text-[12px] font-semibold">Tap to scan a sample</span>
+                </span>
+              </span>
+            </button>
+            <p className="mt-6 text-center text-[14px] font-medium text-white">Point your camera at someone’s SilenDot QR code.</p>
           </div>
-          <div className="px-4 pb-4">
-            <p className="mb-2 text-center text-[11.5px] font-semibold text-white/70">No camera in the demo. Tap a sample code:</p>
-            <div className="grid gap-2">
-              <SampleCode icon={<UserRound className="size-5" />} title="A friend’s QR" note="Ravi’s live code" onClick={() => setStage("asking")} />
-            </div>
+          <div className="flex justify-center pb-6">
+            <IconButton label="Close scanner" onClick={pop} className="size-13 border border-white/30 text-white">
+              <X className="size-6" />
+            </IconButton>
           </div>
         </div>
       ) : (
         <div className="flex flex-1 items-center justify-center bg-paper p-6 text-center">
           {stage === "asking" ? (
             <div className="try-pop flex flex-col items-center">
-              <p className="text-xl font-bold tracking-[-0.3px] text-ink">Waiting for them to tap your number</p>
-              <p className="mt-2 text-sm font-medium text-muted">Show them this number. They tap it on their phone to share.</p>
-              <p className="mt-6 text-[56px] leading-none font-bold tracking-[6px] text-brand-500">47</p>
+              <p className="text-lg font-bold tracking-[-0.2px] text-ink">Waiting for them to tap your number</p>
+              <p className="mt-1.5 text-[13px] font-medium text-muted">Show them this number. They tap it on their phone to share.</p>
+              <p className="mt-5 text-[40px] leading-none font-medium tracking-[14px] text-[#047857]">47</p>
               <span className="mt-6">
-                <Spinner />
+                <Spinner size={22} />
               </span>
             </div>
           ) : (
             <div className="flex flex-col items-center">
-              <Spinner size={32} />
+              <Spinner size={28} />
               <p className="mt-4 text-base font-medium text-muted">Receiving…</p>
             </div>
           )}
@@ -71,50 +89,10 @@ export function ScanScreen() {
   );
 }
 
-function SampleCode({ icon, title, note, onClick }: { icon: ReactNode; title: string; note: string; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="flex items-center gap-2.5 rounded-2xl bg-white/10 p-3 text-left text-white ring-1 ring-white/15 backdrop-blur transition hover:bg-white/15 active:scale-[0.98]"
-    >
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-500">{icon}</span>
-      <span className="min-w-0">
-        <span className="block truncate text-[13px] font-bold">{title}</span>
-        <span className="block truncate text-[11px] text-white/70">{note}</span>
-      </span>
-    </button>
-  );
-}
-
-export function ActionChip({ icon, label, onClick }: { icon: ReactNode; label: string; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="flex items-center gap-1.5 rounded-full bg-brand-50 px-3.5 py-2 text-[13px] font-bold text-brand-500 transition hover:bg-[#d3eee0]"
-    >
-      {icon}
-      {label}
-    </button>
-  );
-}
-
-export function DetailRow({ label, value, actions }: { label: string; value: string; actions?: ReactNode }) {
-  return (
-    <div className="px-4 py-3.5">
-      <p className="text-[13px] font-semibold text-muted">{label}</p>
-      <p className="mt-1 text-base font-medium break-words text-ink">{value}</p>
-      {actions && <div className="mt-2.5 flex flex-wrap gap-2">{actions}</div>}
-    </div>
-  );
-}
-
 export function ScannedScreen() {
   const { saveContact, say, replace, contacts, emit } = useDemo();
   const friend = SCANNED_FRIEND;
   const saved = contacts.some((c) => c.id === friend.id);
-  const opens = (what: string) => () => say(`In the app, this opens ${what}.`);
 
   const save = () => {
     if (saveContact(friend)) {
@@ -126,34 +104,25 @@ export function ScannedScreen() {
   return (
     <div className="flex h-full flex-col bg-paper">
       <AppBar title="Scanned details" />
-      <div className="flex items-center gap-3 px-5 py-4">
-        <IconBadge>
-          <BadgeCheck className="size-5" />
-        </IconBadge>
-        <p className="text-base font-bold text-ink">SilenDot details</p>
-      </div>
-      <Scroll className="px-5">
-        <Group>
-          <DetailRow label="Full name" value={friend.name} />
-          <DetailRow
-            label="Primary contact"
-            value={friend.phone}
-            actions={
-              <>
-                <ActionChip icon={<Phone className="size-4" />} label="Call" onClick={opens("your dialler")} />
-                <ActionChip icon={<MessageSquareText className="size-4" />} label="WhatsApp" onClick={opens("WhatsApp")} />
-              </>
-            }
-          />
-          <DetailRow label="Email" value={friend.email!} actions={<ActionChip icon={<Mail className="size-4" />} label="Email" onClick={opens("your mail app")} />} />
-        </Group>
+      <Scroll className="px-5 pt-5">
+        <div className="flex items-center gap-4">
+          <Initials name={friend.name} size={50} />
+          <h3 className="text-[21px] font-bold tracking-[-0.3px] text-ink">{friend.name}</h3>
+        </div>
+        <InfoGroup
+          title="Personal"
+          rows={[
+            { label: "Primary contact", value: friend.phone, actions: ["call", "whatsapp"] },
+            { label: "Email", value: friend.email, actions: ["mail"] },
+          ]}
+        />
+        {friend.socials && friend.socials.length > 0 && <SocialChips socials={friend.socials} />}
+        <h4 className="pt-5 pb-2 pl-1 font-sans text-[13px] font-semibold text-muted">Work</h4>
+        <IdCard kicker={friend.company} title={friend.name} subtitle={friend.title} rows={[{ icon: "mail", value: friend.workEmail }]} />
+        <div className="h-4" />
       </Scroll>
-      <div className="flex flex-col gap-2 px-5 pt-4 pb-3">
-        <AppButton
-          disabled={saved}
-          onClick={save}
-          icon={saved ? <CircleCheck className="size-4.5" /> : <BookmarkPlus className="size-4.5" />}
-        >
+      <div className="flex flex-col gap-1 px-5 pt-3 pb-3">
+        <AppButton disabled={saved} onClick={save} icon={saved ? <CircleCheck className="size-4.5" /> : <BookmarkPlus className="size-4.5" />}>
           {saved ? "Saved to SilenDot" : "Save to SilenDot"}
         </AppButton>
         <AppButton variant="text" icon={<ScanLine className="size-4.5" />} onClick={() => replace({ name: "scan" })}>

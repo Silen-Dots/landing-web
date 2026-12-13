@@ -3,19 +3,21 @@ import {
   AtSign,
   BriefcaseBusiness,
   Building2,
+  Cake,
   Check,
   CreditCard,
-  House,
-  IdCard,
+  Globe,
   Mail,
+  MapPin,
+  MessageCircle,
   Phone,
   Receipt,
   Store,
   Sun,
-  User,
+  UserRound,
+  Wifi,
 } from "lucide-react";
 import { Children, Fragment, type ButtonHTMLAttributes, type ReactNode } from "react";
-import { siGithub, siInstagram, siWhatsapp, siX } from "simple-icons";
 import { Wordmark } from "@/shared/components/BrandMark";
 import { useDemo } from "../demoContext";
 import type { FieldIcon } from "../data";
@@ -34,19 +36,20 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
   );
 }
 
-export function StatusBar() {
+export function StatusBar({ light = false }: { light?: boolean }) {
   return (
-    <div aria-hidden="true" className="relative flex h-7 shrink-0 items-center justify-between px-6 text-[0.7rem] font-semibold text-white">
+    <div
+      aria-hidden="true"
+      className={`relative flex h-7 shrink-0 items-center justify-between px-6 text-[0.7rem] font-medium ${light ? "text-ink" : "text-white"}`}
+    >
       <span>9:41</span>
       <span className="absolute top-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-[#0a0b0d] ring-1 ring-[#2a2d33]" />
       <span className="flex items-center gap-1">
-        <span className="flex h-2.5 items-end gap-px">
-          {[4, 6, 8, 10].map((h) => (
-            <span key={h} className="w-0.75 rounded-sm bg-white" style={{ height: h }} />
-          ))}
-        </span>
-        <span className="ml-1 h-2.5 w-5 rounded-[3px] border border-white/80 p-px">
-          <span className="block h-full w-3/4 rounded-[1px] bg-white" />
+        <Wifi className="size-3.5" strokeWidth={3} />
+        <span
+          className={`rounded-[4px] px-[3px] text-[0.55rem] leading-[0.8rem] font-bold ${light ? "bg-ink text-white" : "bg-white text-[#122542]"}`}
+        >
+          100
         </span>
       </span>
     </div>
@@ -75,35 +78,69 @@ export function IconButton({
 export function AppBar({
   title,
   back = true,
+  center = false,
   leading,
   actions,
   bottom,
 }: {
   title?: ReactNode;
   back?: boolean;
+  center?: boolean;
   leading?: ReactNode;
   actions?: ReactNode;
   bottom?: ReactNode;
 }) {
   const { pop } = useDemo();
   return (
-    <div className="relative shrink-0 overflow-hidden bg-[#122542] text-white">
-      <span aria-hidden="true" className="pointer-events-none absolute top-3 left-[62%] -translate-x-1/2 opacity-[0.07]">
-        <Wordmark height={22} onDark decorative />
-      </span>
-      <div className="relative flex h-14 items-center gap-1 px-1.5">
+    <div className="relative shrink-0 bg-[#122542] text-white">
+      <div className="relative flex h-16 items-center gap-1 px-1.5">
         {leading ??
           (back ? (
             <IconButton label="Back" onClick={pop}>
-              <ArrowLeft className="size-5.5" />
+              <ArrowLeft className="size-6" />
             </IconButton>
           ) : null)}
-        <h3 className={`min-w-0 flex-1 truncate text-xl font-bold tracking-[-0.3px] ${back || leading ? "pl-2" : "pl-3.5"}`}>
+        <h3
+          className={`min-w-0 flex-1 truncate text-[20px] font-semibold ${
+            center ? "absolute inset-x-16 text-center" : back || leading ? "pl-2" : "pl-3.5"
+          }`}
+        >
           {title}
         </h3>
+        {center && <span className="flex-1" />}
         {actions}
       </div>
       {bottom}
+    </div>
+  );
+}
+
+export function ShareHeader({ bright, onToggle }: { bright: boolean; onToggle: () => void }) {
+  const { pop } = useDemo();
+  return (
+    <div className="flex h-19 shrink-0 items-center justify-between bg-surface px-4">
+      <button
+        type="button"
+        aria-label="Back"
+        title="Back"
+        onClick={pop}
+        className="grid size-11 place-items-center rounded-full bg-paper text-ink transition hover:bg-line active:scale-95"
+      >
+        <ArrowLeft className="size-5.5" />
+      </button>
+      <Wordmark height={36} tagline />
+      <button
+        type="button"
+        aria-label={bright ? "Normal brightness" : "Full brightness"}
+        aria-pressed={bright}
+        title={bright ? "Normal brightness" : "Full brightness"}
+        onClick={onToggle}
+        className={`grid size-11 place-items-center rounded-full text-[#c98a12] transition active:scale-95 ${
+          bright ? "bg-[#f5c76b]" : "bg-[#fdf1d8] hover:bg-[#fbe6bb]"
+        }`}
+      >
+        <Sun className="size-5.5" fill="currentColor" />
+      </button>
     </div>
   );
 }
@@ -225,32 +262,6 @@ export function CircleButton({ label, children, onClick, className = "" }: { lab
   );
 }
 
-export function ShareBack() {
-  const { pop } = useDemo();
-  return (
-    <CircleButton label="Back" onClick={pop}>
-      <ArrowLeft className="size-6" />
-    </CircleButton>
-  );
-}
-
-export function BrightnessButton({ on, onToggle }: { on: boolean; onToggle: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-label={on ? "Normal brightness" : "Full brightness"}
-      aria-pressed={on}
-      title={on ? "Normal brightness" : "Full brightness"}
-      onClick={onToggle}
-      className={`grid size-12 shrink-0 place-items-center rounded-full transition active:scale-95 ${
-        on ? "bg-[#f5c76b]/30 text-[#ffd27a]" : "bg-white/12 text-[#f5c76b] hover:bg-white/20"
-      }`}
-    >
-      <Sun className="size-6" />
-    </button>
-  );
-}
-
 export function Checkbox({ checked, tone = "primary" }: { checked: boolean; tone?: "primary" | "sensitive" }) {
   const color = tone === "primary" ? "#059669" : "#ea7a0c";
   return (
@@ -294,55 +305,47 @@ export function IconBadge({ children, tone = "brand", size = 40 }: { children: R
   );
 }
 
-export function Brand({ icon, size = 18, color }: { icon: { path: string; title: string; hex: string }; size?: number; color?: string }) {
+export function WhatsAppGlyph({ size = 16 }: { size?: number }) {
+  return <MessageCircle aria-hidden="true" className="shrink-0 text-[#1fa855]" style={{ width: size, height: size }} />;
+}
+
+const GLYPHS: Record<FieldIcon, [typeof Phone, boolean]> = {
+  name: [UserRound, true],
+  owner: [UserRound, true],
+  phone: [Phone, true],
+  workPhone: [Phone, true],
+  email: [Mail, true],
+  workEmail: [Mail, true],
+  address: [MapPin, true],
+  designation: [BriefcaseBusiness, true],
+  business: [Store, true],
+  company: [Building2, false],
+  pan: [CreditCard, false],
+  gstin: [Receipt, false],
+  website: [Globe, false],
+  dob: [Cake, false],
+  whatsapp: [MessageCircle, false],
+  instagram: [AtSign, false],
+  x: [AtSign, false],
+};
+
+export function MailFilled({ className = "size-5" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill={color ?? `#${icon.hex}`} className="shrink-0">
-      <path d={icon.path} />
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <rect x="2" y="4.5" width="20" height="15" rx="2.2" fill="currentColor" />
+      <path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-export function LinkedInMark({ size = 18 }: { size?: number }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="grid shrink-0 place-items-center rounded-[3px] bg-[#0a66c2] leading-none font-extrabold text-white"
-      style={{ width: size, height: size, fontSize: size * 0.55 }}
-    >
-      in
-    </span>
-  );
-}
-
-export function WhatsAppMark({ size = 14 }: { size?: number }) {
-  return <Brand icon={siWhatsapp} size={size} color="#25d366" />;
-}
-
 export function FieldGlyph({ icon, className = "size-5.5 text-muted" }: { icon: FieldIcon; className?: string }) {
-  switch (icon) {
-    case "linkedin":
-      return <LinkedInMark size={22} />;
-    case "github":
-      return <Brand icon={siGithub} size={22} />;
-    case "instagram":
-      return <Brand icon={siInstagram} size={22} color="#e1306c" />;
-    case "x":
-      return <Brand icon={siX} size={22} />;
-  }
-  const Icon = {
-    name: IdCard,
-    phone: Phone,
-    email: AtSign,
-    address: House,
-    designation: BriefcaseBusiness,
-    company: Building2,
-    workEmail: Mail,
-    pan: CreditCard,
-    business: Store,
-    gstin: Receipt,
-    owner: User,
-  }[icon];
-  return <Icon className={className} />;
+  const [Icon, filled] = GLYPHS[icon];
+  if (icon === "email" || icon === "workEmail") return <MailFilled className={className} />;
+  return filled ? (
+    <Icon aria-hidden="true" className={className} fill="currentColor" stroke="white" strokeWidth={1.5} />
+  ) : (
+    <Icon aria-hidden="true" className={className} />
+  );
 }
 
 export function Toast() {
@@ -352,7 +355,7 @@ export function Toast() {
     <div
       key={toast.id}
       role="status"
-      className="try-toast absolute inset-x-3 bottom-24 z-60 rounded-[14px] bg-ink px-4 py-3.5 text-sm leading-snug font-medium text-white shadow-lg"
+      className="try-toast absolute inset-x-3 bottom-24 z-60 rounded-[14px] bg-[#1b3354] px-4 py-3.5 text-sm leading-snug font-medium text-white shadow-lg"
     >
       {toast.text}
     </div>

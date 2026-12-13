@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Barcode } from "@/features/landing/components/Barcode";
 import { barcodeSteps, businessFields, personalFields } from "../data";
 import { useDemo, type BarcodeFrom } from "../demoContext";
-import { BrightnessButton, ShareBack, ShareButton } from "../components/ui";
+import { ShareButton, ShareHeader } from "../components/ui";
 
 const AMBER = "#F5C76B";
 const AMBER_STRONG = "#F2B53A";
@@ -27,16 +27,13 @@ export function BarcodeScreen({
   const { steps, groups } = barcodeSteps(fields);
   const [step, setStep] = useState(0);
   const [bright, setBright] = useState(false);
+  const [second, setSecond] = useState(false);
   const chips = useRef<HTMLDivElement>(null);
   const groupIndex = groups.findIndex((g) => g.steps.includes(step));
   const group = groups[groupIndex];
   const current = steps[step];
 
-  const shown = (label: string) => {
-    if (!subject || !label.startsWith("Business ") || label === "Business name") return label;
-    const rest = label.slice("Business ".length);
-    return rest[0]!.toUpperCase() + rest.slice(1);
-  };
+  const shown = (label: string) => label;
 
   useEffect(() => {
     chips.current
@@ -47,6 +44,7 @@ export function BarcodeScreen({
   const go = (next: number) => {
     if (next < 0 || next >= steps.length) return;
     setStep(next);
+    setSecond(false);
   };
 
   const finish = () => {
@@ -56,13 +54,11 @@ export function BarcodeScreen({
   };
 
   return (
-    <div className={`flex h-full flex-col bg-[#122542] px-5 pt-4 pb-4 transition ${bright ? "brightness-125" : ""}`}>
-      <div className="flex items-center gap-2">
-        <ShareBack />
-        <h3 className="min-w-0 flex-1 truncate text-center text-xl font-bold text-white">{heading ?? ""}</h3>
-        <BrightnessButton on={bright} onToggle={() => setBright((b) => !b)} />
-      </div>
-      {subject && <p className="mt-4 truncate text-center text-base font-bold text-white">{subject}</p>}
+    <div className="flex h-full flex-col bg-[#122542]">
+      <ShareHeader bright={bright} onToggle={() => setBright((b) => !b)} />
+      <div className={`flex min-h-0 flex-1 flex-col px-5 pt-5 pb-4 transition ${bright ? "brightness-125" : ""}`}>
+      {heading && <h3 className="truncate text-center text-[18px] font-semibold text-white">{heading}</h3>}
+      {subject && <p className="mt-2.5 truncate text-center text-[15px] font-semibold text-white">{subject}</p>}
       {groups.length > 1 && (
         <div ref={chips} className="try-scroll mt-4 flex gap-2 overflow-x-auto">
           {groups.map((g, i) => {
@@ -75,10 +71,10 @@ export function BarcodeScreen({
                 aria-pressed={active}
                 aria-label={`Step ${i + 1}, ${shown(g.label)}`}
                 onClick={() => !active && go(g.steps[0]!)}
-                className="shrink-0 rounded-full border px-3.5 py-2.25 text-[15px] font-bold whitespace-nowrap transition"
+                className="shrink-0 rounded-full border px-3.5 py-1.75 text-[14px] font-semibold whitespace-nowrap transition"
                 style={{
                   background: active ? AMBER_STRONG : "rgba(255,255,255,0.06)",
-                  borderColor: active ? AMBER_STRONG : "rgba(255,255,255,0.12)",
+                  borderColor: active ? AMBER_STRONG : "rgba(255,255,255,0.14)",
                   color: active ? "#122542" : "#a8b6c8",
                 }}
               >
@@ -97,9 +93,30 @@ export function BarcodeScreen({
               className="w-full rounded-[26px] border-4 bg-white px-5.5 pt-6.5 pb-5.5"
               style={{ borderColor: AMBER_STRONG, boxShadow: `0 10px 30px ${AMBER_STRONG}38` }}
             >
-              <Barcode text={current.value} className="h-27.5" />
+              <Barcode text={second && current.alt ? current.alt.value : current.value} className="h-27.5" />
             </div>
-            <p className="mt-6 text-center text-base font-bold text-white">{masked(shown(current.label), current.value)}</p>
+            <p className="mt-6 text-center text-base font-semibold text-white">
+              {second && current.alt ? masked(current.alt.label, current.alt.value) : masked(shown(current.label), current.value)}
+            </p>
+            {current.alt && (
+              <div role="group" aria-label="Which number" className="mt-4 flex rounded-full border border-white/15 bg-white/6 p-0.75">
+                {["Primary", "Secondary"].map((label, i) => {
+                  const on = (i === 1) === second;
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setSecond(i === 1)}
+                      className="rounded-full px-3 py-1 text-[12.5px] font-semibold transition"
+                      style={{ background: on ? AMBER_STRONG : "transparent", color: on ? "#122542" : "#a8b6c8" }}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
         {group && group.steps.length > 1 && (
@@ -132,7 +149,7 @@ export function BarcodeScreen({
               <StepArrow label="Previous barcode" disabled={step === 0} onClick={() => go(step - 1)}>
                 <ChevronsLeft className="size-9" />
               </StepArrow>
-              <span className="flex-1 text-center text-base font-bold" style={{ color: AMBER }} aria-live="polite">
+              <span className="flex-1 text-center text-base font-semibold" style={{ color: AMBER }} aria-live="polite">
                 {step + 1} of {steps.length}
               </span>
               <StepArrow label="Next barcode" disabled={step === steps.length - 1} onClick={() => go(step + 1)}>
@@ -152,6 +169,7 @@ export function BarcodeScreen({
       </p>
       <div className="mt-4">
         <ShareButton onClick={finish}>Done</ShareButton>
+      </div>
       </div>
     </div>
   );

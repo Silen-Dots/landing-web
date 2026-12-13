@@ -19,5 +19,5 @@ export function useStepper(durations: number[]) {
     setRun((r) => r + 1);
   }, []);
 
-  return { step, go, still };
+  return { step, go, still, run };
 }

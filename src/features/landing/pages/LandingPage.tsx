@@ -1,15 +1,10 @@
-import { AppScreens } from "../components/AppScreens";
-import { BusinessSection } from "../components/BusinessSection";
-import { ContactsSection } from "../components/ContactsSection";
-import { CounterQuestions } from "../components/CounterQuestions";
+import { FeaturesSection } from "../components/FeaturesSection";
 import { FaqSection } from "../components/FaqSection";
 import { SiteFooter } from "@/shared/components/SiteFooter";
 import { usePageMotion } from "@/shared/motion";
 import { GetTheApp } from "../components/GetTheApp";
 import { Hero } from "../components/Hero";
-import { LiveShareSection } from "../components/LiveShareSection";
 import { PrivacySection } from "../components/PrivacySection";
-import { ScannerSection } from "../components/ScannerSection";
 import { SiteHeader } from "../components/SiteHeader";
 
 export default function LandingPage() {
@@ -19,13 +14,8 @@ export default function LandingPage() {
       <SiteHeader />
       <main>
         <Hero />
-        <CounterQuestions />
-        <AppScreens />
-        <ScannerSection />
-        <LiveShareSection />
-        <ContactsSection />
+        <FeaturesSection />
         <PrivacySection />
-        <BusinessSection />
         <FaqSection />
         <GetTheApp />
       </main>

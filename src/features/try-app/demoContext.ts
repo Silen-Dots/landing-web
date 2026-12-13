@@ -6,6 +6,7 @@ export type Tab = "home" | "personal" | "business" | "contacts";
 export type Screen =
   | { name: "qr"; preset: PresetId }
   | { name: "qr"; keys: string[] }
+  | { name: "qr"; business: true }
   | { name: "barcode"; keys: string[]; source: "personal" | "business"; heading?: string; subject?: string; from: BarcodeFrom }
   | { name: "pick"; format: "live" | "barcode" }
   | { name: "scan" }

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Mail, MessageCircle, Phone } from "lucide-react";
+import { AtSign, BriefcaseBusiness, Phone } from "lucide-react";
 import { usePlayWhenVisible } from "@/shared/motion";
 import { DemoPhone, Tap } from "./DemoPhone";
 
@@ -10,8 +10,8 @@ const SCREENS = [
 
 const ACTIONS = [
   { label: "Call", Icon: Phone },
-  { label: "WhatsApp", Icon: MessageCircle },
-  { label: "Email", Icon: Mail },
+  { label: "Social links", Icon: AtSign },
+  { label: "Work", Icon: BriefcaseBusiness },
 ];
 
 export function ContactsDemo() {
@@ -20,7 +20,7 @@ export function ContactsDemo() {
     <div ref={ref} data-demo className="contacts-demo grid grid-cols-[minmax(0,15rem)_auto] items-center justify-center gap-5 sm:gap-8">
       <DemoPhone
         screens={SCREENS}
-        label="The Contacts list in SilenDot; tapping a contact opens their details with Call, WhatsApp and Email buttons"
+        label="The Contacts list in SilenDot; tapping a contact opens their details with calls, social links and work details"
       >
         <Tap x={326} y={840} className="ct-tap" />
       </DemoPhone>

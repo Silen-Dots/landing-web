@@ -4,7 +4,6 @@ import { prefersMotion } from "@/shared/motion/prefersMotion";
 import { QueueScene, type CounterQuestion } from "./QueueScene";
 
 const QUESTIONS: CounterQuestion[] = [
-  { ask: "Name and phone number?", lead: "Asha, ", secret: "98450 12345" },
   { ask: "Phone number for the bill?", secret: "98450 12345" },
   { ask: "Name on the order?", secret: "Asha" },
   { ask: "Delivery address?", secret: "14 Lake View Road" },
@@ -41,7 +40,7 @@ export function CounterQuestions() {
   };
 
   return (
-    <section className="border-y border-line bg-surface">
+    <div>
       <div
         ref={stage}
         data-demo
@@ -109,6 +108,6 @@ export function CounterQuestions() {
           <QueueScene question={QUESTIONS[step]!} silent={silent} playKey={run} />
         </div>
       </div>
-    </section>
+    </div>
   );
 }

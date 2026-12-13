@@ -1,50 +1,47 @@
-import {
-  ArrowDownWideNarrow,
-  ChevronRight,
-  ContactRound,
-  EllipsisVertical,
-  LayoutGrid,
-  Mail,
-  MessageSquareText,
-  Phone,
-  Rows2,
-  Search,
-  Trash2,
-  X,
-} from "lucide-react";
+import { Cake, Clock3, EllipsisVertical, LayoutGrid, ListFilter, Phone, Rows2, Search, Store, Trash2, UserRound, X } from "lucide-react";
 import { useMemo, useState } from "react";
-import { siInstagram, siWhatsapp } from "simple-icons";
-import type { Channel, Contact, ContactKind } from "../data";
+import type { Contact, ContactKind } from "../data";
 import { useDemo } from "../demoContext";
-import { AppBar, Brand, Chip, Group, IconBadge, IconButton, LinkedInMark, Scroll } from "../components/ui";
-import { ActionChip, DetailRow } from "./ScanScreens";
-
-function ChannelIcon({ channel }: { channel: Channel }) {
-  if (channel === "email") return <Mail className="size-4.5 text-ink" aria-label="Email" />;
-  if (channel === "linkedin") return <LinkedInMark size={18} />;
-  return <Brand icon={channel === "whatsapp" ? siWhatsapp : siInstagram} color={channel === "whatsapp" ? "#25d366" : "#e1306c"} />;
-}
-
-function Kinds({ contact, max }: { contact: Contact; max?: number }) {
-  const shown = max ? contact.channels.slice(0, max) : contact.channels;
-  return (
-    <span className="flex items-center gap-2.5">
-      {shown.map((ch) => (
-        <ChannelIcon key={ch} channel={ch} />
-      ))}
-      {contact.extra ? <span className="text-[11.5px] font-semibold text-muted">+{contact.extra}</span> : null}
-    </span>
-  );
-}
+import { AppBar, IconButton, MailFilled, Scroll } from "../components/ui";
+import { IdCard, InfoGroup, Initials, SocialChips } from "../components/ContactView";
 
 type Filter = "all" | ContactKind;
 type Sort = "recent" | "name";
 
 const FILTERS: { key: Filter; label: string; noun: string; empty: string }[] = [
   { key: "all", label: "All", noun: "saved profiles", empty: "Nothing saved here yet." },
-  { key: "individual", label: "Individual", noun: "individuals", empty: "No individuals saved yet." },
+  { key: "individual", label: "Personal", noun: "people", empty: "No personal contacts saved yet." },
   { key: "business", label: "Business", noun: "businesses", empty: "No businesses saved yet." },
 ];
+
+const detailCount = (c: Contact) =>
+  [c.name, c.owner, c.about, c.phone, c.phone2, c.whatsapp, c.email, c.website, c.address].filter((v) => v?.trim()).length;
+
+function MailButton({ contact }: { contact: Contact }) {
+  const { say } = useDemo();
+  if (!contact.email) return null;
+  return (
+    <span
+      role="button"
+      tabIndex={0}
+      aria-label={`Email ${contact.name}`}
+      title="Email"
+      onClick={(e) => {
+        e.stopPropagation();
+        say("In the app, this opens your mail app.");
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          e.stopPropagation();
+          say("In the app, this opens your mail app.");
+        }
+      }}
+      className="grid size-9 place-items-center rounded-full text-ink hover:bg-paper"
+    >
+      <MailFilled className="size-5" />
+    </span>
+  );
+}
 
 export function ContactsScreen() {
   const { contacts, push, say } = useDemo();
@@ -64,6 +61,7 @@ export function ContactsScreen() {
   }, [contacts, filter, q, sort]);
 
   const active = FILTERS.find((f) => f.key === filter)!;
+  const open = (c: Contact) => () => push({ name: "contact", id: c.id });
 
   return (
     <>
@@ -73,7 +71,7 @@ export function ContactsScreen() {
         actions={
           <>
             <IconButton label={grid ? "List view" : "Grid view"} onClick={() => setGrid((g) => !g)}>
-              {grid ? <Rows2 className="size-5.5" /> : <LayoutGrid className="size-5.5" />}
+              {grid ? <Rows2 className="size-5.5" /> : <LayoutGrid className="size-5.5" fill="currentColor" />}
             </IconButton>
             <IconButton label="Trash" onClick={() => say("Trash is empty.")} className="mr-1">
               <Trash2 className="size-5.5" />
@@ -81,15 +79,15 @@ export function ContactsScreen() {
           </>
         }
       />
-      <Scroll className="px-5 pt-6 pb-28">
-        <label className="flex items-center gap-3 rounded-[14px] border-[1.5px] border-brand-500/55 bg-surface px-3 shadow-[0_6px_18px_rgba(5,150,105,0.14)] focus-within:border-2 focus-within:border-brand-500">
-          <Search className="size-6 shrink-0 text-brand-500" />
+      <Scroll className="px-5 pt-5 pb-28">
+        <label className="flex items-center gap-3 rounded-[14px] border-[1.5px] border-brand-500/60 bg-surface px-3.5 focus-within:border-2 focus-within:border-brand-500">
+          <Search className="size-5.5 shrink-0 text-brand-500" />
           <span className="sr-only">Search contacts</span>
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search name, phone, email…"
-            className="min-w-0 flex-1 bg-transparent py-4.25 text-base font-medium text-ink outline-none placeholder:text-muted"
+            placeholder="Search name, phone, email..."
+            className="min-w-0 flex-1 bg-transparent py-3.5 text-[15.5px] font-medium text-ink outline-none placeholder:text-muted"
           />
           {q && (
             <IconButton label="Clear search" onClick={() => setQuery("")} className="size-8 text-muted hover:bg-paper">
@@ -97,24 +95,46 @@ export function ContactsScreen() {
             </IconButton>
           )}
         </label>
-        <div className="flex items-center pt-4 pb-2">
+        <div className="flex items-center gap-1 pt-4 pb-3">
           <div className="try-scroll flex min-w-0 flex-1 gap-2 overflow-x-auto">
-            {FILTERS.map((f) => (
-              <Chip key={f.key} selected={filter === f.key} onClick={() => setFilter(f.key)}>
-                {f.label} {contacts.filter((c) => f.key === "all" || c.kind === f.key).length}
-              </Chip>
-            ))}
+            {FILTERS.map((f) => {
+              const on = filter === f.key;
+              return (
+                <button
+                  key={f.key}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setFilter(f.key)}
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold whitespace-nowrap transition ${
+                    on ? "bg-ink text-white" : "bg-surface text-ink ring-1 ring-line hover:ring-ink/30"
+                  }`}
+                >
+                  {f.label} {contacts.filter((c) => f.key === "all" || c.kind === f.key).length}
+                </button>
+              );
+            })}
           </div>
           <IconButton
-            label={`Sort: ${sort === "recent" ? "Recently saved" : "Name A–Z"}`}
+            label="Sort by name A–Z"
+            aria-pressed={sort === "name"}
             onClick={() => {
-              const next = sort === "recent" ? "name" : "recent";
-              setSort(next);
-              say(next === "name" ? "Sorted by name A–Z." : "Sorted by recently saved.");
+              setSort("name");
+              say("Sorted by name A–Z.");
             }}
-            className="size-9 text-muted hover:bg-black/5"
+            className={`size-8 hover:bg-black/5 ${sort === "name" ? "text-ink" : "text-muted"}`}
           >
-            <ArrowDownWideNarrow className="size-5" />
+            <ListFilter className="size-4.5" />
+          </IconButton>
+          <IconButton
+            label="Sort by recently saved"
+            aria-pressed={sort === "recent"}
+            onClick={() => {
+              setSort("recent");
+              say("Sorted by recently saved.");
+            }}
+            className={`size-8 hover:bg-black/5 ${sort === "recent" ? "text-ink" : "text-muted"}`}
+          >
+            <Clock3 className="size-4.5" />
           </IconButton>
         </div>
 
@@ -126,49 +146,56 @@ export function ContactsScreen() {
               <li key={c.id}>
                 <button
                   type="button"
-                  onClick={() => push({ name: "contact", id: c.id })}
-                  className={`flex h-full w-full flex-col rounded-[20px] border-[0.6px] border-[#122542] bg-surface p-4 text-left transition hover:shadow-md active:scale-[0.99] ${
+                  onClick={open(c)}
+                  className={`flex h-full w-full flex-col overflow-hidden rounded-[16px] border border-line bg-surface text-left transition hover:shadow-md active:scale-[0.99] ${
                     c.id === "ravi" ? "try-pop" : ""
                   }`}
                 >
-                  <span className="line-clamp-2 text-[15.5px] leading-tight font-semibold text-ink">{c.name}</span>
-                  {c.title && <span className="truncate text-[12.5px] font-medium text-ink">{c.title}</span>}
-                  <span className="mt-0.5 truncate text-sm font-medium text-muted">{c.phone}</span>
-                  <span className="mt-auto pt-3">
-                    <Kinds contact={c} max={3} />
+                  <span className="block px-3.5 pt-3 pb-2.5">
+                    <span className="block truncate text-[14.5px] font-bold text-ink">{c.name}</span>
+                    <span className="block truncate text-[12px] font-semibold text-brand-500">
+                      {c.kind === "business" ? `${detailCount(c)} details` : c.title}
+                    </span>
+                    {c.phone && (
+                      <span className="mt-2 flex items-center gap-1.5 text-[12.5px] font-medium text-muted">
+                        <Phone className="size-3.5" />
+                        {c.phone}
+                      </span>
+                    )}
+                  </span>
+                  <span className="mt-auto flex h-11 items-center bg-paper px-2">
+                    <MailButton contact={c} />
                   </span>
                 </button>
               </li>
             ))}
           </ul>
         ) : (
-          <Group>
-            {shown.map((c) => (
+          <div className="overflow-hidden rounded-[20px] bg-surface">
+            {shown.map((c, i) => (
               <button
                 key={c.id}
                 type="button"
-                onClick={() => push({ name: "contact", id: c.id })}
-                className={`flex w-full items-center gap-2 px-4 py-2 text-left transition hover:bg-paper/60 ${c.id === "ravi" ? "try-pop" : ""}`}
+                onClick={open(c)}
+                className={`mx-4 block w-[calc(100%-2rem)] py-2.5 text-left transition hover:bg-paper/60 ${i > 0 ? "border-t border-line" : ""} ${
+                  c.id === "ravi" ? "try-pop" : ""
+                }`}
               >
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[15.5px] font-semibold text-ink">
-                    {c.name}
-                    {c.title && <span className="text-[14.5px] font-medium italic">, {c.title}</span>}
-                  </span>
-                  <span className="mt-0.5 flex items-center gap-2">
-                    <span className="truncate text-sm font-medium text-muted">{c.phone}</span>
-                    <span className="ml-auto">
-                      <Kinds contact={c} />
-                    </span>
-                  </span>
+                <span className="block truncate text-[15px] font-semibold text-ink">
+                  {c.name}
+                  {c.kind === "individual" && c.title && <span className="text-[13.5px] font-medium italic">, {c.title}</span>}
                 </span>
-                <ChevronRight className="size-5 shrink-0 text-muted" />
+                {c.kind === "business" ? (
+                  <span className="block text-[13px] font-medium text-muted">{detailCount(c)} details</span>
+                ) : (
+                  <span className="mt-1 flex items-center">
+                    <span className="flex-1 truncate text-[14px] font-medium text-ink">{c.phone}</span>
+                    <MailButton contact={c} />
+                  </span>
+                )}
               </button>
             ))}
-          </Group>
-        )}
-        {shown.length > 0 && (
-          <p className="pt-4 text-center text-[12.5px] font-medium text-muted">Swipe left to call or email. Press and hold to select.</p>
+          </div>
         )}
       </Scroll>
     </>
@@ -180,23 +207,26 @@ export function ContactDetailScreen({ id }: { id: string }) {
   const [menu, setMenu] = useState(false);
   const c = contacts.find((x) => x.id === id);
   if (!c) return null;
-  const opens = (what: string) => () => say(`In the app, this opens ${what}.`);
-  const menuItem = (label: string, Icon: typeof Mail, text: string, danger = false) => (
+  const business = c.kind === "business";
+  const menuItem = (label: string, text: string, danger = false) => (
     <button
       type="button"
       onClick={() => {
         setMenu(false);
         say(text);
       }}
-      className={`flex w-full items-center gap-3.5 px-4 py-3 text-left text-[15.5px] font-bold hover:bg-paper ${danger ? "text-[#d92d20]" : "text-ink"}`}
+      className={`flex w-full items-center gap-3 px-4 py-3 text-left text-[15px] font-semibold hover:bg-paper ${danger ? "text-[#d92d20]" : "text-ink"}`}
     >
-      <Icon className="size-5.5" />
+      <Trash2 className="size-5" />
       {label}
     </button>
   );
+
   return (
     <div className="relative flex h-full flex-col bg-paper">
       <AppBar
+        center
+        title={business ? "Business" : "Personal"}
         actions={
           <IconButton label="More options" onClick={() => setMenu((m) => !m)} className="mr-1">
             <EllipsisVertical className="size-5.5" />
@@ -206,37 +236,89 @@ export function ContactDetailScreen({ id }: { id: string }) {
       {menu && (
         <>
           <button type="button" aria-label="Close menu" className="absolute inset-0 z-10" onClick={() => setMenu(false)} />
-          <div className="try-pop absolute top-14 right-3 z-20 w-60 overflow-hidden rounded-2xl border border-line bg-surface py-1 shadow-[0_6px_20px_rgba(11,37,69,0.12)]">
-            {menuItem("Move to trash", Trash2, "In the app, this moves the contact to the trash for 30 days.")}
-            {menuItem("Delete permanently", Trash2, "In the app, this asks before deleting for good.", true)}
+          <div className="try-pop absolute top-14 right-3 z-20 w-56 overflow-hidden rounded-2xl border border-line bg-surface py-1 shadow-[0_6px_20px_rgba(11,37,69,0.12)]">
+            {menuItem("Move to trash", "In the app, this moves the contact to the trash for 30 days.")}
+            {menuItem("Delete permanently", "In the app, this asks before deleting for good.", true)}
           </div>
         </>
       )}
       <Scroll className="px-5 pt-6 pb-6">
-        <IconBadge tone="ink" size={56}>
-          <ContactRound className="size-7" />
-        </IconBadge>
-        <h3 className="mt-4 text-2xl font-bold tracking-[-0.5px] text-ink">{c.name}</h3>
-        <p className="mt-1 text-sm font-medium text-muted">Scanned from SilenDot on {c.scannedOn}</p>
-        <div className="mt-6">
-          <Group>
-            <DetailRow label="Name" value={c.name} />
-            <DetailRow
-              label="Primary contact"
-              value={c.phone}
-              actions={
-                <>
-                  <ActionChip icon={<Phone className="size-4" />} label="Call" onClick={opens("your dialler")} />
-                  <ActionChip icon={<MessageSquareText className="size-4" />} label="WhatsApp" onClick={opens("WhatsApp")} />
-                </>
-              }
-            />
-            {c.email && <DetailRow label="Email" value={c.email} actions={<ActionChip icon={<Mail className="size-4" />} label="Email" onClick={opens("your mail app")} />} />}
-            {c.title && <DetailRow label="Designation" value={c.title} />}
-            {c.company && <DetailRow label="Company name" value={c.company} />}
-            {c.address && <DetailRow label="Address" value={c.address} />}
-          </Group>
+        <div className="flex items-center gap-4">
+          <Initials name={c.name} size={52} />
+          <div className="min-w-0">
+            <h3 className="text-[21px] leading-tight font-bold tracking-[-0.3px] text-ink">{c.name}</h3>
+            {business ? (
+              <>
+                {c.owner && (
+                  <p className="mt-1 flex items-center gap-1.5 text-[13px] font-medium text-muted">
+                    <UserRound className="size-3.5" />
+                    {c.owner}
+                  </p>
+                )}
+                {c.about && (
+                  <p className="mt-0.5 flex items-center gap-1.5 text-[13px] font-medium text-muted">
+                    <Store className="size-3.5" />
+                    {c.about}
+                  </p>
+                )}
+              </>
+            ) : (
+              c.birthday && (
+                <p className="mt-1 flex items-center gap-1.5 text-[13px] font-medium text-muted">
+                  <Cake className="size-3.5" />
+                  {c.birthday}
+                </p>
+              )
+            )}
+          </div>
         </div>
+
+        {business ? (
+          <InfoGroup
+            title="Contact"
+            rows={[
+              { label: "Primary contact", value: c.phone, actions: ["call"] },
+              { label: "Business contact", value: c.phone2, actions: ["call"] },
+              { label: "Whatsapp Business number", value: c.whatsapp, actions: ["call"] },
+              { label: "Business email", value: c.email, actions: ["mail"] },
+            ]}
+          />
+        ) : (
+          <InfoGroup
+            title="Personal"
+            rows={[
+              { label: "Primary contact", value: c.phone, actions: ["call"] },
+              { label: "Secondary contact", value: c.phone2, actions: ["call"] },
+              { label: "Email", value: c.email, actions: ["mail"] },
+            ]}
+          />
+        )}
+        {c.socials && c.socials.length > 0 && <SocialChips socials={c.socials} />}
+
+        <h4 className="pt-5 pb-2 pl-1 font-sans text-[13px] font-semibold text-muted">{business ? "Business" : "Work"}</h4>
+        {business ? (
+          <IdCard
+            title={c.name}
+            titleMint
+            subtitle={c.owner}
+            rows={[
+              { icon: "mail", value: c.email },
+              { icon: "web", value: c.website },
+              { icon: "address", value: c.address },
+            ]}
+          />
+        ) : (
+          <IdCard
+            kicker={c.company}
+            title={c.name}
+            subtitle={c.title}
+            rows={[
+              { icon: "phone", value: c.workPhone },
+              { icon: "mail", value: c.workEmail },
+            ]}
+          />
+        )}
+        <p className="pt-6 text-center text-[13px] font-medium text-muted">Saved at {c.savedAt}</p>
       </Scroll>
     </div>
   );

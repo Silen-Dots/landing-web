@@ -1,13 +1,20 @@
-import { Check, ScanBarcode, ScanLine, WifiOff } from "lucide-react";
-import { Barcode } from "./Barcode";
+import { Check, ScanBarcode, ScanLine } from "lucide-react";
+import { HeroPhone, HeroTap, type HeroShot } from "./HeroPhone";
 import { HeroSteps } from "./HeroSteps";
+import { onScreen } from "./screenCoords";
 import { useStepper } from "./useStepper";
 
 const STEPS = ["Open your barcode", "Cashier scans it", "Added to your bill"];
-const DURATIONS = [2000, 2200, 3400];
+const DURATIONS = [2600, 2400, 3400];
+const SCREENS = ["app-home", "app-barcode-contact"];
+const SHOTS: HeroShot[] = [
+  { base: "app-home", next: "app-barcode-contact", at: 1300 },
+  { base: "app-barcode-contact" },
+  { base: "app-barcode-contact" },
+];
 
 export function HeroBarcodeCard() {
-  const { step, go, still } = useStepper(DURATIONS);
+  const { step, go, still, run } = useStepper(DURATIONS);
   const scanning = step === 1;
   const billed = step === 2;
 
@@ -25,42 +32,19 @@ export function HeroBarcodeCard() {
       <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl lg:mt-3 lg:text-2xl">
         Show a barcode, not your number.
       </h2>
-      <p className="mt-3 max-w-[44ch] leading-relaxed text-muted lg:mt-2 tiny:hidden">
-        The cashier scans it and your details go straight into the bill. Nobody
-        around you hears them.
-      </p>
 
       <div
         role="img"
-        aria-label="Your phone shows a barcode, the shop scanner reads it, and your phone number appears on the bill"
+        aria-label="SilenDot opens Billing Counter and shows a barcode for Primary contact, the shop scanner reads it, and the phone number appears on the bill"
         className="relative mt-6 bg-paper ring-1 ring-line flex flex-1 items-center justify-between gap-1 rounded-2xl px-3 py-5 sm:px-5 lg:mt-4 lg:py-3"
       >
-        <div
-          className={`w-26 shrink-0 rounded-[22px] bg-[#071629] p-1.5 shadow-xl shadow-ink/15 transition duration-700 sm:w-32 ${
-            step === 0 ? "scale-105 ring-4 ring-brand-500/30" : ""
-          }`}
-        >
-          <div className="flex h-46 flex-col rounded-[17px] bg-white px-2 pt-3 pb-2.5 text-ink sm:h-52.5 lg:h-46 short:h-42 sm:px-2.5">
-            <p className="text-[0.55rem] font-bold tracking-wide text-muted uppercase">
-              Show at counter
-            </p>
-            <p className="mt-0.5 text-[0.7rem] font-bold sm:text-xs">
-              Primary contact
-              <span className="block text-[0.6rem] font-semibold tracking-wide text-muted sm:text-[0.65rem]">XXXXXX3210</span>
-            </p>
-            <div className="relative mt-4">
-              <Barcode
-                key={step === 0 ? "in" : "kept"}
-                text="hero-primary-phone"
-                className="h-14 sm:h-16"
-                animated={step === 0}
-              />
-              {scanning && <span aria-hidden="true" className="hero-laser" />}
-            </div>
-            <p className="mt-auto text-center text-[0.55rem] text-muted">
-              1 of 4
-            </p>
-          </div>
+        <div className="flex shrink-0 flex-col items-center gap-3">
+          <HeroPhone screens={SCREENS} shot={SHOTS[step]} play={`${step}-${run}`} focused={step === 0}>
+            {step === 0 && <HeroTap x={350} y={890} at={900} />}
+            {step === 1 && <span className="hero-scan" style={onScreen(110, 1180, 1000, 340)} />}
+            {step === 2 && <span className="hero-beep demo-ring" style={onScreen(52, 1144, 1116, 418)} />}
+          </HeroPhone>
+          <span className="text-[0.65rem] font-semibold text-muted">You</span>
         </div>
 
         <div className="relative flex min-w-0 flex-1 flex-col items-center justify-center self-stretch">
@@ -69,7 +53,7 @@ export function HeroBarcodeCard() {
             className={`scan-beam ${scanning ? "on" : ""}`}
           />
           <div
-            className={`relative z-10 grid size-12 place-items-center rounded-2xl ring-1 transition duration-500 sm:size-14 ${
+            className={`relative z-10 grid size-10 place-items-center rounded-2xl ring-1 transition duration-500 min-[400px]:size-12 sm:size-14 ${
               scanning
                 ? "bg-ink text-[#ff5a5a] ring-[#ff5a5a]/50"
                 : "bg-surface text-muted ring-line"
@@ -77,7 +61,7 @@ export function HeroBarcodeCard() {
           >
             <ScanLine className="size-6" aria-hidden="true" />
           </div>
-          <span className="mt-2 text-[0.65rem] font-semibold text-muted">
+          <span className="mt-2 text-center text-[0.65rem] leading-tight font-semibold text-muted max-[359px]:hidden">
             Shop scanner
           </span>
           <span
@@ -87,7 +71,7 @@ export function HeroBarcodeCard() {
         </div>
 
         <div
-          className={`receipt w-26 shrink-0 transition duration-700 sm:w-32 ${
+          className={`receipt w-24 shrink-0 transition duration-700 max-[359px]:w-21 min-[400px]:w-26 sm:w-32 ${
             billed ? "scale-105" : ""
           }`}
         >
@@ -109,7 +93,7 @@ export function HeroBarcodeCard() {
                   className="fill-in mt-1 flex items-center gap-1 font-bold text-brand-500"
                 >
                   <Check className="size-3 shrink-0" aria-hidden="true" />
-                  <span className="text-ink tabular-nums">98765 43210</span>
+                  <span className="text-ink tabular-nums">90000 10101</span>
                 </p>
               ) : (
                 <span
@@ -131,17 +115,6 @@ export function HeroBarcodeCard() {
           duration={still ? undefined : DURATIONS[step]}
         />
       </div>
-
-      <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted lg:mt-3 short:hidden">
-        <span className="inline-flex items-center gap-1.5">
-          <WifiOff className="size-4 text-brand-500" aria-hidden="true" />
-          Works with no internet
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <ScanLine className="size-4 text-brand-500" aria-hidden="true" />
-          Any shop scanner
-        </span>
-      </p>
     </article>
   );
 }
