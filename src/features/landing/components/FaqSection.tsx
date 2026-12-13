@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { ChevronsDownUp, ChevronsUpDown } from "lucide-react";
+import { useState, type MouseEvent } from "react";
 import { reveal } from "@/shared/motion";
 
 const GROUPS: { title: string; questions: [string, string][] }[] = [
@@ -135,64 +136,120 @@ const GROUPS: { title: string; questions: [string, string][] }[] = [
 export function FaqSection() {
   const [active, setActive] = useState(0);
   const group = GROUPS[active]!;
+  const [open, setOpen] = useState<string[]>([]);
+  const allOpen = group.questions.every(([q]) => open.includes(q));
+  const pick = (i: number, e: MouseEvent<HTMLButtonElement>) => {
+    setActive(i);
+    const chip = e.currentTarget;
+    const row = chip.parentElement;
+    if (!row || row.scrollWidth <= row.clientWidth) return;
+    const chipBox = chip.getBoundingClientRect();
+    const rowBox = row.getBoundingClientRect();
+    row.scrollTo({
+      left: row.scrollLeft + chipBox.left - rowBox.left - (rowBox.width - chipBox.width) / 2,
+      behavior: "smooth",
+    });
+  };
+  const expandButton = (className: string) => (
+    <button
+      type="button"
+      onClick={toggleAll}
+      aria-controls="faq-panel"
+      aria-expanded={allOpen}
+      className={`-mr-3 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap text-brand-500 transition-colors hover:bg-brand-50 hover:text-ink ${className}`}
+    >
+      {allOpen ? <ChevronsDownUp aria-hidden="true" className="size-4" /> : <ChevronsUpDown aria-hidden="true" className="size-4" />}
+      {allOpen ? "Collapse all" : "Expand all"}
+    </button>
+  );
+  const toggleAll = () => {
+    const qs = group.questions.map(([q]) => q);
+    setOpen((current) => (allOpen ? current.filter((q) => !qs.includes(q)) : [...new Set([...current, ...qs])]));
+  };
   return (
-    <section id="faq" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
-      <h2 {...reveal(0, "title")} className="text-3xl font-bold tracking-tight sm:text-4xl">
-        Questions.
-      </h2>
-      <div
-        {...reveal(1)}
-        role="tablist"
-        aria-label="Question topics"
-        className="-mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
-      >
-        {GROUPS.map((g, i) => (
-          <button
-            key={g.title}
-            type="button"
-            role="tab"
-            id={`faq-tab-${i}`}
-            aria-selected={i === active}
-            aria-controls="faq-panel"
-            onClick={() => setActive(i)}
-            className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-              i === active ? "bg-ink text-white" : "bg-paper text-ink ring-1 ring-line hover:ring-ink/30"
-            }`}
-          >
-            {g.title}
-          </button>
-        ))}
+    <section id="faq" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-x-16 lg:py-28">
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="flex items-center justify-between gap-4">
+          <h2 {...reveal(0, "title")} className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Questions.
+          </h2>
+          {expandButton("inline-flex lg:hidden")}
+        </div>
+        <div
+          {...reveal(1)}
+          role="tablist"
+          aria-label="Question topics"
+          className="scroll-row -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 py-1 sm:mx-0 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:px-0 sm:mask-none lg:flex-col lg:gap-1"
+        >
+          {GROUPS.map((g, i) => (
+            <button
+              key={g.title}
+              type="button"
+              role="tab"
+              id={`faq-tab-${i}`}
+              aria-selected={i === active}
+              aria-controls="faq-panel"
+              onClick={(e) => pick(i, e)}
+              className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:rounded-xl lg:py-3 lg:text-left lg:text-base ${
+                i === active
+                  ? "bg-ink text-white"
+                  : "bg-paper text-ink ring-1 ring-line hover:ring-ink/30 lg:bg-transparent lg:text-muted lg:ring-0 lg:hover:bg-surface lg:hover:text-ink"
+              }`}
+            >
+              {g.title}
+            </button>
+          ))}
+        </div>
+        <p className="mt-8 hidden text-muted lg:block">
+          Something else?{" "}
+          <a href="mailto:support@silendot.com" className="font-semibold text-brand-500 hover:text-ink">
+            support@silendot.com
+          </a>
+        </p>
       </div>
-      <div
-        {...reveal(2)}
-        id="faq-panel"
-        role="tabpanel"
-        aria-labelledby={`faq-tab-${active}`}
-        className="mt-6 divide-y divide-line border-y border-line"
-      >
-        {group.questions.map(([q, a]) => (
-          <details key={`${group.title}-${q}`} className="group py-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-bold transition-colors hover:text-brand-500 [&::-webkit-details-marker]:hidden">
-              {q}
-              <span
-                aria-hidden="true"
-                className="grid size-8 shrink-0 place-items-center rounded-full bg-paper text-xl leading-none text-brand-500 ring-1 ring-line transition-[rotate,background-color,color] duration-500 ease-out-expo group-open:rotate-45 group-open:bg-brand-500 group-open:text-white"
-              >
-                +
-              </span>
-            </summary>
-            <p className="mt-3 max-w-176 leading-relaxed text-muted transition-[opacity,translate] duration-500 ease-out-expo -translate-y-2 opacity-0 group-open:translate-y-0 group-open:opacity-100">
-              {a}
-            </p>
-          </details>
-        ))}
+      <div>
+        <div className="hidden justify-end lg:flex">{expandButton("inline-flex")}</div>
+        <div
+          {...reveal(2)}
+          id="faq-panel"
+          role="tabpanel"
+          aria-labelledby={`faq-tab-${active}`}
+          className="mt-4 divide-y divide-line border-y border-line lg:mt-2"
+        >
+          {group.questions.map(([q, a]) => (
+            <details
+              key={`${group.title}-${q}`}
+              open={open.includes(q)}
+              onToggle={(e) => {
+                const isOpen = e.currentTarget.open;
+                setOpen((current) =>
+                  isOpen ? (current.includes(q) ? current : [...current, q]) : current.filter((x) => x !== q),
+                );
+              }}
+              className="group py-5"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-bold transition-colors hover:text-brand-500 [&::-webkit-details-marker]:hidden">
+                {q}
+                <span
+                  aria-hidden="true"
+                  className="grid size-8 shrink-0 place-items-center rounded-full bg-paper text-xl leading-none text-brand-500 ring-1 ring-line transition-[rotate,background-color,color] duration-500 ease-out-expo group-open:rotate-45 group-open:bg-brand-500 group-open:text-white"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 max-w-176 leading-relaxed text-muted transition-[opacity,translate] duration-500 ease-out-expo -translate-y-2 opacity-0 group-open:translate-y-0 group-open:opacity-100">
+                {a}
+              </p>
+            </details>
+          ))}
+        </div>
+        <p className="mt-8 text-muted lg:hidden">
+          Something else?{" "}
+          <a href="mailto:support@silendot.com" className="font-semibold text-brand-500 hover:text-ink">
+            support@silendot.com
+          </a>
+        </p>
       </div>
-      <p className="mt-8 text-muted">
-        Something else?{" "}
-        <a href="mailto:support@silendot.com" className="font-semibold text-brand-500 hover:text-ink">
-          support@silendot.com
-        </a>
-      </p>
     </section>
   );
 }

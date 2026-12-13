@@ -40,6 +40,17 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand-500;
   }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  figcaption,
+  dd {
+    text-wrap: pretty;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -620,5 +631,14 @@ html.lenis body {
   }
   to {
     scale: 1 1;
+  }
+}
+
+@utility scroll-row {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  mask-image: linear-gradient(to right, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+  &::-webkit-scrollbar {
+    display: none;
   }
 }

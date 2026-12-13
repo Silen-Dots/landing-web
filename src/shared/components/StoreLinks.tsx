@@ -18,7 +18,7 @@ export function StoreLinks({
 }) {
   const height = large ? 56 : 44;
   return (
-    <div className={`flex flex-wrap items-center ${large ? "gap-4" : "gap-3"} ${className}`}>
+    <div className={`flex flex-wrap items-center ${large ? "gap-3 sm:gap-4" : "gap-3"} ${className}`}>
       {AVAILABLE_STORES.map((store) => (
         <a
           key={store.key}
@@ -33,7 +33,7 @@ export function StoreLinks({
             width={Math.round(height * BADGES[store.key].ratio)}
             height={height}
             draggable={false}
-            className={`block max-w-none ${large ? "tiny:h-12 tiny:w-auto" : ""}`}
+            className={`block max-w-none ${large ? "max-sm:h-11 max-sm:w-auto tiny:h-12 tiny:w-auto" : ""}`}
           />
         </a>
       ))}

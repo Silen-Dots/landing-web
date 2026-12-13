@@ -23,14 +23,14 @@ export function BarcodePhone() {
   return (
     <div ref={ref} data-demo className="bc-demo">
       <DemoPhone
-        label="Billing Counter: one barcode per detail, labelled Full name, then Primary contact with only its last 4 digits"
+        label="Billing Counter: one barcode per detail, first Primary contact with only its last 4 digits, then Full name"
         screens={[
-          { src: "app-barcode-name", className: "bc-name" },
-          { src: "app-barcode-phone", className: "bc-phone" },
+          { src: "app-barcode-contact", className: "bc-name" },
+          { src: "app-barcode-name", className: "bc-phone" },
         ]}
       >
-        <Tap x={1083} y={2042} className="bc-next" />
-        <Tap x={135} y={2042} className="bc-prev" />
+        <Tap x={1096} y={2118} className="bc-next" />
+        <Tap x={122} y={2076} className="bc-prev" />
       </DemoPhone>
     </div>
   );
@@ -39,7 +39,7 @@ export function BarcodePhone() {
 export function HomePhone() {
   return (
     <DemoPhone
-      label="SilenDot home: Identity Hub with Basic, Social, Work and Custom, and Billing Counter with Individual, Business and Custom POS"
+      label="SilenDot home: Billing Counter with Individual, Business and Custom POS, and Identity Hub with Basic, Social, Work and Custom"
       screens={[{ src: "app-home", className: "" }]}
     />
   );

@@ -56,12 +56,12 @@ export function PrivacySection() {
           Built so your details stay yours.
         </h2>
 
-        <ul className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-8">
           {POINTS.map((point, i) => (
             <li
               key={point.title}
-              {...reveal((i % 3) + Math.floor(i / 3), "up")}
-              className="-m-4 flex gap-4 rounded-2xl p-4 transition-colors duration-300 hover:bg-white/5"
+              {...reveal((i % 4) + Math.floor(i / 4), "up")}
+              className="-m-4 flex gap-4 rounded-2xl p-4 transition-colors duration-300 hover:bg-white/5 lg:m-0 lg:flex-col lg:bg-white/3 lg:p-6 lg:ring-1 lg:ring-white/8"
             >
               <span
                 aria-hidden="true"
@@ -71,7 +71,7 @@ export function PrivacySection() {
               </span>
               <div>
                 <h3 className="text-lg font-bold">{point.title}</h3>
-                <p className="mt-2 leading-relaxed text-on-ink-muted">{point.body}</p>
+                <p className="mt-2 leading-relaxed text-on-ink-muted lg:text-[15px]">{point.body}</p>
               </div>
             </li>
           ))}

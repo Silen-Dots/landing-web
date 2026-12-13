@@ -34,9 +34,6 @@ export function DemoPhone({
               className={`absolute inset-0 block size-full ${screen.className}`}
             />
           ))}
-          <span aria-hidden="true" className="absolute top-[1.1%] left-[7%] text-[0.6rem] font-semibold text-white">
-            9:41
-          </span>
           <span
             aria-hidden="true"
             className="absolute top-[1.6%] left-1/2 z-10 size-2.5 -translate-x-1/2 rounded-full bg-[#0a0b0d] ring-1 ring-[#2a2d33]"

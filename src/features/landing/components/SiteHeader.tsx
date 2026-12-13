@@ -56,8 +56,8 @@ export function SiteHeader() {
         scrolled ? "border-line" : "border-transparent"
       }`}
     >
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
-        <a href="#top" aria-label="SilenDot home">
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-8">
+        <a href="#top" aria-label="SilenDot home" className="shrink-0">
           <Wordmark height={40} tagline="sm" />
         </a>
         <nav aria-label="Sections" className="hidden items-center gap-7 text-sm font-semibold text-muted lg:flex">
@@ -77,14 +77,14 @@ export function SiteHeader() {
             );
           })}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <Link
             to="/try"
-            className="rounded-full px-4 py-2.5 text-sm font-bold text-brand-500 transition-colors hover:bg-brand-50"
+            className="rounded-full px-2 py-2.5 text-[13px] font-bold whitespace-nowrap text-brand-500 transition-colors hover:bg-brand-50 sm:px-4 sm:text-sm"
           >
             Try the app
           </Link>
-          <a href="#get" className="lift rounded-full bg-ink px-4 py-2.5 text-sm font-bold text-white hover:bg-ink-soft">
+          <a href="#get" className="lift rounded-full bg-ink px-3.5 py-2.5 text-[13px] font-bold whitespace-nowrap text-white hover:bg-ink-soft sm:px-4 sm:text-sm">
             Get the app
           </a>
         </div>

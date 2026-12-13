@@ -17,9 +17,9 @@ const ITEMS = [
   { name: "YouTube", url: SOCIAL_LINKS.youtube, src: youtube, ratio: 396 / 277.4024 },
 ];
 
-export function SocialLinks() {
+export function SocialLinks({ className = "" }: { className?: string }) {
   return (
-    <ul aria-label="SilenDot on social media" className="flex flex-wrap items-center gap-4">
+    <ul aria-label="SilenDot on social media" className={`-m-1.5 flex flex-wrap items-center gap-1 ${className}`}>
       {ITEMS.map((item) => (
         <li key={item.name}>
           <a
@@ -27,7 +27,7 @@ export function SocialLinks() {
             target="_blank"
             rel="noopener noreferrer"
             title={item.name}
-            className="block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            className="block rounded-lg p-1.5 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ink"
           >
             <img
               src={item.src}

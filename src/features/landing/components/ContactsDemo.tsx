@@ -22,7 +22,7 @@ export function ContactsDemo() {
         screens={SCREENS}
         label="The Contacts list in SilenDot; tapping a contact opens their details with Call, WhatsApp and Email buttons"
       >
-        <Tap x={891} y={780} className="ct-tap" />
+        <Tap x={326} y={840} className="ct-tap" />
       </DemoPhone>
       <ul aria-hidden="true" className="flex flex-col gap-3">
         {ACTIONS.map(({ label, Icon }, i) => (

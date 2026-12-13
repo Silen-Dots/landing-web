@@ -18,7 +18,7 @@ export function AppScreens() {
           Each barcode is named, like “Full name”, and a phone number shows only its last 4 digits, so the person
           behind you never sees it in full. Screens show sample details.
         </p>
-        <div className="-mx-5 mt-14 flex snap-x snap-mandatory gap-8 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+        <div className="scroll-row -mx-5 mt-14 flex snap-x snap-mandatory gap-8 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:mask-none sm:grid-cols-3 sm:overflow-visible sm:px-0">
           {SHOTS.map(({ key, Phone, caption }, i) => (
             <figure key={key} {...reveal(i + 1, "zoom")} className="w-60 shrink-0 snap-center sm:w-full">
               <div className={i === 1 ? "parallax-fast" : "parallax-slow"}>

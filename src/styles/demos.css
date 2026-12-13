@@ -35,11 +35,26 @@
   pointer-events: none;
 }
 
+.queue-wrap {
+  container-type: inline-size;
+}
+
 .queue-scene {
   position: relative;
   container-type: inline-size;
-  aspect-ratio: 1000 / 380;
+  aspect-ratio: 1000 / 330;
   overflow: hidden;
+  transition: background-color 0.4s ease;
+}
+
+.queue-scene.is-silent {
+  background: var(--color-brand-50);
+}
+
+@container (max-width: 720px) {
+  .queue-scene {
+    aspect-ratio: 1000 / 620;
+  }
 }
 
 .q-person {
@@ -145,6 +160,53 @@
   opacity: 0.6;
 }
 
+.q-scanned {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.8cqw);
+  translate: -50% 0;
+  padding: 0.5cqw 1.1cqw;
+  border-radius: 9999px;
+  background: var(--color-brand-500);
+  color: #fff;
+  font-size: max(9px, 1.4cqw);
+  font-weight: 700;
+  white-space: nowrap;
+  transform-origin: 50% 100%;
+}
+
+.q-pass {
+  position: absolute;
+  left: calc(47% + 5.4cqw);
+  bottom: 5cqw;
+  z-index: 1;
+  width: 4.6cqw;
+  height: 7.6cqw;
+  padding: 0.5cqw;
+  border-radius: 0.9cqw;
+  background: var(--color-ink);
+  rotate: 8deg;
+  transform-origin: 30% 100%;
+  box-shadow: 0 1cqw 2cqw -1cqw rgb(11 37 69 / 0.5);
+}
+
+.q-pass::before {
+  content: "";
+  position: absolute;
+  inset: 0.5cqw;
+  border-radius: 0.5cqw;
+  background: #fff;
+}
+
+.q-pass-code {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 50%;
+  translate: 0 -50%;
+  fill: var(--color-ink);
+}
+
 .q-bubble {
   position: absolute;
   z-index: 3;
@@ -168,7 +230,7 @@
 
 .q-say {
   left: 39%;
-  top: 31%;
+  top: 20.6%;
   border-bottom-left-radius: 0.4cqw;
   transform-origin: 0 100%;
 }
@@ -192,10 +254,19 @@
   box-shadow: 0 0.8cqw 2cqw -0.8cqw rgb(11 37 69 / 0.35);
 }
 
+.q-q2 .q-heard {
+  top: -8.8cqw;
+}
+
+.is-silent .q-heard {
+  color: #94a3b8;
+  letter-spacing: 0.1em;
+}
+
 .q-echo {
   position: absolute;
   left: 51%;
-  top: 64.7%;
+  top: 59.4%;
   width: 10cqw;
   height: 10cqw;
   translate: -50% -50%;
@@ -204,7 +275,58 @@
   opacity: 0;
 }
 
-@container (max-width: 560px) {
+.q-chip-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-mint);
+  transform-origin: 0 50%;
+  scale: 0 1;
+}
+
+@container (max-width: 720px) {
+  .q-person {
+    width: 12cqw;
+    height: 24cqw;
+  }
+  .q-head {
+    width: 7.8cqw;
+    height: 7.8cqw;
+  }
+  .q-body {
+    top: 8.8cqw;
+    bottom: -3cqw;
+    border-radius: 6cqw 6cqw 0 0;
+  }
+  .q-cashier {
+    left: 78%;
+    bottom: 27%;
+  }
+  .q-desk {
+    left: 62%;
+    height: 28%;
+  }
+  .q-till {
+    left: 2cqw;
+    top: -8cqw;
+    width: 12cqw;
+    height: 8.4cqw;
+  }
+  .q-scanned {
+    font-size: max(10px, 2.2cqw);
+    padding: 0.7cqw 1.6cqw;
+  }
+  .q-bubble {
+    padding: 1.4cqw 2.3cqw;
+    border-radius: 2.4cqw;
+    font-size: max(11px, 2.6cqw);
+  }
+  .q-heard {
+    top: -6.5cqw;
+    font-size: max(10px, 2cqw);
+  }
   .q-q3 {
     display: none;
   }
@@ -215,20 +337,39 @@
     left: 22%;
   }
   .q-q2 .q-heard {
-    top: -11cqw;
+    top: -15cqw;
+    left: 0;
+    translate: 0 0;
   }
   .q-customer {
     left: 44%;
   }
   .q-echo {
-    left: 48%;
+    left: 50%;
+    top: auto;
+    bottom: 20cqw;
+    width: 15cqw;
+    height: 15cqw;
+    translate: -50% 50%;
+  }
+  .q-pass {
+    left: calc(44% + 8cqw);
+    bottom: 7.5cqw;
+    width: 7cqw;
+    height: 11.5cqw;
+    padding: 0.7cqw;
+    border-radius: 1.3cqw;
+  }
+  .q-pass::before {
+    inset: 0.7cqw;
+    border-radius: 0.7cqw;
   }
   .q-say {
-    left: 28%;
-    top: 22%;
+    left: 30%;
+    top: 26%;
   }
   .q-ask {
-    top: 4%;
+    top: 5%;
   }
 }
 
@@ -247,19 +388,32 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .queue-scene .q-ask {
-    animation: q-ask 9s var(--ease-out-expo) infinite;
+    animation: q-ask var(--q-loop, 9s) var(--ease-out-expo) infinite;
   }
-  .queue-scene .q-say {
-    animation: q-say 9s var(--ease-out-expo) infinite;
+  .queue-scene .q-say,
+  .queue-scene .q-pass {
+    animation: q-say var(--q-loop, 9s) var(--ease-out-expo) infinite;
   }
   .queue-scene .q-echo {
-    animation: q-echo 9s ease-out infinite;
+    animation: q-echo var(--q-loop, 9s) ease-out infinite;
   }
   .queue-scene .q-heard {
-    animation: q-heard 9s var(--ease-out-expo) infinite;
+    animation: q-heard var(--q-loop, 9s) var(--ease-out-expo) infinite;
   }
   .queue-scene .q-queue .q-head {
-    animation: q-turn 9s var(--ease-out-expo) infinite;
+    animation: q-turn var(--q-loop, 9s) var(--ease-out-expo) infinite;
+  }
+  .queue-scene.is-silent .q-queue .q-head {
+    animation: none;
+  }
+  .queue-scene .q-scanned {
+    animation: q-heard var(--q-loop, 9s) var(--ease-out-expo) infinite;
+  }
+  .queue-scene.is-silent .q-till::after {
+    animation: q-beep var(--q-loop, 9s) ease-out infinite;
+  }
+  .q-chip-progress {
+    animation: q-progress var(--q-loop, 9s) linear forwards;
   }
 
   .scan-demo .sc-home {
@@ -285,6 +439,9 @@
   }
   .scan-demo .sc-beep {
     animation: sc-beep 10s ease-out infinite;
+  }
+  .scan-demo .sc-beep2 {
+    animation: sc-beep2 10s ease-out infinite;
   }
   .scan-demo .sc-name {
     animation: sc-name 10s linear infinite;
@@ -386,6 +543,16 @@
   38%, 88% { translate: -30% 0; }
   94%, 100% { translate: -50% 0; }
 }
+@keyframes q-beep {
+  0%, 34% { opacity: 0.6; }
+  37% { opacity: 1; background: #fff; }
+  44%, 88% { opacity: 1; }
+  94%, 100% { opacity: 0.6; }
+}
+@keyframes q-progress {
+  to { scale: 1 1; }
+}
+
 
 @keyframes sc-home {
   0%, 22% { opacity: 1; }
@@ -424,33 +591,37 @@
 }
 
 @keyframes sc-laser {
-  0%, 29% { opacity: 0; top: 44.5%; }
-  30% { opacity: 1; top: 44.5%; }
-  34% { top: 55.5%; }
+  0%, 29% { opacity: 0; top: 44.8%; }
+  30% { opacity: 1; top: 44.8%; }
+  34% { top: 55.2%; }
   37% { opacity: 1; top: 50%; }
-  38%, 63% { opacity: 0; top: 44.5%; }
-  64% { opacity: 1; top: 44.5%; }
-  68% { top: 55.5%; }
-  71% { opacity: 1; top: 50%; }
-  72%, 100% { opacity: 0; top: 50%; }
+  38%, 63% { opacity: 0; top: 47.9%; }
+  64% { opacity: 1; top: 47.9%; }
+  68% { top: 58.3%; }
+  71% { opacity: 1; top: 53.1%; }
+  72%, 100% { opacity: 0; top: 53.1%; }
 }
 
 @keyframes sc-beep {
   0%, 37% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0); }
   38% { box-shadow: 0 0 0 3px rgb(52 211 153 / 0.9); }
-  44%, 71% { box-shadow: 0 0 0 12px rgb(52 211 153 / 0); }
+  44%, 100% { box-shadow: 0 0 0 12px rgb(52 211 153 / 0); }
+}
+
+@keyframes sc-beep2 {
+  0%, 71% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0); }
   72% { box-shadow: 0 0 0 3px rgb(52 211 153 / 0.9); }
   78%, 100% { box-shadow: 0 0 0 12px rgb(52 211 153 / 0); }
 }
 
-@keyframes sc-name {
-  0%, 38% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(8, end); }
+@keyframes sc-phone {
+  0%, 38% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(11, end); }
   44%, 94% { clip-path: inset(0 0 0 0); }
   97%, 100% { clip-path: inset(0 100% 0 0); }
 }
 
-@keyframes sc-phone {
-  0%, 72% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(11, end); }
+@keyframes sc-name {
+  0%, 72% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(8, end); }
   79%, 94% { clip-path: inset(0 0 0 0); }
   97%, 100% { clip-path: inset(0 100% 0 0); }
 }
