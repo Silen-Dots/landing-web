@@ -1,4 +1,4 @@
-import { BadgeCheck, BookmarkPlus, CircleCheck, ImageIcon, Mail, MessageSquareText, Phone, ScanLine, UserPlus, UserRound } from "lucide-react";
+import { BadgeCheck, BookmarkPlus, CircleCheck, ImageIcon, Mail, MessageSquareText, Phone, ScanLine, UserRound } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { SCANNED_FRIEND } from "../data";
 import { useDemo } from "../demoContext";
@@ -52,9 +52,9 @@ export function ScanScreen() {
         <div className="flex flex-1 items-center justify-center bg-paper p-6 text-center">
           {stage === "asking" ? (
             <div className="try-pop flex flex-col items-center">
-              <p className="font-display text-xl font-bold tracking-[-0.3px] text-ink">Waiting for them to tap your number</p>
+              <p className="text-xl font-bold tracking-[-0.3px] text-ink">Waiting for them to tap your number</p>
               <p className="mt-2 text-sm font-medium text-muted">Show them this number. They tap it on their phone to share.</p>
-              <p className="mt-6 font-display text-[56px] leading-none font-bold tracking-[6px] text-brand-500">47</p>
+              <p className="mt-6 text-[56px] leading-none font-bold tracking-[6px] text-brand-500">47</p>
               <span className="mt-6">
                 <Spinner />
               </span>
@@ -136,7 +136,7 @@ export function ScannedScreen() {
         <Group>
           <DetailRow label="Full name" value={friend.name} />
           <DetailRow
-            label="Primary phone"
+            label="Primary contact"
             value={friend.phone}
             actions={
               <>
@@ -154,13 +154,10 @@ export function ScannedScreen() {
           onClick={save}
           icon={saved ? <CircleCheck className="size-4.5" /> : <BookmarkPlus className="size-4.5" />}
         >
-          {saved ? "Saved to SilenDot App" : "Save to SilenDot App"}
-        </AppButton>
-        <AppButton variant="secondary" icon={<UserPlus className="size-4.5" />} onClick={opens("your phone’s contacts")}>
-          Save to Phone Contacts
+          {saved ? "Saved to SilenDot" : "Save to SilenDot"}
         </AppButton>
         <AppButton variant="text" icon={<ScanLine className="size-4.5" />} onClick={() => replace({ name: "scan" })}>
-          Scan another QR code
+          Scan another code
         </AppButton>
       </div>
     </div>

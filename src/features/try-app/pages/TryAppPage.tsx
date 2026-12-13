@@ -19,7 +19,7 @@ const TASKS: Task[] = [
   {
     event: "counter-done",
     title: "Pay at a billing counter",
-    steps: "Billing Counter → Individual. Flip through the barcodes, then tap Done scanning.",
+    steps: "Billing Counter → Individual. Flip through the barcodes, then tap Done.",
     start: { tab: "home" },
   },
   {
@@ -31,7 +31,7 @@ const TASKS: Task[] = [
   {
     event: "contact-saved",
     title: "Save someone you just met",
-    steps: "Scan → A friend’s QR → Save to SilenDot App. Then find Ravi in Contacts.",
+    steps: "Scan → A friend’s QR → Save to SilenDot. Then find Ravi in Contacts.",
     start: { tab: "home", screen: { name: "scan" } },
   },
   {
@@ -121,7 +121,7 @@ export default function TryAppPage() {
             </p>
           </div>
 
-          <div id="phone" className="scroll-mt-20 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <div id="phone" className="scroll-mt-20 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
             <DemoApp />
             <p className="mt-4 text-center text-xs text-muted">Sample details only. Phone numbers and IDs are made up.</p>
           </div>

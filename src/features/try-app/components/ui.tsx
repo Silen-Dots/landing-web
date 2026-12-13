@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { Children, Fragment, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { siGithub, siInstagram, siWhatsapp, siX } from "simple-icons";
-import { WordmarkText } from "@/shared/components/BrandMark";
+import { Wordmark } from "@/shared/components/BrandMark";
 import { useDemo } from "../demoContext";
 import type { FieldIcon } from "../data";
 
@@ -89,7 +89,7 @@ export function AppBar({
   return (
     <div className="relative shrink-0 overflow-hidden bg-[#122542] text-white">
       <span aria-hidden="true" className="pointer-events-none absolute top-3 left-[62%] -translate-x-1/2 opacity-[0.07]">
-        <WordmarkText size={26} onDark />
+        <Wordmark height={22} onDark decorative />
       </span>
       <div className="relative flex h-14 items-center gap-1 px-1.5">
         {leading ??
@@ -98,7 +98,7 @@ export function AppBar({
               <ArrowLeft className="size-5.5" />
             </IconButton>
           ) : null)}
-        <h3 className={`min-w-0 flex-1 truncate font-display text-xl font-bold tracking-[-0.3px] ${back || leading ? "pl-2" : "pl-3.5"}`}>
+        <h3 className={`min-w-0 flex-1 truncate text-xl font-bold tracking-[-0.3px] ${back || leading ? "pl-2" : "pl-3.5"}`}>
           {title}
         </h3>
         {actions}
@@ -363,7 +363,7 @@ export function Dialog({ title, children, actions }: { title: string; children: 
   return (
     <div className="absolute inset-0 z-55 grid place-items-center bg-black/50 p-6">
       <div role="dialog" aria-modal="true" aria-label={title} className="try-pop w-full rounded-pass bg-surface p-6 text-ink shadow-2xl">
-        <h4 className="font-display text-xl font-bold tracking-[-0.3px]">{title}</h4>
+        <h4 className="text-xl font-bold tracking-[-0.3px]">{title}</h4>
         <div className="mt-4 text-sm font-medium text-muted">{children}</div>
         <div className="mt-6 flex flex-wrap justify-end gap-2">{actions}</div>
       </div>

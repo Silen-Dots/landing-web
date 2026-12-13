@@ -114,7 +114,7 @@ function DataHero({ avatar, title, subtitle, trailing, rounded = true }: { avata
     <div className={`flex items-center gap-4 bg-[#122542] p-5 ${rounded ? "rounded-[20px]" : ""}`}>
       {avatar}
       <div className="min-w-0 flex-1">
-        <p className="line-clamp-2 font-display text-xl font-bold tracking-[-0.3px] text-white">{title}</p>
+        <p className="line-clamp-2 text-xl font-bold tracking-[-0.3px] text-white">{title}</p>
         {subtitle && <p className="mt-1 text-sm font-medium text-on-ink-muted">{subtitle}</p>}
       </div>
       {trailing}
@@ -138,8 +138,8 @@ function personalGroups(d: Details): DataGroupSpec[] {
     {
       title: "Contact",
       items: nonEmpty([
-        { label: "Primary phone", value: d.phone, icon: ic(Phone), whatsapp: true },
-        { label: "Secondary phone", value: d.phone2, icon: ic(Smartphone) },
+        { label: "Primary contact", value: d.phone, icon: ic(Phone), whatsapp: true },
+        { label: "Secondary contact", value: d.phone2, icon: ic(Smartphone) },
         { label: "Email", value: d.email, icon: ic(Mail), wide: true },
       ]),
     },
@@ -179,8 +179,8 @@ function businessGroups(d: Details): DataGroupSpec[] {
       title: "Contact",
       items: nonEmpty([
         { label: "Owner / authorised person", value: d.bizOwner, icon: ic(User), wide: true },
-        { label: "Primary phone", value: d.bizPhone, icon: ic(Phone), whatsapp: true },
-        { label: "Email", value: d.bizEmail, icon: ic(Mail), wide: true },
+        { label: "Primary contact", value: d.bizPhone, icon: ic(Phone), whatsapp: true },
+        { label: "Business email", value: d.bizEmail, icon: ic(Mail), wide: true },
       ]),
     },
     { title: "Address", items: nonEmpty([{ label: "Address", value: businessAddress(d), icon: ic(MapPin), wide: true }]) },
@@ -203,7 +203,7 @@ export function PersonalScreen() {
       <Scroll className="px-5 pt-6 pb-28">
         <DataHero
           avatar={
-            <span className="grid size-16 shrink-0 place-items-center rounded-full bg-brand-50 font-display text-xl font-bold text-brand-500">
+            <span className="grid size-16 shrink-0 place-items-center rounded-full bg-brand-50 text-xl font-bold text-brand-500">
               {initialsOf(d.name)}
             </span>
           }

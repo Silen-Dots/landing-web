@@ -27,7 +27,10 @@ export function usePageMotion() {
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
     );
-    document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+    document.querySelectorAll("[data-reveal]").forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) el.setAttribute("data-shown", "");
+      else observer.observe(el);
+    });
 
     const lenis = new Lenis({ lerp: 0.1, anchors: { offset: HEADER_OFFSET }, autoRaf: true });
     root.classList.add("smooth-scroll");

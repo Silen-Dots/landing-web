@@ -10,7 +10,6 @@ import {
   Rows2,
   Search,
   Trash2,
-  UserPlus,
   X,
 } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -208,8 +207,6 @@ export function ContactDetailScreen({ id }: { id: string }) {
         <>
           <button type="button" aria-label="Close menu" className="absolute inset-0 z-10" onClick={() => setMenu(false)} />
           <div className="try-pop absolute top-14 right-3 z-20 w-60 overflow-hidden rounded-2xl border border-line bg-surface py-1 shadow-[0_6px_20px_rgba(11,37,69,0.12)]">
-            {menuItem("Save to Phone Contacts", UserPlus, "In the app, this opens your phone’s contacts.")}
-            <div className="my-1 h-px bg-line" />
             {menuItem("Move to trash", Trash2, "In the app, this moves the contact to the trash for 30 days.")}
             {menuItem("Delete permanently", Trash2, "In the app, this asks before deleting for good.", true)}
           </div>
@@ -219,13 +216,13 @@ export function ContactDetailScreen({ id }: { id: string }) {
         <IconBadge tone="ink" size={56}>
           <ContactRound className="size-7" />
         </IconBadge>
-        <h3 className="mt-4 font-display text-2xl font-bold tracking-[-0.5px] text-ink">{c.name}</h3>
+        <h3 className="mt-4 text-2xl font-bold tracking-[-0.5px] text-ink">{c.name}</h3>
         <p className="mt-1 text-sm font-medium text-muted">Scanned from SilenDot on {c.scannedOn}</p>
         <div className="mt-6">
           <Group>
             <DetailRow label="Name" value={c.name} />
             <DetailRow
-              label="Primary phone"
+              label="Primary contact"
               value={c.phone}
               actions={
                 <>

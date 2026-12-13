@@ -98,7 +98,8 @@ function ShareCard({ style, rows, onOpen }: { style: CardStyle; rows: Row[]; onO
   );
 }
 
-const CUSTOM = { key: "custom", title: "Custom", subtitle: "Choose your own details", Icon: SlidersHorizontal };
+const CUSTOM_POS = { key: "custom", title: "Custom POS", subtitle: "Choose the fields your barcode carries", Icon: SlidersHorizontal };
+const CUSTOM_QR = { key: "custom", title: "Custom", subtitle: "Share your custom QR pass", Icon: SlidersHorizontal };
 
 export function HomeScreen() {
   const { details, push, say, setMenu } = useDemo();
@@ -117,7 +118,7 @@ export function HomeScreen() {
         </div>
       </div>
       <Scroll className="px-5 pt-4 pb-28">
-        <h2 className="truncate px-1 pt-2 pb-3 font-display text-[28px] leading-[1.15] font-bold tracking-[-0.7px] text-ink">
+        <h2 className="truncate px-1 pt-2 pb-3 text-[28px] leading-[1.15] font-bold tracking-[-0.7px] text-ink">
           {name ? `Hey ${name}` : "Hey there"}
         </h2>
         <ShareCard
@@ -127,7 +128,7 @@ export function HomeScreen() {
             {
               key: "individual",
               title: "Individual",
-              subtitle: "Name, contact number, email & more",
+              subtitle: "Name, contact, email & more",
               Icon: User,
               go: {
                 name: "barcode",
@@ -140,7 +141,7 @@ export function HomeScreen() {
             {
               key: "business",
               title: "Business",
-              subtitle: "Business name, phone, GST & more",
+              subtitle: "Business name, contact, GST & more",
               Icon: Store,
               go: {
                 name: "barcode",
@@ -151,7 +152,7 @@ export function HomeScreen() {
                 from: "counter",
               },
             },
-            { ...CUSTOM, go: { name: "pick", format: "barcode" } },
+            { ...CUSTOM_POS, go: { name: "pick", format: "barcode" } },
           ]}
         />
         <ShareCard
@@ -165,7 +166,7 @@ export function HomeScreen() {
               Icon: HUB_ICONS[p.id],
               go: { name: "qr" as const, preset: p.id },
             })),
-            { ...CUSTOM, go: { name: "pick", format: "live" } },
+            { ...CUSTOM_QR, go: { name: "pick", format: "live" } },
           ]}
         />
       </Scroll>

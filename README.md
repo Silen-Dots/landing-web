@@ -28,10 +28,19 @@ opens the app straight from the camera or Google Lens. That only works while
 app's signing fingerprint. Otherwise the page sends Android to Google Play. The
 key stays after the `#`, so it never reaches the server.
 
-The store buttons link to Google Play by the app ID (`com.silendot.app`) and to a
-placeholder App Store page. Set `VITE_PLAY_STORE_URL` and `VITE_APP_STORE_URL` to
-the real listing links once they exist, or change the defaults in
-`src/shared/config/stores.ts`.
+The store buttons are the official badges in `src/assets/badges/`, used unchanged
+(the Google Play PNG only has its transparent padding trimmed): Google's from
+play.google.com/badges, Apple's from its App Store marketing guidelines. Don't
+recolour, animate or redraw them. Google Play links by the app ID
+(`com.silendot.app`). The App Store badge links to a placeholder page until
+`VITE_APP_STORE_URL` is set to the live listing. Set `VITE_PLAY_STORE_URL` to
+override the Play link. The footer shows each store's
+trademark line only while its badge is shown.
+
+The footer's social icons in `src/assets/social/` are byte-for-byte copies of the
+app's official brand files (`app/assets/icons/brands/`, sources in its
+`LICENSE.txt`). Show them unaltered, in their own colours, at least 29px tall
+(Instagram's minimum) and at least 16px apart (Instagram's clear space).
 
 App screenshots live in `public/screens/` (WebP, 540px wide). Use only shots
 with sample details. The privacy and terms text is copied from

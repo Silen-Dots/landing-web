@@ -15,17 +15,17 @@ const POINTS = [
   {
     Icon: EyeOff,
     title: "Hidden until you show it",
-    body: "Every code opens blurred. It appears only when you tap Show QR code, with the phone turned to the other person.",
+    body: "Every QR code opens blurred. It appears only when you tap Show QR code, with the phone turned to the other person.",
   },
   {
     Icon: CameraOff,
     title: "No screenshots",
-    body: "On Android, your details, codes and backups can’t be screenshotted or screen recorded.",
+    body: "SilenDot blocks screenshots and screen recording, on Android and iPhone.",
   },
   {
     Icon: Tag,
     title: "Labels, not values",
-    body: "The share screen names what’s in the code, like “Primary phone”. The person behind you never sees the number.",
+    body: "Each barcode is named, like “Full name”, and a phone number shows only its last 4 digits. The person behind you never sees it in full.",
   },
   {
     Icon: ListChecks,
@@ -34,13 +34,13 @@ const POINTS = [
   },
   {
     Icon: Fingerprint,
-    title: "App lock",
-    body: "Ask for your fingerprint, face or phone PIN when SilenDot opens, and after 30 seconds away.",
+    title: "App lock, always on",
+    body: "A 4-digit MPIN, plus fingerprint or face unlock if you want it. SilenDot asks when it opens, and again after 15 minutes away.",
   },
   {
     Icon: CloudUpload,
     title: "New phone, same details",
-    body: "Move everything phone to phone, encrypted end to end. Or keep password-locked backups on Google Drive or in a file that nobody, not even SilenDot, can open without your password.",
+    body: "Move everything phone to phone, encrypted end to end. Or keep password-locked backups on Google Drive, iCloud on iPhone, or in a file that nobody, not even SilenDot, can open without your password.",
   },
 ];
 

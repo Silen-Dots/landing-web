@@ -93,7 +93,7 @@ function LiveCode({ labels, onShared }: { labels: string[]; onShared: () => void
           <Status
             icon={<CircleCheck className="size-13 text-brand-500" />}
             title="Shared"
-            message="Sent straight from your phone to theirs."
+            message="Sent through SilenDot, encrypted end to end."
             onRetry={again}
           />
         )}
@@ -130,7 +130,7 @@ function LiveCode({ labels, onShared }: { labels: string[]; onShared: () => void
                 type="button"
                 aria-label={`Code ${number}`}
                 onClick={() => setPhase(number === MATCH_CODE ? "sending" : "wrong")}
-                className="rounded-[14px] py-3 font-display text-3xl font-bold tracking-[4px] text-brand-500 ring-[1.5px] ring-line transition hover:bg-brand-50 active:scale-[0.97]"
+                className="rounded-[14px] py-3 text-3xl font-bold tracking-[4px] text-brand-500 ring-[1.5px] ring-line transition hover:bg-brand-50 active:scale-[0.97]"
               >
                 {number}
               </button>
@@ -216,7 +216,7 @@ export function QrShareScreen({ preset, keys }: { preset?: PresetId; keys?: stri
           </div>
         )}
         {choices.length === 1 && (
-          <p className="mt-6 text-center font-display text-2xl font-extrabold tracking-[-0.5px] text-white">{name}</p>
+          <p className="mt-6 text-center text-2xl font-extrabold tracking-[-0.5px] text-white">{name}</p>
         )}
         <ul aria-label="Details in this code" className={`flex flex-wrap justify-center gap-2 ${choices.length === 1 ? "mt-4" : "mt-6"}`}>
           {fields.map((f) => (

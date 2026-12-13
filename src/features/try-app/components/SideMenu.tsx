@@ -1,5 +1,6 @@
-import { ArrowLeftRight, ChevronRight, DatabaseBackup, GraduationCap, Headset, History, LogOut, Mail, Phone, ShieldCheck } from "lucide-react";
+import { ArrowLeftRight, ChevronRight, DatabaseBackup, GraduationCap, Headset, History, LogOut, Mail, Phone } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { Wordmark } from "@/shared/components/BrandMark";
 import { useDemo, type MenuPage } from "../demoContext";
 import { AppButton, Dialog, FilledPill, TextButton } from "./ui";
@@ -9,8 +10,7 @@ const ITEMS: { page: MenuPage; label: string; Icon: typeof History }[] = [
   { page: "learn", label: "Learn to use", Icon: GraduationCap },
   { page: "backup", label: "Backup", Icon: DatabaseBackup },
   { page: "transfer", label: "Transfer", Icon: ArrowLeftRight },
-  { page: "legal", label: "Legal and policies", Icon: ShieldCheck },
-  { page: "support", label: "Customer support", Icon: Headset },
+  { page: "support", label: "Contact us", Icon: Headset },
 ];
 
 const initials = (name: string) =>
@@ -69,11 +69,11 @@ export function SideMenu() {
           >
             <span className="flex items-center gap-3">
               <span className="rounded-full border-[2.5px] border-mint p-0.75">
-                <span className="grid size-15 place-items-center rounded-full bg-brand-50 font-display text-xl font-bold text-brand-500">
+                <span className="grid size-15 place-items-center rounded-full bg-brand-50 text-xl font-bold text-brand-500">
                   {initials(details.name)}
                 </span>
               </span>
-              <span className="line-clamp-2 min-w-0 flex-1 font-display text-xl font-bold tracking-[-0.3px]">{details.name}</span>
+              <span className="line-clamp-2 min-w-0 flex-1 text-xl font-bold tracking-[-0.3px]">{details.name}</span>
             </span>
             <span className="mt-4 flex flex-col gap-2 text-sm font-medium text-on-ink-muted">
               <span className="flex items-center gap-2 truncate">
@@ -109,18 +109,35 @@ export function SideMenu() {
 
         <div className="px-3 pt-3 pb-4">
           <AppButton variant="secondary" destructive icon={<LogOut className="size-4.5" />} onClick={() => setConfirm(true)}>
-            Sign out
+            Erase my data
           </AppButton>
-          <p className="mt-4 text-center text-[13px] font-medium tracking-wide text-muted">Product by Vyomnexara Consulting LLP</p>
+          <p className="mt-4 flex justify-center gap-2 text-[13px] font-semibold text-muted">
+            <Link to="/privacy" className="hover:text-ink">
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link to="/terms" className="hover:text-ink">
+              Terms of Use
+            </Link>
+          </p>
+          <p className="mt-2 text-center text-[13px] font-medium tracking-wide text-muted">Product by Vyomnexara Consulting LLP</p>
         </div>
       </div>
 
       {confirm && (
         <Dialog
-          title="Sign out and erase?"
+          title="Erase my data?"
           actions={
             <>
               <TextButton onClick={() => setConfirm(false)}>Cancel</TextButton>
+              <TextButton
+                onClick={() => {
+                  setConfirm(false);
+                  openPage("backup");
+                }}
+              >
+                Back up first
+              </TextButton>
               <FilledPill
                 danger
                 onClick={() => {
@@ -128,14 +145,13 @@ export function SideMenu() {
                   signOut();
                 }}
               >
-                Sign out
+                Erase my data
               </FilledPill>
             </>
           }
         >
           <p>
-            This removes your details, businesses and contacts from this phone. Make a backup first if you want them
-            back later.
+            Everything SilenDot keeps on this phone will be deleted. This can’t be undone.
           </p>
         </Dialog>
       )}

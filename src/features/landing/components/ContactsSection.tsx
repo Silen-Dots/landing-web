@@ -3,11 +3,12 @@ import { ContactsDemo } from "./ContactsDemo";
 
 const FEATURES = [
   "Scan with the green button, or pick a photo of a code",
-  "Save to SilenDot or straight to your phone’s contacts",
+  "Save them to SilenDot in one tap",
   "Same person, new details? Update them or save a new card. Nothing is saved twice",
   "Call, WhatsApp, email, LinkedIn or Instagram in one tap",
   "Search anything they shared, filter by people or businesses, list or grid",
   "Deleted by mistake? The trash keeps contacts for 30 days",
+  "A reminder on the birthday of everyone you save",
 ];
 
 export function ContactsSection() {

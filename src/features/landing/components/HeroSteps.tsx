@@ -37,7 +37,7 @@ export function HeroSteps({
               </span>
               <span className={`text-sm font-bold transition-colors ${on ? "text-brand-500" : "text-muted"}`}>Step {i + 1}</span>
               <span
-                className={`mt-1 text-sm leading-snug font-semibold transition-colors sm:text-base ${
+                className={`mt-1 text-sm leading-snug font-semibold transition-colors sm:text-base lg:text-sm ${
                   on ? "text-ink" : "text-muted group-hover:text-ink"
                 }`}
               >

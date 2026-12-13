@@ -61,7 +61,7 @@ export const SAMPLE_DETAILS: Details = {
 
 export const EDITABLE: { key: DetailKey; label: string }[] = [
   { key: "name", label: "Full name" },
-  { key: "phone", label: "Primary phone" },
+  { key: "phone", label: "Primary contact" },
   { key: "email", label: "Email" },
   { key: "designation", label: "Designation" },
 ];
@@ -115,8 +115,8 @@ export const businessAddress = (d: Details) => formatted(d.bizAddr1, "", d.bizCi
 export function personalFields(d: Details): ShareField[] {
   const all: ShareField[] = [
     { key: "fullName", label: "Full name", value: d.name, icon: "name", chip: "Name" },
-    { key: "phone", label: "Primary phone", value: d.phone, icon: "phone" },
-    { key: "secondaryPhone", label: "Secondary phone", value: d.phone2, icon: "phone" },
+    { key: "phone", label: "Primary contact", value: d.phone, icon: "phone" },
+    { key: "secondaryPhone", label: "Secondary contact", value: d.phone2, icon: "phone" },
     { key: "email", label: "Email", value: d.email, icon: "email" },
     {
       key: "address:home",
@@ -124,7 +124,7 @@ export function personalFields(d: Details): ShareField[] {
       value: homeAddress(d),
       icon: "address",
       sensitive: true,
-      parts: addressParts("address:home", "Home ", d, false),
+      parts: addressParts("address:home", "", d, false),
     },
     { key: "designation", label: "Designation", value: d.designation, icon: "designation", noBarcode: true },
     { key: "companyName", label: "Company name", value: d.company, icon: "company", noBarcode: true },
@@ -143,7 +143,7 @@ export function businessFields(d: Details): ShareField[] {
     { key: "biz.owner", label: "Owner / authorised person", value: d.bizOwner, icon: "owner" },
     { key: "biz.gstin", label: "GSTIN", value: d.gstin, icon: "gstin" },
     { key: "biz.pan", label: "PAN", value: d.bizPan, icon: "pan" },
-    { key: "biz.phone", label: "Business primary phone", value: d.bizPhone, icon: "phone" },
+    { key: "biz.phone", label: "Business primary contact", value: d.bizPhone, icon: "phone" },
     { key: "biz.email", label: "Business email", value: d.bizEmail, icon: "email" },
     {
       key: "biz.address",
@@ -159,9 +159,9 @@ export function businessFields(d: Details): ShareField[] {
 export type PresetId = "personal" | "social" | "work";
 
 export const HUB_PRESETS: { id: PresetId; title: string; subtitle: string }[] = [
-  { id: "personal", title: "Basic", subtitle: "Name, contact number, email" },
-  { id: "social", title: "Social", subtitle: "Name, Instagram, X and more" },
-  { id: "work", title: "Work", subtitle: "Name, designation, company, email" },
+  { id: "personal", title: "Basic", subtitle: "Name, contact, email" },
+  { id: "social", title: "Social", subtitle: "Instagram, X & more" },
+  { id: "work", title: "Work", subtitle: "Designation, company & more" },
 ];
 
 const PRESET_KEYS: Record<PresetId | "individual", string[]> = {

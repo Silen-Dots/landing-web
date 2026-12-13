@@ -12,9 +12,9 @@ export function HeroBarcodeCard() {
   const billed = step === 2;
 
   return (
-    <article className="relative flex h-full flex-col rounded-3xl bg-surface p-5 ring-1 ring-line sm:p-7">
-      <div className="flex items-center gap-3">
-        <span className="grid size-10 place-items-center rounded-2xl bg-brand-50 text-brand-500">
+    <article className="relative flex h-full flex-col rounded-3xl bg-surface p-5 ring-1 ring-line sm:p-7 lg:p-6 short:p-5">
+      <div className="flex items-center gap-2">
+        <span className="grid place-items-center text-brand-500">
           <ScanBarcode className="size-5" aria-hidden="true" />
         </span>
         <span className="text-sm font-bold text-brand-500">
@@ -22,10 +22,10 @@ export function HeroBarcodeCard() {
         </span>
       </div>
 
-      <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
+      <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl lg:mt-3 lg:text-2xl">
         Show a barcode, not your number.
       </h2>
-      <p className="mt-3 max-w-[44ch] leading-relaxed text-muted">
+      <p className="mt-3 max-w-[44ch] leading-relaxed text-muted lg:mt-2 tiny:hidden">
         The cashier scans it and your details go straight into the bill. Nobody
         around you hears them.
       </p>
@@ -33,19 +33,20 @@ export function HeroBarcodeCard() {
       <div
         role="img"
         aria-label="Your phone shows a barcode, the shop scanner reads it, and your phone number appears on the bill"
-        className="relative mt-6 bg-paper ring-1 ring-line flex flex-1 items-center justify-between gap-1 rounded-2xl px-3 py-5 sm:px-5"
+        className="relative mt-6 bg-paper ring-1 ring-line flex flex-1 items-center justify-between gap-1 rounded-2xl px-3 py-5 sm:px-5 lg:mt-4 lg:py-3"
       >
         <div
           className={`w-26 shrink-0 rounded-[22px] bg-[#071629] p-1.5 shadow-xl shadow-ink/15 transition duration-700 sm:w-32 ${
             step === 0 ? "scale-105 ring-4 ring-brand-500/30" : ""
           }`}
         >
-          <div className="flex h-46 flex-col rounded-[17px] bg-white px-2 pt-3 pb-2.5 text-ink sm:h-52.5 sm:px-2.5">
+          <div className="flex h-46 flex-col rounded-[17px] bg-white px-2 pt-3 pb-2.5 text-ink sm:h-52.5 lg:h-46 short:h-42 sm:px-2.5">
             <p className="text-[0.55rem] font-bold tracking-wide text-muted uppercase">
               Show at counter
             </p>
             <p className="mt-0.5 text-[0.7rem] font-bold sm:text-xs">
-              Primary phone
+              Primary contact
+              <span className="block text-[0.6rem] font-semibold tracking-wide text-muted sm:text-[0.65rem]">XXXXXX3210</span>
             </p>
             <div className="relative mt-4">
               <Barcode
@@ -90,7 +91,7 @@ export function HeroBarcodeCard() {
             billed ? "scale-105" : ""
           }`}
         >
-          <div className="flex h-46 flex-col bg-white px-2.5 pt-3 pb-5 text-[0.6rem] text-ink sm:h-52.5 sm:px-3">
+          <div className="flex h-46 flex-col bg-white px-2.5 pt-3 pb-5 text-[0.6rem] text-ink sm:h-52.5 lg:h-46 short:h-42 sm:px-3">
             <p className="text-[0.7rem] font-bold sm:text-xs">Fresh Mart</p>
             <p className="text-muted">Bill 1042</p>
             <div className="mt-2 space-y-1.5" aria-hidden="true">
@@ -121,7 +122,7 @@ export function HeroBarcodeCard() {
         </div>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 lg:mt-3">
         <HeroSteps
           steps={STEPS}
           active={step}
@@ -131,7 +132,7 @@ export function HeroBarcodeCard() {
         />
       </div>
 
-      <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+      <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted lg:mt-3 short:hidden">
         <span className="inline-flex items-center gap-1.5">
           <WifiOff className="size-4 text-brand-500" aria-hidden="true" />
           Works with no internet

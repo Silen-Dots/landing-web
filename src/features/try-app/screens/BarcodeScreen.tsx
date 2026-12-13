@@ -59,7 +59,7 @@ export function BarcodeScreen({
     <div className={`flex h-full flex-col bg-[#122542] px-5 pt-4 pb-4 transition ${bright ? "brightness-125" : ""}`}>
       <div className="flex items-center gap-2">
         <ShareBack />
-        <h3 className="min-w-0 flex-1 truncate text-center font-display text-xl font-bold text-white">{heading ?? ""}</h3>
+        <h3 className="min-w-0 flex-1 truncate text-center text-xl font-bold text-white">{heading ?? ""}</h3>
         <BrightnessButton on={bright} onToggle={() => setBright((b) => !b)} />
       </div>
       {subject && <p className="mt-4 truncate text-center text-base font-bold text-white">{subject}</p>}
@@ -99,7 +99,7 @@ export function BarcodeScreen({
             >
               <Barcode text={current.value} className="h-27.5" />
             </div>
-            <p className="mt-6 text-center text-base font-bold text-white">{shown(current.label)}</p>
+            <p className="mt-6 text-center text-base font-bold text-white">{masked(shown(current.label), current.value)}</p>
           </div>
         )}
         {group && group.steps.length > 1 && (
@@ -151,10 +151,15 @@ export function BarcodeScreen({
           : "Ask the cashier to scan this. Show it only to the person billing you."}
       </p>
       <div className="mt-4">
-        <ShareButton onClick={finish}>Done scanning</ShareButton>
+        <ShareButton onClick={finish}>Done</ShareButton>
       </div>
     </div>
   );
+}
+
+function masked(label: string, value: string) {
+  const digits = value.replace(/\D/g, "");
+  return /^\+?[\d\s-]+$/.test(value) && digits.length >= 10 ? `${label} : XXXXXX${digits.slice(-4)}` : label;
 }
 
 function StepArrow({ label, disabled, onClick, children }: { label: string; disabled: boolean; onClick: () => void; children: ReactNode }) {

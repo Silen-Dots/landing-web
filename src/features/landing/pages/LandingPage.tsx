@@ -7,7 +7,6 @@ import { SiteFooter } from "@/shared/components/SiteFooter";
 import { usePageMotion } from "@/shared/motion";
 import { GetTheApp } from "../components/GetTheApp";
 import { Hero } from "../components/Hero";
-import { HowItWorks } from "../components/HowItWorks";
 import { LiveShareSection } from "../components/LiveShareSection";
 import { PrivacySection } from "../components/PrivacySection";
 import { ScannerSection } from "../components/ScannerSection";
@@ -21,7 +20,6 @@ export default function LandingPage() {
       <main>
         <Hero />
         <CounterQuestions />
-        <HowItWorks />
         <AppScreens />
         <ScannerSection />
         <LiveShareSection />

@@ -109,10 +109,10 @@ export function CounterDemo() {
           }`}
           aria-hidden={!showPass}
         >
-          <SharePass title="Asha" sharing="Primary phone">
-            <p className="mb-2 text-sm font-semibold text-muted">Primary phone</p>
+          <SharePass title="Asha" sharing="Primary contact">
+            <p className="mb-2 text-sm font-semibold text-muted">Primary contact : XXXXXX3210</p>
             <Barcode text={SPOKEN.replace(/\s/g, "")} className="h-24" />
-            <p className="mt-4 text-center text-sm text-muted">Ask the cashier to scan this barcode</p>
+            <p className="mt-4 text-center text-sm text-muted">Ask the cashier to scan this. Show it only to the person billing you.</p>
           </SharePass>
         </div>
       </figure>

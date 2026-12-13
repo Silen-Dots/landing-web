@@ -15,8 +15,8 @@ export function AppScreens() {
           What it looks like on your phone.
         </h2>
         <p {...reveal(1)} className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-          The screen names each detail, never the value, so the person behind you sees “Primary phone”, not your
-          number. Screens show sample details.
+          Each barcode is named, like “Full name”, and a phone number shows only its last 4 digits, so the person
+          behind you never sees it in full. Screens show sample details.
         </p>
         <div className="-mx-5 mt-14 flex snap-x snap-mandatory gap-8 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
           {SHOTS.map(({ key, Phone, caption }, i) => (

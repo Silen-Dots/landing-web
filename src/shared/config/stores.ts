@@ -37,3 +37,5 @@ const PENDING = STORES.filter((s) => !s.url).map((s) => s.platform);
 export const COMING_SOON = PENDING.length ? `Coming soon to ${PENDING.join(" and ")}` : null;
 
 export const IS_RELEASED = AVAILABLE_STORES.length > 0;
+
+export const SHOWS_STORE = (key: StoreKey) => AVAILABLE_STORES.some((s) => s.key === key);

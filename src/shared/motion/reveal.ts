@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-export type RevealVariant = "up" | "title" | "left" | "right" | "zoom" | "word" | "step";
+export type RevealVariant = "up" | "title" | "left" | "right" | "zoom" | "word";
 
 export function reveal(index = 0, variant: RevealVariant = "up", style: CSSProperties = {}) {
   return {

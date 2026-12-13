@@ -11,6 +11,7 @@ const FEATURES = [
   "Business name, owner and GSTIN, each as its own barcode",
   "Billing address, phones and email, ready to scan",
   "PAN fills in from your GSTIN",
+  "A QR code with your business name, phones, address, website and links",
   "As many businesses as you run, next to your personal details",
 ];
 
@@ -39,7 +40,7 @@ export function BusinessSection() {
         <div {...reveal(1, "right")} className="mx-auto w-full max-w-sm">
           <SharePass title="Acme Traders" sharing="Business name, GSTIN">
             <BarcodeList items={BARCODES} scanning />
-            <p className="mt-4 text-center text-sm text-muted">Ask them to scan each barcode, one at a time</p>
+            <p className="mt-4 text-center text-sm text-muted">Ask the cashier to scan each barcode. Show them only to the person billing you.</p>
           </SharePass>
         </div>
       </div>

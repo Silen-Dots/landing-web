@@ -83,7 +83,7 @@ export function DemoProvider({
       openPage: (page) => setState((s) => ({ ...s, menuOpen: false, stack: [...s.stack, { name: "menu", page }] })),
       signOut: () => {
         setState(initial());
-        say("Signed out. On a real phone this erases SilenDot’s data. Here, the sample details are back.");
+        say("Erased. On a real phone this deletes everything SilenDot keeps. Here, the sample details are back.");
       },
     }),
     [state, say, onEvent],

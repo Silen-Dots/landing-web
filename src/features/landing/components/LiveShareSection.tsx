@@ -9,9 +9,9 @@ const CODE = 47;
 const CHOICES = [83, CODE, 29];
 
 const PRESETS = [
-  { name: "Basic", body: "Name, contact number, email" },
-  { name: "Social", body: "Name, Instagram, X, Facebook and more" },
-  { name: "Work", body: "Name, designation, company, work email, LinkedIn, GitHub" },
+  { name: "Basic", body: "Name, contact, email" },
+  { name: "Social", body: "Instagram, X & more" },
+  { name: "Work", body: "Designation, company & more" },
 ];
 const FLY_MS = 950;
 
@@ -68,11 +68,11 @@ export function LiveShareSection() {
               <div className="rounded-[22px] bg-ink p-2">
                 <p className="px-3 pt-2 pb-3 text-sm text-on-ink-muted">
                   <span className="block text-base font-bold text-white">Asha</span>
-                  Basic · Full name, Primary phone
+                  Basic · Full name, Primary contact
                 </p>
                 <div className="rounded-2xl bg-white p-4">
                   {step === "received" || step === "sending" ? (
-                    <Status tone="ok" text="Shared, encrypted end to end." />
+                    <Status tone="ok" text="Sent through SilenDot, encrypted end to end." />
                   ) : step === "denied" ? (
                     <Status tone="muted" text="You didn’t share anything." />
                   ) : step === "wrong" ? (
@@ -92,7 +92,7 @@ export function LiveShareSection() {
                   aria-label="Ravi wants your details"
                   className="absolute inset-x-2 top-1/2 -translate-y-1/2 rounded-3xl bg-white p-5 shadow-[0_24px_60px_-20px_rgba(11,37,69,0.55)] ring-1 ring-line motion-safe:animate-[say-pop_.35s_cubic-bezier(.34,1.56,.64,1)]"
                 >
-                  <p className="font-display text-lg font-bold">Ravi wants your details</p>
+                  <p className="text-lg font-bold">Ravi wants your details</p>
                   <p className="mt-1 text-sm text-muted">To share, tap the number on their screen.</p>
                   <div className="my-3 grid grid-cols-3 gap-2">
                     {CHOICES.map((number) => (
@@ -101,13 +101,13 @@ export function LiveShareSection() {
                         type="button"
                         onClick={() => pick(number)}
                         aria-label={`Code ${number}`}
-                        className="rounded-xl py-2.5 font-display text-2xl font-bold tracking-[0.15em] text-brand-500 ring-[1.5px] ring-line hover:bg-brand-50 hover:ring-brand-500"
+                        className="rounded-xl py-2.5 text-2xl font-bold tracking-[0.15em] text-brand-500 ring-[1.5px] ring-line hover:bg-brand-50 hover:ring-brand-500"
                       >
                         {number}
                       </button>
                     ))}
                   </div>
-                  <p className="text-sm">They’ll get: Full name, Primary phone.</p>
+                  <p className="text-sm">They’ll get: Full name, Primary contact.</p>
                   <button
                     type="button"
                     onClick={() => setStep("denied")}
@@ -155,7 +155,7 @@ export function LiveShareSection() {
               {step === "asking" && (
                 <>
                   <p className="text-sm text-muted">Asking Asha. She taps this number on her phone:</p>
-                  <p className="my-3 font-display text-5xl font-bold tracking-[0.2em] text-brand-500">{CODE}</p>
+                  <p className="my-3 text-5xl font-bold tracking-[0.2em] text-brand-500">{CODE}</p>
                   <p className="text-sm text-muted">Nothing arrives until she taps it.</p>
                 </>
               )}
@@ -164,7 +164,7 @@ export function LiveShareSection() {
                 <dl className="text-left">
                   <p className="mb-4 text-center text-sm font-semibold text-brand-500">Asha shared 2 details</p>
                   <Detail label="Full name" value="Asha Rao" />
-                  <Detail label="Primary phone" value="98765 43210" />
+                  <Detail label="Primary contact" value="98765 43210" />
                 </dl>
               )}
               {(step === "denied" || step === "wrong") && <p className="text-sm text-muted">Asha didn’t share anything.</p>}

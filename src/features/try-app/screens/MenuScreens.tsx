@@ -3,9 +3,7 @@ import {
   BookmarkPlus,
   ChevronDown,
   ChevronRight,
-  Code,
   DatabaseBackup,
-  Gavel,
   ListChecks,
   Lock,
   Mail,
@@ -13,7 +11,6 @@ import {
   Pencil,
   Radio,
   ScanLine,
-  ShieldCheck,
   Store,
   UserPlus,
   Columns3,
@@ -28,7 +25,6 @@ const TITLES: Record<MenuPage, string> = {
   learn: "Learn to use",
   backup: "Backup",
   transfer: "Transfer",
-  legal: "Legal and policies",
   support: "Customer support",
 };
 
@@ -37,7 +33,6 @@ export function MenuScreen({ page }: { page: MenuPage }) {
     <div className="flex h-full flex-col bg-paper">
       <AppBar title={TITLES[page]} />
       {page === "history" && <HistoryPage />}
-      {page === "legal" && <LegalPage />}
       {page === "learn" && <LearnPage />}
       {page === "support" && <SupportPage />}
       {page === "backup" && <BackupPage />}
@@ -95,10 +90,6 @@ function LinkTile({
       {inner}
     </button>
   );
-}
-
-function MakerCredit() {
-  return <p className="pt-8 text-center text-[13px] font-medium tracking-wide text-muted">Product by Vyomnexara Consulting LLP</p>;
 }
 
 const ENTRY_ICON: Record<ActivityEntry["kind"], { icon: ReactNode; tone: string }> = {
@@ -164,20 +155,6 @@ function HistoryPage() {
   );
 }
 
-function LegalPage() {
-  const { say } = useDemo();
-  return (
-    <Scroll className="px-5 pt-6 pb-6">
-      <Group>
-        <LinkTile icon={<ShieldCheck />} title="Privacy policy" subtitle="What stays on your phone, and what doesn’t" href="/privacy" />
-        <LinkTile icon={<Gavel />} title="Terms of use" href="/terms" />
-        <LinkTile icon={<Code />} title="Open-source licences" onClick={() => say("In the app, this lists the open-source licences.")} />
-      </Group>
-      <MakerCredit />
-    </Scroll>
-  );
-}
-
 function LearnPage() {
   return (
     <Scroll className="px-5 pb-6">
@@ -187,7 +164,7 @@ function LearnPage() {
         <HelpRow
           icon={<Store />}
           title="2. Add a business (optional)"
-          body="On the Business tab tap + to add your shop or company: name, GSTIN, phones, email and address."
+          body="On Home tap Add your business to add your shop or company: name, GSTIN, phones, email, address, website and social links. It then gets its own Business tab."
         />
       </Group>
       <SectionTitle>Share without saying it</SectionTitle>
@@ -209,7 +186,7 @@ function LearnPage() {
         <HelpRow
           icon={<ScanLine />}
           title="Scan a code"
-          body="Tap the green button in the middle. Save what you scanned to Contacts or to your phone."
+          body="Tap the green button in the middle. Save what you scanned to Contacts."
         />
         <HelpRow
           icon={<MessageSquareText />}
@@ -219,7 +196,7 @@ function LearnPage() {
       </Group>
       <SectionTitle>Keep it safe</SectionTitle>
       <Group>
-        <HelpRow icon={<Lock />} title="App lock" body="SilenDot asks for your fingerprint, face or phone PIN when you open it, and again after 15 minutes away." />
+        <HelpRow icon={<Lock />} title="App lock" body="Always on. SilenDot asks for your 4-digit MPIN, or your fingerprint or face, when you open it, and again after 15 minutes away." />
         <HelpRow
           icon={<ArrowLeftRight />}
           title="Back up or move phones"
@@ -233,7 +210,7 @@ function LearnPage() {
 const FAQ = [
   ["I lost my phone. Can I get my details back?", "Only from a backup or a phone-to-phone transfer you made earlier. SilenDot keeps no copy anywhere else."],
   ["I forgot my backup password.", "It can’t be recovered, by you or by us. If you still have the old phone, make a new backup with a new password."],
-  ["My live code expired.", "Live codes last 45 seconds, so an old code can’t be reused. Tap Show a new code."],
+  ["My live QR code expired.", "Live QR codes last 45 seconds, so an old code can’t be reused. Tap Show a new code."],
   ["Why does SilenDot need my camera?", "Only to scan codes. Nothing the camera sees is saved."],
 ];
 
@@ -311,15 +288,15 @@ function TransferPage() {
       <Group>
         <LinkTile
           icon={<ArrowLeftRight />}
-          title="Move to a new phone"
-          subtitle="Send everything to your new phone, encrypted end to end"
-          onClick={() => say("In the app, this shows a code for your new phone to scan.")}
+          title="Send to new phone"
+          subtitle="Use this on your old phone to send all your data"
+          onClick={() => say("In the app, this scans the code your new phone shows.")}
         />
         <LinkTile
           icon={<ArrowLeftRight />}
-          title="Move from old phone"
-          subtitle="Bring everything over from the phone you used before"
-          onClick={() => say("In the app, this scans the code your old phone shows.")}
+          title="Receive from old phone"
+          subtitle="Use this on your new phone to get all your data"
+          onClick={() => say("In the app, this shows a code for your old phone to scan.")}
         />
       </Group>
     </Scroll>

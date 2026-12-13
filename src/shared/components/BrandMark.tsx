@@ -1,111 +1,79 @@
-/**
- * The SilenDot mark: barcode bars turning into a QR code, with one emerald
- * dot at the seam. Same geometry as the app (app_brand_mark.dart) and the
- * brand files, in the 1024px icon's pixels.
- */
-import { BARS, CELL, HEIGHT, QR, QR_LEFT, WIDTH } from "./brandGeometry";
+import appIcon from "@/assets/brand/silendot-app-icon.svg";
+import logo from "@/assets/brand/silendot-logo.svg";
+import logoOnDark from "@/assets/brand/silendot-logo-on-dark.svg";
+import logoNoTagline from "@/assets/brand/silendot-logo-no-tagline.svg";
+import logoNoTaglineOnDark from "@/assets/brand/silendot-logo-no-tagline-on-dark.svg";
 
-/** The QR half as one path: a rectangle per horizontal run of filled cells. */
-const QR_PATH = QR.flatMap((line, row) =>
-  [...line.matchAll(/#+/g)].map(
-    (run) => `M${QR_LEFT + run.index * CELL} ${row * CELL}h${run[0].length * CELL}v${CELL}h-${run[0].length * CELL}z`,
-  ),
-).join("");
+const LOGO = { width: 1372.09, height: 314.4 };
+const LOGO_NO_TAGLINE = { width: 1242.87, height: 200.81 };
 
-export function BrandMark({
-  size = 24,
-  onDark = false,
+function LogoImage({
+  height,
+  tagline,
+  onDark,
+  alt,
   className = "",
 }: {
-  /** The mark's height in px. */
-  size?: number;
-  onDark?: boolean;
+  height: number;
+  tagline: boolean;
+  onDark: boolean;
+  alt: string;
   className?: string;
 }) {
+  const box = tagline ? LOGO : LOGO_NO_TAGLINE;
+  const src = tagline ? (onDark ? logoOnDark : logo) : onDark ? logoNoTaglineOnDark : logoNoTagline;
   return (
-    <svg
-      width={(size * WIDTH) / HEIGHT}
-      height={size}
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      aria-hidden="true"
-      className={className}
-    >
-      <g className={onDark ? "fill-white" : "fill-ink"}>
-        {BARS.map(([x, w]) => (
-          <rect key={x} x={x} width={w} height={HEIGHT} rx={6} />
-        ))}
-        <path d={QR_PATH} />
-      </g>
-      <circle cx={320} cy={336} r={32} className={onDark ? "fill-mint" : "fill-brand-500"} />
-    </svg>
+    <img
+      src={src}
+      alt={alt}
+      width={(height * box.width) / box.height}
+      height={height}
+      draggable={false}
+      className={`max-w-none shrink-0 ${className}`}
+    />
   );
 }
 
-/** The app icon: the mark on a navy rounded tile. */
 export function BrandIcon({ size = 56, className = "" }: { size?: number; className?: string }) {
   return (
-    <span
-      className={`inline-flex shrink-0 items-center justify-center bg-ink ${className}`}
-      style={{ width: size, height: size, borderRadius: size * 0.225 }}
-      aria-hidden="true"
-    >
-      <BrandMark size={size * 0.6} onDark />
-    </span>
+    <img
+      src={appIcon}
+      alt=""
+      width={size}
+      height={size}
+      draggable={false}
+      className={`shrink-0 ${className}`}
+      style={{ borderRadius: size * (230 / 1024) }}
+    />
   );
 }
 
-/** "SilenDot" in Inter Bold, tracked tight, with "Dot" in the accent. */
-export function WordmarkText({
-  size,
-  onDark = false,
-  className = "",
-}: {
-  /** Font size in px; inherits when left out. */
-  size?: number;
-  onDark?: boolean;
-  className?: string;
-}) {
-  return (
-    <span
-      className={`font-sans font-bold tracking-[-0.03em] ${onDark ? "text-white" : "text-ink"} ${className}`}
-      style={size ? { fontSize: size } : undefined}
-    >
-      Silen<span className={onDark ? "text-mint" : "text-brand-500"}>Dot</span>
-    </span>
-  );
-}
-
-/**
- * Mark + name, in the brand lockup's proportions: the name is 0.545 of the
- * mark's height, set 0.217 of it away. [tagline] adds "Scan smart, move fast"
- */
 export function Wordmark({
   height = 28,
   tagline = false,
-  taglineClassName = "",
   onDark = false,
+  decorative = false,
   className = "",
 }: {
   height?: number;
-  tagline?: boolean;
-  taglineClassName?: string;
+  tagline?: boolean | "sm";
   onDark?: boolean;
+  decorative?: boolean;
   className?: string;
 }) {
-  return (
-    <span className={`inline-flex items-center ${className}`} style={{ gap: height * 0.217 }}>
-      <BrandMark size={height} onDark={onDark} />
-      <span className="flex flex-col leading-none">
-        <WordmarkText size={height * 0.545} onDark={onDark} className="leading-none" />
-        {tagline && (
-          <span
-            className={`font-normal ${onDark ? "text-tagline-on-ink" : "text-tagline"} ${taglineClassName}`}
-            style={{ fontSize: Math.max(12, height * 0.144), marginTop: height * 0.09, marginLeft: height * 0.03 }}
-          >
-            Scan smart, move fast
-          </span>
-        )}
+  const alt = decorative ? "" : "SilenDot";
+  if (tagline === "sm") {
+    const compact = height * 0.56;
+    return (
+      <span className={`inline-flex items-center ${className}`}>
+        <LogoImage height={compact} tagline={false} onDark={onDark} alt={alt} className="sm:hidden" />
+        <LogoImage height={height} tagline onDark={onDark} alt={alt} className="hidden sm:block" />
       </span>
+    );
+  }
+  return (
+    <span className={`inline-flex items-center ${className}`}>
+      <LogoImage height={height} tagline={tagline} onDark={onDark} alt={alt} />
     </span>
   );
 }

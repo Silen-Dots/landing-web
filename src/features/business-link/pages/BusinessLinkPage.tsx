@@ -26,7 +26,7 @@ export default function BusinessLinkPage() {
       <main className="mx-auto max-w-3xl px-5 pt-8 pb-16 sm:px-8 lg:pt-14">
         {code ? (
           <>
-            <p className="inline-block rounded-full bg-brand-50 px-3 py-1 font-display text-sm font-bold tracking-wider text-brand-500">
+            <p className="inline-block rounded-full bg-brand-50 px-3 py-1 text-sm font-bold tracking-wider text-brand-500">
               {displayCode(code)}
             </p>
             <h1 className="mt-5 max-w-[20ch] text-3xl font-bold tracking-tight sm:text-4xl">
@@ -39,7 +39,7 @@ export default function BusinessLinkPage() {
             <ol className="mt-10 flex flex-col gap-4">
               {STEPS.map((step, i) => (
                 <li key={step} className="flex gap-4 text-lg leading-relaxed">
-                  <span className="font-display font-bold text-brand-500">{i + 1}</span>
+                  <span className="font-bold text-brand-500">{i + 1}</span>
                   {step}
                 </li>
               ))}

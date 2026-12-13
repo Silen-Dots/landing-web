@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { Wordmark } from "@/shared/components/BrandMark";
 
 const LINKS = [
-  { href: "#how", label: "How it works" },
   { href: "#live", label: "Live share" },
   { href: "#contacts", label: "Contacts" },
   { href: "#privacy", label: "Privacy" },
@@ -59,7 +58,7 @@ export function SiteHeader() {
     >
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
         <a href="#top" aria-label="SilenDot home">
-          <Wordmark height={40} tagline taglineClassName="hidden sm:block" />
+          <Wordmark height={40} tagline="sm" />
         </a>
         <nav aria-label="Sections" className="hidden items-center gap-7 text-sm font-semibold text-muted lg:flex">
           {LINKS.map((link) => {

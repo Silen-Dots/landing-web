@@ -25,7 +25,7 @@ export function ScannerDemo() {
     <div ref={ref} data-demo className="scan-demo relative mx-auto w-full max-w-104 pb-6">
       <DemoPhone
         screens={SCREENS}
-        label="SilenDot opens Billing Counter, shows a barcode for Full name, then one for Primary phone, and the shop's scanner fills them in"
+        label="SilenDot opens Billing Counter, shows a barcode for Full name, then one for Primary contact, and the shop's scanner fills them in"
         className="ml-0"
       >
         <span className="demo-ring sc-hl border-[3px] border-mint opacity-0 shadow-[0_0_0_999px_rgb(11_37_69/0.45)]" style={onScreen(60, 1494, 1098, 744)} />
