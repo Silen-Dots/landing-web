@@ -5,6 +5,7 @@ import { usePageMotion } from "@/shared/motion";
 import { GetTheApp } from "../components/GetTheApp";
 import { Hero } from "../components/Hero";
 import { PrivacySection } from "../components/PrivacySection";
+import { StartHero } from "../components/StartHero";
 import { SiteHeader } from "../components/SiteHeader";
 
 export default function LandingPage() {
@@ -13,6 +14,7 @@ export default function LandingPage() {
     <>
       <SiteHeader />
       <main>
+        <StartHero />
         <Hero />
         <FeaturesSection />
         <PrivacySection />

@@ -29,7 +29,7 @@ export function HeroBarcodeCard() {
         </span>
       </div>
 
-      <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl lg:mt-3 lg:text-2xl">
+      <h2 className="mt-4 text-xl font-bold tracking-tight sm:text-2xl lg:mt-3 lg:text-xl">
         Show a barcode, not your number.
       </h2>
 

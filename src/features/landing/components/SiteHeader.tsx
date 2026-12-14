@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Wordmark } from "@/shared/components/BrandMark";
 
 const LINKS = [
+  { href: "#share", label: "How it works" },
   { href: "#feature-billing", label: "Billing Counter" },
   { href: "#feature-identity", label: "Identity Hub" },
   { href: "#feature-contacts", label: "Contacts" },
@@ -79,33 +80,29 @@ export function SiteHeader() {
         <a href="#top" aria-label="SilenDot home" className="shrink-0">
           <Wordmark height={40} tagline="sm" />
         </a>
-        <nav aria-label="Sections" className="hidden items-center gap-6 text-sm font-semibold whitespace-nowrap text-muted lg:flex xl:gap-8">
+        <nav
+          aria-label="Sections"
+          className="hidden items-center gap-0.5 rounded-full bg-surface p-1 text-sm font-semibold whitespace-nowrap ring-1 ring-line lg:flex"
+        >
           {LINKS.map((link) => {
             const isActive = active === link.href.slice(1);
-            if (link.href === "#privacy") {
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  aria-current={isActive ? "location" : undefined}
-                  className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-brand-500 ring-1 transition-colors hover:bg-brand-500 hover:text-white hover:ring-brand-500 ${
-                    isActive ? "bg-brand-500 text-white ring-brand-500" : "bg-brand-50 ring-brand-500/25"
-                  }`}
-                >
-                  <ShieldCheck aria-hidden="true" className="size-4" />
-                  {link.label}
-                </a>
-              );
-            }
+            const privacy = link.href === "#privacy";
             return (
               <a
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "location" : undefined}
-                className={`relative py-1 transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-brand-500 after:transition-transform after:duration-300 hover:text-ink ${
-                  isActive ? "text-ink after:scale-x-100" : "after:scale-x-0"
+                className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition-colors duration-200 xl:px-4 ${
+                  isActive
+                    ? privacy
+                      ? "bg-brand-500 text-white"
+                      : "bg-ink text-white"
+                    : privacy
+                      ? "text-brand-500 hover:bg-brand-50"
+                      : "text-muted hover:bg-paper hover:text-ink"
                 }`}
               >
+                {privacy && <ShieldCheck aria-hidden="true" className="size-4" />}
                 {link.label}
               </a>
             );

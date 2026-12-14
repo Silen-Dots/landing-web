@@ -586,3 +586,26 @@
 @keyframes menu-drop {
   from { opacity: 0; translate: 0 -8px; }
 }
+
+.start-dots {
+  background-image: radial-gradient(rgb(11 37 69 / 0.09) 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 65% at 60% 45%, #000 30%, transparent 75%);
+}
+
+.code-rail {
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail-track {
+    animation: rail-up 26s linear infinite;
+  }
+  .code-rail:hover .rail-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes rail-up {
+  to { translate: 0 calc(-50% - 0.5rem); }
+}

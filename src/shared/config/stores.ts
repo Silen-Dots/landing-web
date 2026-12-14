@@ -38,4 +38,6 @@ export const COMING_SOON = PENDING.length ? `Coming soon to ${PENDING.join(" and
 
 export const IS_RELEASED = AVAILABLE_STORES.length > 0;
 
+export const STORES_OPEN = false;
+
 export const SHOWS_STORE = (key: StoreKey) => AVAILABLE_STORES.some((s) => s.key === key);
