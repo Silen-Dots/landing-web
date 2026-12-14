@@ -120,7 +120,7 @@
 .ina-stage {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -183,21 +183,66 @@
   margin-top: clamp(1.5rem, 5vh, 3.25rem);
 }
 
-.ina-ribbon {
+.ina-rib {
+  --seg: calc(50vw / 20);
   position: absolute;
-  top: 50%;
+  top: var(--ina-knot-y, 62%);
+  z-index: 3;
   width: 50%;
+  height: 0;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.35));
+  transition:
+    translate 1.6s var(--ina-ease),
+    opacity 0.8s ease 0.9s;
+  pointer-events: none;
+}
+
+.ina-rib-l {
+  --dir: 1;
+  left: 0;
+  transform-origin: 0 0;
+  animation: ina-unfurl 1.2s var(--ina-ease) 0.7s both;
+}
+
+.ina-rib-r {
+  --dir: -1;
+  right: 0;
+  transform-origin: 100% 0;
+  animation: ina-unfurl 1.2s var(--ina-ease) 0.7s both;
+}
+
+.ina[data-phase="cut"] .ina-rib-l {
+  translate: -2.5vw 0;
+}
+
+.ina[data-phase="cut"] .ina-rib-r {
+  translate: 2.5vw 0;
+}
+
+.ina[data-phase="open"] .ina-rib-l,
+.ina[data-phase="done"] .ina-rib-l {
+  translate: -52vw 0;
+  opacity: 0;
+}
+
+.ina[data-phase="open"] .ina-rib-r,
+.ina[data-phase="done"] .ina-rib-r {
+  translate: 52vw 0;
+  opacity: 0;
+}
+
+.ina-seg {
+  position: absolute;
+  top: calc(var(--ina-ribbon-h) / -2);
+  width: calc(var(--seg) + 8px);
   height: var(--ina-ribbon-h);
-  margin-top: calc(var(--ina-ribbon-h) / -2);
-  overflow: hidden;
   background: linear-gradient(180deg, #6ee7b7 0%, #34d399 18%, #10b981 46%, #059669 72%, #047857 100%);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.18),
-    0 10px 30px rgba(0, 0, 0, 0.35);
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
 }
 
-.ina-ribbon::before {
+.ina-seg::before {
   content: "";
   position: absolute;
   inset: 5px 0;
@@ -205,41 +250,68 @@
   border-bottom: 1px dashed rgba(255, 255, 255, 0.35);
 }
 
-.ina-ribbon::after {
+.ina-rib-l .ina-seg {
+  left: 0;
+  transform-origin: 0 50%;
+}
+
+.ina-rib-r .ina-seg {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+
+.ina-rib-l .ina-seg > .ina-seg {
+  top: 0;
+  left: var(--seg);
+}
+
+.ina-rib-r .ina-seg > .ina-seg {
+  top: 0;
+  right: var(--seg);
+}
+
+.ina-rib-l .ina-seg-tip {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+}
+
+.ina-rib-r .ina-seg-tip {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 16px 100%);
+}
+
+.ina[data-phase="cut"] .ina-seg,
+.ina[data-phase="open"] .ina-seg {
+  animation:
+    ina-droop 1.9s ease-out calc(var(--i) * 30ms) both,
+    ina-flutter 2.2s ease-in-out calc(1.5s + var(--i) * 70ms) infinite alternate;
+}
+
+.ina-sheen {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--ina-ribbon-h) / -2);
+  height: var(--ina-ribbon-h);
+  overflow: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.ina-sheen::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
   width: 30%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
   animation: ina-sheen 3.6s ease-in-out infinite;
 }
 
-.ina-ribbon-l {
-  left: 0;
-  transform-origin: 0% 50%;
-  clip-path: inset(0 0 0 0);
-  animation: ina-unfurl-l 1.2s var(--ina-ease) 0.7s both;
-}
-
-.ina-ribbon-r {
-  right: 0;
-  transform-origin: 100% 50%;
-  animation: ina-unfurl-r 1.2s var(--ina-ease) 0.7s both;
-}
-
-.ina-ribbon-r::after {
+.ina-rib-r .ina-sheen::after {
   animation-delay: 1.8s;
 }
 
-.ina[data-phase="cut"] .ina-ribbon-l,
-.ina[data-phase="open"] .ina-ribbon-l {
-  animation: ina-fall-l 1.3s cubic-bezier(0.5, 0, 0.75, 0) forwards;
-}
-
-.ina[data-phase="cut"] .ina-ribbon-r,
-.ina[data-phase="open"] .ina-ribbon-r {
-  animation: ina-fall-r 1.3s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+.ina[data-phase="cut"] .ina-sheen,
+.ina[data-phase="open"] .ina-sheen {
+  opacity: 0;
 }
 
 .ina-bow {
@@ -441,13 +513,13 @@
   position: absolute;
   inset: 0;
   z-index: 5;
-  background: radial-gradient(circle at 50% 62%, rgba(255, 255, 255, 0.95) 0%, rgba(167, 243, 208, 0.5) 18%, transparent 52%);
+  background: radial-gradient(circle at 50% var(--ina-knot-y, 62%), rgba(209, 250, 229, 0.55) 0%, rgba(52, 211, 153, 0.22) 22%, transparent 55%);
   opacity: 0;
   pointer-events: none;
 }
 
 .ina[data-phase="cut"] .ina-flash {
-  animation: ina-flash 0.7s ease-out forwards;
+  animation: ina-flash 1.1s ease-out forwards;
 }
 
 .ina-live {
@@ -534,7 +606,7 @@
   }
 }
 
-@keyframes ina-unfurl-l {
+@keyframes ina-unfurl {
   from {
     transform: scaleX(0);
   }
@@ -543,12 +615,33 @@
   }
 }
 
-@keyframes ina-unfurl-r {
+@keyframes ina-droop {
+  0% {
+    rotate: 0deg;
+  }
+  32% {
+    rotate: calc(var(--dir) * 3.5deg);
+  }
+  52% {
+    rotate: calc(var(--dir) * 2.1deg);
+  }
+  70% {
+    rotate: calc(var(--dir) * 2.85deg);
+  }
+  86% {
+    rotate: calc(var(--dir) * 2.5deg);
+  }
+  100% {
+    rotate: calc(var(--dir) * 2.6deg);
+  }
+}
+
+@keyframes ina-flutter {
   from {
-    transform: scaleX(0);
+    transform: rotate(calc(var(--dir) * -0.9deg));
   }
   to {
-    transform: scaleX(1);
+    transform: rotate(calc(var(--dir) * 0.9deg));
   }
 }
 
@@ -662,32 +755,6 @@
     opacity: 1;
   }
   100% {
-    opacity: 0;
-  }
-}
-
-@keyframes ina-fall-l {
-  0% {
-    transform: none;
-  }
-  18% {
-    transform: translateX(-4%) rotate(-2deg);
-  }
-  100% {
-    transform: translateX(-18%) translateY(85vh) rotate(-38deg);
-    opacity: 0;
-  }
-}
-
-@keyframes ina-fall-r {
-  0% {
-    transform: none;
-  }
-  18% {
-    transform: translateX(4%) rotate(2deg);
-  }
-  100% {
-    transform: translateX(18%) translateY(85vh) rotate(38deg);
     opacity: 0;
   }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Scissors } from "lucide-react";
 import { Wordmark } from "@/shared/components/BrandMark";
 import { prefersMotion } from "@/shared/motion/prefersMotion";
@@ -11,6 +11,24 @@ const TICK_MS = 850;
 const OPEN_AFTER_CUT_MS = 700;
 const LIVE_AFTER_OPEN_MS = 900;
 const DONE_AFTER_OPEN_MS = 7000;
+const SEGMENTS = 20;
+
+function RibbonHalf({ side }: { side: "l" | "r" }) {
+  let chain: ReactNode = null;
+  for (let i = SEGMENTS - 1; i >= 0; i--) {
+    chain = (
+      <span className={i === SEGMENTS - 1 ? "ina-seg ina-seg-tip" : "ina-seg"} style={{ "--i": i } as CSSProperties}>
+        {chain}
+      </span>
+    );
+  }
+  return (
+    <div className={`ina-rib ina-rib-${side}`} aria-hidden="true">
+      {chain}
+      <span className="ina-sheen" />
+    </div>
+  );
+}
 
 export function Inauguration({ onDone }: { onDone: () => void }) {
   const [phase, setPhase] = useState<Phase>("idle");
@@ -18,6 +36,8 @@ export function Inauguration({ onDone }: { onDone: () => void }) {
   const [live, setLive] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const overlay = useRef<HTMLDivElement>(null);
+  const knot = useRef<HTMLDivElement>(null);
   const timers = useRef<number[]>([]);
   const confetti = useRef<ReturnType<typeof createConfetti> | null>(null);
   const done = useRef(onDone);
@@ -37,6 +57,16 @@ export function Inauguration({ onDone }: { onDone: () => void }) {
       pending.forEach(window.clearTimeout);
       confetti.current?.destroy();
     };
+  }, []);
+
+  useLayoutEffect(() => {
+    const place = () => {
+      const rect = knot.current?.getBoundingClientRect();
+      if (rect) overlay.current?.style.setProperty("--ina-knot-y", `${rect.top + rect.height / 2}px`);
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
   }, []);
 
   const at = (ms: number, run: () => void) => {
@@ -95,6 +125,7 @@ export function Inauguration({ onDone }: { onDone: () => void }) {
 
   return (
     <div
+      ref={overlay}
       className="ina"
       data-phase={phase}
       data-live={live ? "" : undefined}
@@ -106,6 +137,8 @@ export function Inauguration({ onDone }: { onDone: () => void }) {
       <div className="ina-door ina-door-l" aria-hidden="true" />
       <div className="ina-door ina-door-r" aria-hidden="true" />
       <div className="ina-spot" aria-hidden="true" />
+      <RibbonHalf side="l" />
+      <RibbonHalf side="r" />
 
       <div className="ina-stage">
         <p className="ina-eyebrow">Welcome to the launch of</p>
@@ -113,9 +146,7 @@ export function Inauguration({ onDone }: { onDone: () => void }) {
           <Wordmark height={140} tagline onDark />
         </div>
 
-        <div className="ina-knot-row">
-          <div className="ina-ribbon ina-ribbon-l" aria-hidden="true" />
-          <div className="ina-ribbon ina-ribbon-r" aria-hidden="true" />
+        <div ref={knot} className="ina-knot-row">
           <div className="ina-bow" aria-hidden="true">
             <span className="ina-tail ina-tail-l" />
             <span className="ina-tail ina-tail-r" />
