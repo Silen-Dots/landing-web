@@ -1,5 +1,7 @@
 export const SUPPORT_EMAIL = "support@silendot.com";
 
+export const COMPANY = { name: "Vyomnexara Consulting LLP", url: "https://vyomnexara.com/" } as const;
+
 export const SOCIAL_LINKS = {
   x: "https://x.com/silendot",
   instagram: "https://www.instagram.com/silen.dot/",

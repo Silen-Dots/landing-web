@@ -1,46 +1,61 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ApiError, api } from "@/shared/api";
 import { SimpleHeader } from "@/shared/components/SimpleHeader";
 import { SiteFooter } from "@/shared/components/SiteFooter";
-import type { LegalBlock, LegalDocument, LegalSlug } from "../types";
-
-const COMPANY = "Vyomnexara Consulting LLP";
+import { formatDate, headingIds, parsePart, tokenize } from "../format";
+import type { LegalBlock, LegalDocument, LegalSection, LegalSlug } from "../types";
 
 const FALLBACK_TITLES: Record<LegalSlug, string> = {
   privacy: "Privacy Policy",
   terms: "Terms of Use",
 };
 
-const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "Asia/Kolkata",
-});
+const DETAILS_HEADING = "Document details";
 
-const formatDate = (iso: string) => DATE_FORMAT.format(new Date(iso));
+function readPrerendered(slug: LegalSlug) {
+  const text = document.getElementById("legal-doc")?.textContent;
+  if (!text) return null;
+  try {
+    const doc = JSON.parse(text) as LegalDocument;
+    return doc.slug === slug ? doc : null;
+  } catch {
+    return null;
+  }
+}
 
 function Rich({ text }: { text: string }) {
   return (
     <>
-      {text.split(/<b>(.*?)<\/b>/g).map((part, i) =>
-        i % 2 === 1 ? (
-          <strong key={i} className="font-semibold text-ink">
-            {part}
-          </strong>
-        ) : (
-          part
-        ),
-      )}
+      {tokenize(text).map((token, i) => {
+        if (token.kind === "bold") {
+          return (
+            <strong key={i} className="font-semibold text-ink">
+              {token.text}
+            </strong>
+          );
+        }
+        if (token.kind === "link") {
+          return (
+            <a
+              key={i}
+              href={token.href}
+              className="font-medium break-words text-ink underline decoration-brand-500 decoration-2 underline-offset-2 hover:text-brand-500"
+            >
+              {token.text}
+            </a>
+          );
+        }
+        return token.text;
+      })}
     </>
   );
 }
 
-function Block({ block }: { block: LegalBlock }) {
+function Block({ block, compact = false }: { block: LegalBlock; compact?: boolean }) {
   switch (block.kind) {
     case "text":
       return (
-        <p className="mt-3 leading-relaxed text-ink-soft">
+        <p className={compact ? "mt-1" : "mt-3 leading-relaxed text-ink-soft"}>
           <Rich text={block.text} />
         </p>
       );
@@ -51,7 +66,15 @@ function Block({ block }: { block: LegalBlock }) {
         </h3>
       );
     case "list":
-      return (
+      return compact ? (
+        <ul className="mt-2 space-y-1">
+          {block.items.map((item) => (
+            <li key={item}>
+              <Rich text={item} />
+            </li>
+          ))}
+        </ul>
+      ) : (
         <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed text-ink-soft marker:text-brand-500">
           {block.items.map((item) => (
             <li key={item}>
@@ -73,14 +96,77 @@ function Block({ block }: { block: LegalBlock }) {
   }
 }
 
+function Anchor({ id }: { id: string }) {
+  return (
+    <a
+      href={`#${id}`}
+      aria-label="Link to this section"
+      className="ml-2 align-middle text-base text-brand-500 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 max-lg:opacity-40"
+    >
+      #
+    </a>
+  );
+}
+
+function Section({ section, id }: { section: LegalSection; id: string }) {
+  if (section.heading === DETAILS_HEADING) {
+    return (
+      <section id={id} aria-labelledby={`${id}-title`} className="mt-6 rounded-2xl bg-white/70 p-4 text-sm leading-relaxed text-ink-soft ring-1 ring-line sm:p-5">
+        <h2 id={`${id}-title`} className="text-xs font-bold tracking-widest text-muted uppercase">
+          {section.heading}
+        </h2>
+        {section.blocks.map((block, i) => (
+          <Block key={i} block={block} compact />
+        ))}
+      </section>
+    );
+  }
+
+  const part = parsePart(section.heading);
+  if (part) {
+    return (
+      <section id={id} className="mt-16 border-t-2 border-ink pt-8">
+        <h2 className="group">
+          <span className="block text-sm font-bold tracking-widest text-brand-500 uppercase">{part.label}</span>
+          <span className="mt-1 block text-2xl font-bold tracking-tight sm:text-3xl">
+            {part.title}
+            <Anchor id={id} />
+          </span>
+        </h2>
+        {section.blocks.map((block, i) => (
+          <Block key={i} block={block} />
+        ))}
+      </section>
+    );
+  }
+
+  return (
+    <section id={id} className="mt-10">
+      <h2 className="group text-xl font-bold tracking-tight">
+        {section.heading}
+        <Anchor id={id} />
+      </h2>
+      {section.blocks.map((block, i) => (
+        <Block key={i} block={block} />
+      ))}
+    </section>
+  );
+}
+
 function Dates({ doc }: { doc: LegalDocument }) {
   const effective = formatDate(doc.effectiveAt);
   const updated = formatDate(doc.publishedAt);
   return (
-    <p className="mt-3 text-muted">
-      Effective {effective}
-      {updated !== effective && <> · Last updated {updated}</>}. The same text is in the app under Menu → Legal and
-      policies.
+    <p className="mt-3 flex flex-wrap gap-x-2 text-muted">
+      <span className="whitespace-nowrap">Effective {effective}</span>
+      {updated !== effective && (
+        <>
+          <span aria-hidden="true" className="max-sm:hidden">
+            ·
+          </span>
+          <span className="whitespace-nowrap">Last updated {updated}</span>
+        </>
+      )}
     </p>
   );
 }
@@ -130,9 +216,26 @@ function LoadError({ title, message, onRetry }: { title: string; message: string
   );
 }
 
+function Document({ doc }: { doc: LegalDocument }) {
+  const ids = useMemo(() => headingIds(doc.sections.map((section) => section.heading)), [doc.sections]);
+  return (
+    <>
+      <h1 tabIndex={-1} className="text-3xl font-bold tracking-tight outline-none sm:text-4xl">
+        {doc.title}
+      </h1>
+      <Dates doc={doc} />
+      <Upcoming upcoming={doc.upcoming} />
+      {doc.sections.map((section, i) => (
+        <Section key={ids[i]} section={section} id={ids[i]} />
+      ))}
+    </>
+  );
+}
+
 export default function LegalPage({ slug }: { slug: LegalSlug }) {
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<{ key: string; doc: LegalDocument | null; error: string | null } | null>(null);
+  const prerendered = useMemo(() => readPrerendered(slug), [slug]);
 
   const key = `${slug}:${attempt}`;
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
@@ -156,9 +259,10 @@ export default function LegalPage({ slug }: { slug: LegalSlug }) {
     return () => controller.abort();
   }, [slug, key]);
 
-  const isLoading = result?.key !== key;
-  const doc = isLoading ? null : result.doc;
-  const error = isLoading ? null : result.error;
+  const current = result?.key === key ? result : null;
+  const doc = current?.doc ?? prerendered;
+  const error = doc ? null : (current?.error ?? null);
+  const ready = doc !== null;
 
   const title = doc?.title ?? FALLBACK_TITLES[slug];
 
@@ -167,32 +271,23 @@ export default function LegalPage({ slug }: { slug: LegalSlug }) {
   }, [title]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
+    if (!ready) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [slug, ready]);
 
   return (
     <>
-      <SimpleHeader />
+      <SimpleHeader reading />
       <main className="mx-auto max-w-3xl px-5 pt-8 pb-16 sm:px-8 lg:pt-14">
-        {isLoading ? (
-          <Loading />
-        ) : error || !doc ? (
-          <LoadError title={FALLBACK_TITLES[slug]} message={error ?? ""} onRetry={retry} />
+        {doc ? (
+          <Document doc={doc} />
+        ) : error ? (
+          <LoadError title={FALLBACK_TITLES[slug]} message={error} onRetry={retry} />
         ) : (
-          <>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{doc.title}</h1>
-            <Dates doc={doc} />
-            <Upcoming upcoming={doc.upcoming} />
-            {doc.sections.map((section) => (
-              <section key={section.heading} className="mt-10">
-                <h2 className="text-xl font-bold tracking-tight">{section.heading}</h2>
-                {section.blocks.map((block, i) => (
-                  <Block key={i} block={block} />
-                ))}
-              </section>
-            ))}
-            <p className="mt-12 text-sm text-muted">SilenDot is a product of {COMPANY}.</p>
-          </>
+          <Loading />
         )}
       </main>
       <SiteFooter />

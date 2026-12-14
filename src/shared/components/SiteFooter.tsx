@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Wordmark } from "./BrandMark";
 import { SocialLinks } from "./SocialLinks";
-import { SUPPORT_EMAIL } from "@/shared/config/links";
+import { COMPANY, SUPPORT_EMAIL } from "@/shared/config/links";
 import { SHOWS_STORE } from "@/shared/config/stores";
 
 const YEAR = new Date().getFullYear();
@@ -37,7 +37,12 @@ export function SiteFooter() {
                 {SUPPORT_EMAIL}
               </a>
             </nav>
-            <p>© {YEAR} Vyomnexara Consulting LLP</p>
+            <p>
+              © {YEAR}{" "}
+              <a href={COMPANY.url} className="underline-offset-2 hover:text-ink hover:underline">
+                {COMPANY.name}
+              </a>
+            </p>
           </div>
         </div>
       </div>

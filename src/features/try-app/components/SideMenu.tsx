@@ -2,6 +2,7 @@ import { ArrowLeftRight, ArrowUpRight, ChevronRight, DatabaseBackup, GraduationC
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Wordmark } from "@/shared/components/BrandMark";
+import { COMPANY } from "@/shared/config/links";
 import { useDemo, type MenuPage } from "../demoContext";
 import { AppButton, Dialog, FilledPill, TextButton } from "./ui";
 
@@ -124,7 +125,10 @@ export function SideMenu() {
             </Link>
           </p>
           <p className="mt-3 text-center text-[12px] font-medium tracking-wide text-muted">
-            Product by <span className="font-semibold text-ink">Vyomnexara Consulting LLP</span>
+            Product by{" "}
+            <a href={COMPANY.url} className="font-semibold text-ink underline-offset-2 hover:underline">
+              {COMPANY.name}
+            </a>
           </p>
           <p className="mt-0.5 text-center text-[12px] font-medium text-muted">Version 1.0.0</p>
         </div>
