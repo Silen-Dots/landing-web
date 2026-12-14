@@ -1,7 +1,7 @@
 import appIcon from "@/assets/brand/silendot-app-icon.svg";
-import logo from "@/assets/brand/silendot-logo.svg";
+import logo from "@/assets/brand/silendot-logo.svg?inline";
 import logoOnDark from "@/assets/brand/silendot-logo-on-dark.svg";
-import logoNoTagline from "@/assets/brand/silendot-logo-no-tagline.svg";
+import logoNoTagline from "@/assets/brand/silendot-logo-no-tagline.svg?inline";
 import logoNoTaglineOnDark from "@/assets/brand/silendot-logo-no-tagline-on-dark.svg";
 
 const LOGO = { width: 1372.09, height: 314.4 };

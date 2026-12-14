@@ -107,14 +107,13 @@ export function LiveShareSection() {
           <h2 {...reveal(0, "title")} className="max-w-[16ch] text-3xl font-bold tracking-tight sm:text-4xl">
             Meeting someone? Let them ask, and you decide.
           </h2>
-          <p {...reveal(1)} className="mt-4 max-w-lg text-lg leading-relaxed text-muted">
+          <p {...reveal(1)} className="mt-3 max-w-lg text-lg leading-relaxed text-muted">
             Identity Hub shows a live QR code that holds nothing. When someone
-            scans it with SilenDot, your phone asks first. To share, you tap the
-            number on their screen. Only what you picked is sent, encrypted from
-            your phone to theirs. Try it.
+            scans it, tap the number on their screen and only what you picked is
+            sent, encrypted. Try it.
           </p>
 
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="What Asha shares">
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="What Asha shares">
             {PRESETS.map((preset, i) => {
               const on = picked.includes(preset.name);
               return (
@@ -145,11 +144,8 @@ export function LiveShareSection() {
           <p className="mt-3 text-sm text-muted">
             <span className="font-semibold text-ink">Ravi gets:</span> {labels}.
           </p>
-          <p className="mt-4 max-w-lg text-xs leading-relaxed text-muted">
-            The two-digit number proves it’s the phone in front of you, and each
-            code expires after 45 seconds, so a photo of it is useless. Both
-            phones need the internet. SilenDot’s relay passes the sealed message
-            along. It can’t read it, and it keeps nothing.
+          <p className="mt-3 max-w-lg text-xs leading-relaxed text-muted">
+            Each code expires in 45 seconds, so a photo of it is useless.
           </p>
         </div>
 
