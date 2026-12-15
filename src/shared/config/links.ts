@@ -1,3 +1,5 @@
+export const SITE_URL = "https://silendot.com/";
+
 export const SUPPORT_EMAIL = "support@silendot.com";
 
 export const COMPANY = { name: "Vyomnexara Consulting LLP", url: "https://vyomnexara.com/" } as const;

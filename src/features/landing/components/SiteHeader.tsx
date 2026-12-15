@@ -12,7 +12,7 @@ const LINKS = [
   { href: "#faq", label: "FAQ" },
 ];
 
-const TRACKED = [...LINKS.map((link) => link.href.slice(1)), "get"];
+const TRACKED = LINKS.map((link) => link.href.slice(1));
 
 const sectionAt = (line: number) => {
   const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;

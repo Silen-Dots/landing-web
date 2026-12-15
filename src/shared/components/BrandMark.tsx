@@ -1,7 +1,6 @@
-import appIcon from "@/assets/brand/silendot-app-icon.svg";
-import logo from "@/assets/brand/silendot-logo.svg?inline";
+import logo from "@/assets/brand/silendot-logo.svg";
 import logoOnDark from "@/assets/brand/silendot-logo-on-dark.svg";
-import logoNoTagline from "@/assets/brand/silendot-logo-no-tagline.svg?inline";
+import logoNoTagline from "@/assets/brand/silendot-logo-no-tagline.svg";
 import logoNoTaglineOnDark from "@/assets/brand/silendot-logo-no-tagline-on-dark.svg";
 
 const LOGO = { width: 1372.09, height: 314.4 };
@@ -28,22 +27,9 @@ function LogoImage({
       alt={alt}
       width={(height * box.width) / box.height}
       height={height}
+      decoding="sync"
       draggable={false}
       className={`max-w-none shrink-0 ${className}`}
-    />
-  );
-}
-
-export function BrandIcon({ size = 56, className = "" }: { size?: number; className?: string }) {
-  return (
-    <img
-      src={appIcon}
-      alt=""
-      width={size}
-      height={size}
-      draggable={false}
-      className={`shrink-0 ${className}`}
-      style={{ borderRadius: size * (230 / 1024) }}
     />
   );
 }

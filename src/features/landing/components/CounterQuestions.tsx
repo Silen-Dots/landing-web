@@ -1,6 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { reveal, usePlayWhenVisible } from "@/shared/motion";
-import { prefersMotion } from "@/shared/motion/prefersMotion";
+import { reveal, usePlayWhenVisible, usePrefersStill } from "@/shared/motion";
 import { QueueScene, type CounterQuestion } from "./QueueScene";
 
 const QUESTIONS: CounterQuestion[] = [
@@ -13,7 +12,7 @@ const QUESTIONS: CounterQuestion[] = [
 const LOOP_MS = 7000;
 
 export function CounterQuestions() {
-  const [still] = useState(() => !prefersMotion());
+  const still = usePrefersStill();
   const [step, setStep] = useState(0);
   const [silent, setSilent] = useState(false);
   const [run, setRun] = useState(0);

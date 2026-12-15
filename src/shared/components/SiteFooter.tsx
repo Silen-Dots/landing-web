@@ -9,7 +9,7 @@ const YEAR = new Date().getFullYear();
 const TRADEMARKS = [
   SHOWS_STORE("play") && "Google Play and the Google Play logo are trademarks of Google LLC.",
   SHOWS_STORE("apple") &&
-    "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.",
+    "Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store and iCloud are service marks of Apple Inc., registered in the U.S. and other countries and regions.",
 ].filter(Boolean);
 
 const DISCLAIMER =
@@ -25,15 +25,17 @@ export function SiteFooter() {
           <div className="flex w-full flex-col items-center gap-3 border-t border-line pt-6 sm:w-auto sm:items-end sm:gap-1 sm:border-0 sm:pt-0">
             <nav
               aria-label="Legal"
-              className="flex flex-wrap justify-center gap-x-5 gap-y-2 font-semibold sm:justify-end sm:gap-y-1"
+              className="flex flex-wrap justify-center gap-x-5 gap-y-2 sm:justify-end sm:gap-y-1"
             >
               <Link to="/privacy" className="hover:text-ink">
                 Privacy policy
               </Link>
+              <span aria-hidden="true" className="h-4 w-px self-center bg-muted/40" />
               <Link to="/terms" className="hover:text-ink">
                 Terms of use
               </Link>
-              <a href={`mailto:${SUPPORT_EMAIL}`} className="basis-full hover:text-ink sm:basis-auto">
+              <span aria-hidden="true" className="hidden h-4 w-px self-center bg-muted/40 md:block" />
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="basis-full hover:text-ink sm:text-right md:basis-auto">
                 {SUPPORT_EMAIL}
               </a>
             </nav>

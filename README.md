@@ -25,16 +25,25 @@ The host must serve `index.html` for all of them.
 `/l/<room>#<key>` is the app's live QR code. With SilenDot installed, Android
 opens the app straight from the camera or Google Lens. That only works while
 `/.well-known/assetlinks.json` is served from `https://silendot.com` with the
-app's signing fingerprint. Otherwise the page sends Android to Google Play. The
-key stays after the `#`, so it never reaches the server.
+app's signing fingerprint. Otherwise the page sends Android to Google Play, once
+that store is open. The key stays after the `#`, so it never reaches the server.
+
+For search engines, `scripts/prerender.ts` runs at the end of `npm run build`. It
+writes the home page and `/try` as full HTML, adds each page's title, description
+and canonical link, and adds the app's structured data to the home page. It also
+writes `404.html`, the empty shell GitHub Pages serves for every other route,
+marked `noindex`. Anything these two pages read from the browser must wait for an
+effect or use a server fallback like `usePrefersStill`. When you add a public page,
+add it to `public/sitemap.xml` too.
 
 The store buttons are the official badges in `src/assets/badges/`, used unchanged
 (the Google Play PNG only has its transparent padding trimmed): Google's from
 play.google.com/badges, Apple's from its App Store marketing guidelines. Don't
 recolour, animate or redraw them. Google Play links by the app ID
-(`com.silendot.app`). The App Store badge links to a placeholder page until
-`VITE_APP_STORE_URL` is set to the live listing. Set `VITE_PLAY_STORE_URL` to
-override the Play link. The footer shows each store's
+(`com.silendot.app`) and the App Store badge to the live India listing. Set
+`VITE_PLAY_STORE_URL` or `VITE_APP_STORE_URL` to override them. Each store has an
+`isOpen` flag in `src/shared/config/stores.ts`: while it is `false`, a "Coming
+soon" pill replaces that store's badge. The footer shows each store's
 trademark line only while its badge is shown.
 
 The footer's social icons in `src/assets/social/` are byte-for-byte copies of the

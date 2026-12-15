@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { SimpleHeader } from "@/shared/components/SimpleHeader";
 import { SiteFooter } from "@/shared/components/SiteFooter";
 import { StoreLinks } from "@/shared/components/StoreLinks";
-import { AVAILABLE_STORES, IS_RELEASED, STORES_OPEN } from "@/shared/config/stores";
+import { AVAILABLE_STORES, IS_RELEASED } from "@/shared/config/stores";
 
 const ROOM = /^[A-Za-z0-9_-]{22}$/;
 const KEY = /^#[A-Za-z0-9_-]{43}$/;
@@ -16,7 +16,7 @@ export default function LiveLinkPage() {
   const [hash] = useState(() => window.location.hash);
   const isValid = ROOM.test(room) && KEY.test(hash);
   const play = AVAILABLE_STORES.find((s) => s.key === "play");
-  const [toPlay] = useState(() => isValid && IS_RELEASED && STORES_OPEN && Boolean(play) && isAndroid());
+  const [toPlay] = useState(() => isValid && Boolean(play) && isAndroid());
 
   useEffect(() => {
     document.title = "Open this code in SilenDot";

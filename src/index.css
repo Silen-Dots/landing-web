@@ -231,10 +231,6 @@ html.lenis body {
     box-shadow: 0 24px 50px -28px rgb(11 37 69 / 0.45);
   }
 
-  .float {
-    animation: float 7s ease-in-out infinite;
-  }
-
   .aurora-a {
     animation: drift-a 18s ease-in-out infinite alternate;
   }
@@ -280,16 +276,6 @@ html.lenis body {
     .parallax-fast {
       --parallax: 64px;
     }
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -12px;
   }
 }
 

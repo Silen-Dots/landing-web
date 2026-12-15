@@ -154,7 +154,7 @@ export function FaqSection() {
     <button
       type="button"
       onClick={toggleAll}
-      aria-controls="faq-panel"
+      aria-controls={`faq-panel-${active}`}
       aria-expanded={allOpen}
       className={`-mr-3 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap text-brand-500 transition-colors hover:bg-brand-50 hover:text-ink ${className}`}
     >
@@ -188,7 +188,7 @@ export function FaqSection() {
               role="tab"
               id={`faq-tab-${i}`}
               aria-selected={i === active}
-              aria-controls="faq-panel"
+              aria-controls={`faq-panel-${i}`}
               onClick={(e) => pick(i, e)}
               className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:rounded-xl lg:py-3 lg:text-left lg:text-base ${
                 i === active
@@ -209,38 +209,43 @@ export function FaqSection() {
       </div>
       <div>
         <div className="hidden justify-end lg:flex">{expandButton("inline-flex")}</div>
-        <div
-          {...reveal(2)}
-          id="faq-panel"
-          role="tabpanel"
-          aria-labelledby={`faq-tab-${active}`}
-          className="mt-4 divide-y divide-line border-y border-line lg:mt-2"
-        >
-          {group.questions.map(([q, a]) => (
-            <details
-              key={`${group.title}-${q}`}
-              open={open.includes(q)}
-              onToggle={(e) => {
-                const isOpen = e.currentTarget.open;
-                setOpen((current) =>
-                  isOpen ? (current.includes(q) ? current : [...current, q]) : current.filter((x) => x !== q),
-                );
-              }}
-              className="group py-5"
+        <div {...reveal(2)}>
+          {GROUPS.map((g, i) => (
+            <div
+              key={g.title}
+              id={`faq-panel-${i}`}
+              role="tabpanel"
+              aria-labelledby={`faq-tab-${i}`}
+              hidden={i !== active}
+              className="mt-4 divide-y divide-line border-y border-line lg:mt-2"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium transition-colors sm:gap-6 sm:text-lg hover:text-brand-500 [&::-webkit-details-marker]:hidden">
-                {q}
-                <span
-                  aria-hidden="true"
-                  className="grid size-8 shrink-0 place-items-center rounded-full bg-paper text-xl leading-none text-brand-500 ring-1 ring-line transition-[rotate,background-color,color] duration-500 ease-out-expo group-open:rotate-45 group-open:bg-brand-500 group-open:text-white"
+              {g.questions.map(([q, a]) => (
+                <details
+                  key={q}
+                  open={open.includes(q)}
+                  onToggle={(e) => {
+                    const isOpen = e.currentTarget.open;
+                    setOpen((current) =>
+                      isOpen ? (current.includes(q) ? current : [...current, q]) : current.filter((x) => x !== q),
+                    );
+                  }}
+                  className="group py-5"
                 >
-                  +
-                </span>
-              </summary>
-              <p className="mt-3 max-w-176 leading-relaxed text-muted transition-[opacity,translate] duration-500 ease-out-expo -translate-y-2 opacity-0 group-open:translate-y-0 group-open:opacity-100">
-                {a}
-              </p>
-            </details>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium transition-colors sm:gap-6 sm:text-lg hover:text-brand-500 [&::-webkit-details-marker]:hidden">
+                    {q}
+                    <span
+                      aria-hidden="true"
+                      className="grid size-8 shrink-0 place-items-center rounded-full bg-paper text-xl leading-none text-brand-500 ring-1 ring-line transition-[rotate,background-color,color] duration-500 ease-out-expo group-open:rotate-45 group-open:bg-brand-500 group-open:text-white"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 max-w-176 leading-relaxed text-muted transition-[opacity,translate] duration-500 ease-out-expo -translate-y-2 opacity-0 group-open:translate-y-0 group-open:opacity-100">
+                    {a}
+                  </p>
+                </details>
+              ))}
+            </div>
           ))}
         </div>
         <p className="mt-8 text-muted lg:hidden">

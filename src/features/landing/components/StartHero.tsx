@@ -2,11 +2,10 @@ import { LockKeyhole } from "lucide-react";
 import { Wordmark } from "@/shared/components/BrandMark";
 import { DotQr } from "@/shared/components/DotQr";
 import { StoreLinks } from "@/shared/components/StoreLinks";
-import { STORES_OPEN } from "@/shared/config/stores";
+import { SITE_URL } from "@/shared/config/links";
+import { ALL_STORES_OPEN } from "@/shared/config/stores";
 import { reveal } from "@/shared/motion";
 import { Barcode } from "./Barcode";
-
-const SITE_URL = "https://silendot.com/";
 
 function PhoneShot() {
   return (
@@ -15,6 +14,7 @@ function PhoneShot() {
       <span aria-hidden="true" className="absolute top-20 -left-0.75 h-8 w-0.75 rounded-l bg-[#3a3f47]" />
       <img
         src="/screens/app-home.webp"
+        fetchPriority="high"
         alt="The SilenDot home screen with Billing Counter and Identity Hub"
         width={540}
         height={1200}
@@ -94,9 +94,9 @@ export function StartHero() {
             out loud again.
           </p>
 
-          <div {...reveal(3, "up")} className="mt-8 flex items-center gap-6">
-            <StoreLinks large className="shrink-0 justify-center lg:flex-nowrap lg:justify-start" />
-            {STORES_OPEN && (
+          <div id="get" className="mt-8 flex scroll-mt-[100vh] items-center gap-6">
+            <StoreLinks large className="justify-center lg:shrink-0 lg:flex-nowrap lg:justify-start" />
+            {ALL_STORES_OPEN && (
               <div className="hidden items-center gap-3 border-l border-line pl-6 xl:flex">
                 <div className="rounded-xl bg-white p-1.5 ring-1 ring-line">
                   <DotQr value={SITE_URL} label="QR code to open SilenDot on your phone" sturdy className="block size-[4.5rem]" />
