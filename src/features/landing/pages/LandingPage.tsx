@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { FeaturesSection } from "../components/FeaturesSection";
 import { FaqSection } from "../components/FaqSection";
 import { SiteFooter } from "@/shared/components/SiteFooter";
@@ -9,6 +10,11 @@ import { SiteHeader } from "../components/SiteHeader";
 
 export default function LandingPage() {
   usePageMotion();
+
+  useEffect(() => {
+    document.title = "SilenDot — Scan smarter, move faster";
+  }, []);
+
   return (
     <>
       <SiteHeader />

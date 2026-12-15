@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { build, type Plugin, type ResolvedConfig } from "vite";
+import { build, type Plugin, type ResolvedConfig, type Rolldown } from "vite";
 import { formatDate, headingIds, tokenize } from "../src/features/legal/format.ts";
 import type { LegalBlock, LegalDocument } from "../src/features/legal/types.ts";
 
@@ -103,7 +103,7 @@ async function fetchDoc(api: string, slug: string) {
 
 interface ServerEntry {
   SITE_URL: string;
-  render: (path: string) => string;
+  render: (path: string) => Promise<string>;
   structuredData: (description: string) => unknown;
 }
 
@@ -119,6 +119,11 @@ async function loadServerEntry(config: ResolvedConfig): Promise<ServerEntry> {
   return (await import(pathToFileURL(path.join(outDir, "entry-server.js")).href)) as ServerEntry;
 }
 
+function pageChunks(bundle: Rolldown.OutputBundle, entry: string) {
+  const chunk = Object.values(bundle).find((c) => c.type === "chunk" && c.facadeModuleId?.endsWith(entry));
+  return chunk?.type === "chunk" ? [chunk.fileName, ...chunk.imports] : [];
+}
+
 export function prerender(api: string): Plugin {
   let config: ResolvedConfig;
   return {
@@ -127,7 +132,7 @@ export function prerender(api: string): Plugin {
     configResolved(resolved) {
       config = resolved;
     },
-    async writeBundle(options) {
+    async writeBundle(options, bundle) {
       const dir = options.dir ?? "dist";
       const write = (file: string, html: string) => writeFile(path.join(dir, file), html);
       const shell = await readFile(path.join(dir, "index.html"), "utf8");
@@ -138,8 +143,13 @@ export function prerender(api: string): Plugin {
         "</head>",
         () => `  <script type="application/ld+json">${json(app.structuredData(description))}</script>\n  </head>`,
       );
-      await write("index.html", withBody(home, app.render("")));
-      await write("try.html", withBody(withHead(shell, app.SITE_URL, { path: "try", ...TRY_PAGE }), app.render("try")));
+      await write("index.html", withBody(home, await app.render("")));
+      const preloads = pageChunks(bundle, "features/try-app/index.ts")
+        .filter((file) => !shell.includes(file))
+        .map((file) => `  <link rel="modulepreload" crossorigin href="${config.base}${file}" />\n  `)
+        .join("");
+      const tryPage = withHead(shell, app.SITE_URL, { path: "try", ...TRY_PAGE }).replace("</head>", () => `${preloads}</head>`);
+      await write("try.html", withBody(tryPage, await app.render("try")));
       await write("404.html", shell.replace("</title>", () => '</title>\n    <meta name="robots" content="noindex" />'));
 
       await Promise.all(

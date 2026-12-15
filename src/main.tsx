@@ -4,6 +4,15 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import "./index.css";
 
+const RELOADED = "silendot:reloaded";
+
+window.addEventListener("vite:preloadError", (event) => {
+  if (sessionStorage.getItem(RELOADED)) return;
+  sessionStorage.setItem(RELOADED, "1");
+  event.preventDefault();
+  window.location.reload();
+});
+
 const root = document.getElementById("root")!;
 const app = (
   <StrictMode>

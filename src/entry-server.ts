@@ -1,5 +1,5 @@
 import { StrictMode, createElement } from "react";
-import { renderToString } from "react-dom/server";
+import { prerender } from "react-dom/static";
 import { StaticRouter } from "react-router-dom";
 import App from "./App";
 
@@ -8,11 +8,14 @@ export { SITE_URL } from "@/shared/config/links";
 
 const BASE = import.meta.env.BASE_URL;
 
-export const render = (path: string) =>
-  renderToString(
+export async function render(path: string) {
+  const { prelude } = await prerender(
     createElement(
       StrictMode,
       null,
       createElement(StaticRouter, { basename: BASE, location: `${BASE}${path}` }, createElement(App)),
     ),
+    { progressiveChunkSize: Infinity },
   );
+  return new Response(prelude).text();
+}

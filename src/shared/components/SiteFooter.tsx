@@ -48,7 +48,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-8 flex max-w-md flex-col gap-2 text-[11px] leading-relaxed text-muted/60 sm:mx-0 sm:max-w-none">
+      <div className="mx-auto mt-8 flex max-w-md flex-col gap-2 text-[11px] leading-relaxed text-muted sm:mx-0 sm:max-w-none">
         {TRADEMARKS.length > 0 && <p>{TRADEMARKS.join(" ")}</p>}
         <p>
           <span className="font-semibold">Disclaimer.</span> {DISCLAIMER}

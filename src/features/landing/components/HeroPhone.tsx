@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { onScreen } from "./screenCoords";
+import { screenImage } from "./screenImage";
 
 export type HeroShot = { base: string; next?: string; at?: number };
 
@@ -38,7 +39,7 @@ export function HeroPhone({
           return (
             <img
               key={isNext ? `${src}-${play}` : src}
-              src={`${import.meta.env.BASE_URL}screens/${src}.webp`}
+              {...screenImage(src, "(min-width: 40rem) 120px, 104px")}
               alt=""
               width={540}
               height={1200}

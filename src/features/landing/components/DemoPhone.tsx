@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useTilt } from "@/shared/motion";
 import { onScreen } from "./screenCoords";
+import { screenImage } from "./screenImage";
 
 export function Tap({ x, y, className }: { x: number; y: number; className: string }) {
   return <span aria-hidden="true" className={`demo-tap ${className}`} style={onScreen(x, y)} />;
@@ -26,7 +27,7 @@ export function DemoPhone({
           {screens.map((screen) => (
             <img
               key={screen.src}
-              src={`${import.meta.env.BASE_URL}screens/${screen.src}.webp`}
+              {...screenImage(screen.src, "224px")}
               alt=""
               width={540}
               height={1200}

@@ -1,11 +1,14 @@
 import { LockKeyhole } from "lucide-react";
+import type { CSSProperties } from "react";
 import { Wordmark } from "@/shared/components/BrandMark";
 import { DotQr } from "@/shared/components/DotQr";
 import { StoreLinks } from "@/shared/components/StoreLinks";
 import { SITE_URL } from "@/shared/config/links";
 import { ALL_STORES_OPEN } from "@/shared/config/stores";
-import { reveal } from "@/shared/motion";
 import { Barcode } from "./Barcode";
+import { screenImage } from "./screenImage";
+
+const enterAt = (index: number) => ({ "--i": index }) as CSSProperties;
 
 function PhoneShot() {
   return (
@@ -13,7 +16,7 @@ function PhoneShot() {
       <span aria-hidden="true" className="absolute top-24 -right-0.75 h-12 w-0.75 rounded-r bg-[#3a3f47]" />
       <span aria-hidden="true" className="absolute top-20 -left-0.75 h-8 w-0.75 rounded-l bg-[#3a3f47]" />
       <img
-        src="/screens/app-home.webp"
+        {...screenImage("app-home", "(min-width: 64rem) 264px, (min-width: 40rem) 240px, 208px")}
         fetchPriority="high"
         alt="The SilenDot home screen with Billing Counter and Identity Hub"
         width={540}
@@ -85,11 +88,11 @@ export function StartHero() {
 
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pt-12 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-8 lg:py-12">
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-          <h1 {...reveal(1, "zoom")} className="[&_img]:h-auto [&_img]:w-[min(30rem,84vw)]">
+          <h1 style={enterAt(1)} className="page-enter [&_img]:h-auto [&_img]:w-[min(30rem,84vw)]">
             <Wordmark height={140} tagline />
           </h1>
 
-          <p {...reveal(2)} className="mt-6 max-w-lg text-lg leading-relaxed text-muted sm:text-xl">
+          <p style={enterAt(2)} className="page-enter mt-6 max-w-lg text-lg leading-relaxed text-muted sm:text-xl">
             Show a barcode at the billing counter. Share your contact with a QR code. Your number never has to be said
             out loud again.
           </p>
@@ -107,7 +110,7 @@ export function StartHero() {
           </div>
         </div>
 
-        <div {...reveal(2, "zoom")} className="relative mx-auto flex justify-center gap-6 py-6 sm:gap-8 lg:py-0">
+        <div style={enterAt(2)} className="page-enter relative mx-auto flex justify-center gap-6 py-6 sm:gap-8 lg:py-0">
           <PhoneShot />
           <CodeRail />
         </div>

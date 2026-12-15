@@ -11,9 +11,9 @@ npm run lint       # oxlint
 ```
 
 Colours and type match the Flutter app (`app/lib/core/theme/app_colors.dart`):
-ink `#0B2545`, emerald `#059669`, mint `#34D399`, paper `#F1F5F9`, Inter for
-text and Space Grotesk for headings. They're defined once as Tailwind theme
-tokens in `src/index.css`.
+ink `#0B2545`, emerald `#059669`, mint `#34D399`, paper `#F1F5F9`, set in
+Inter. They're defined once as Tailwind theme tokens in `src/index.css`. The font
+files are in `src/assets/fonts/`, so the site never calls Google Fonts.
 
 The live QR code on the page uses the app's live-code shape. The barcodes are
 illustrations.
@@ -51,6 +51,8 @@ app's official brand files (`app/assets/icons/brands/`, sources in its
 `LICENSE.txt`). Show them unaltered, in their own colours, at least 29px tall
 (Instagram's minimum) and at least 16px apart (Instagram's clear space).
 
-App screenshots live in `public/screens/` (WebP, 540px wide). Use only shots
+App screenshots live in `public/screens/` (WebP, 540px wide). Each one also needs a
+270px and a 400px copy for small screens:
+`cwebp -q 82 -m 6 -sharp_yuv -resize 270 0 x.webp -o x-270.webp`. Use only shots
 with sample details. The privacy and terms text is copied from
 `app/lib/features/help/domain/legal_document.dart`; change both together.
