@@ -12,7 +12,7 @@ export default function LandingPage() {
   usePageMotion();
 
   useEffect(() => {
-    document.title = "SilenDot — Scan smarter, move faster";
+    document.title = "SilenDot: Share your details by barcode or QR code";
   }, []);
 
   return (
