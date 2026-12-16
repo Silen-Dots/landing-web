@@ -21,7 +21,7 @@ const STORES: Store[] = [
     lead: "Get it on",
     platform: "Android",
     url: import.meta.env.VITE_PLAY_STORE_URL?.trim() || PLAY_URL,
-    isOpen: false,
+    isOpen: true,
   },
   {
     key: "apple",
