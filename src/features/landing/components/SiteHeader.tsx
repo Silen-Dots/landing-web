@@ -28,7 +28,9 @@ const sectionAt = (line: number) => {
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const [pastStores, setPastStores] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const bar = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -37,6 +39,8 @@ export function SiteHeader() {
       frame = 0;
       setScrolled(window.scrollY > 8);
       setActive(sectionAt(window.innerHeight * 0.35));
+      const stores = document.getElementById("get")?.getBoundingClientRect();
+      setPastStores(!!stores && stores.bottom <= (bar.current?.offsetHeight ?? 0));
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.current?.style.setProperty("scale", `${max > 0 ? Math.min(1, window.scrollY / max) : 0} 1`);
     };
@@ -72,6 +76,7 @@ export function SiteHeader() {
 
   return (
     <div
+      ref={bar}
       className={`sticky top-0 z-50 border-b bg-paper/85 backdrop-blur-md transition-colors duration-200 ${
         scrolled || menuOpen ? "border-line" : "border-transparent"
       }`}
@@ -115,9 +120,14 @@ export function SiteHeader() {
           >
             Try the app
           </Link>
-          <a href="#get" className="lift rounded-full bg-ink px-3.5 py-2.5 max-[359px]:px-3 text-[13px] font-bold whitespace-nowrap text-white hover:bg-ink-soft sm:px-4 sm:text-sm">
-            Get the app
-          </a>
+          <div
+            inert={!pastStores}
+            className={`flex transition-[opacity,visibility] duration-200 ${pastStores ? "visible opacity-100" : "invisible opacity-0"}`}
+          >
+            <a href="#get" className="lift rounded-full bg-ink px-3.5 py-2.5 max-[359px]:px-3 text-[13px] font-bold whitespace-nowrap text-white hover:bg-ink-soft sm:px-4 sm:text-sm">
+              Get the app
+            </a>
+          </div>
           <button
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
